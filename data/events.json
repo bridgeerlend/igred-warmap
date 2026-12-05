@@ -1,8 +1,8 @@
 {
   "artifactVersion": 1,
-  "generatedAt": "2026-12-05T14:34:45.364Z",
+  "generatedAt": "2026-12-05T22:25:08.101Z",
   "windowDays": 30,
-  "earliestEvent": "2026-11-05T17:30:00.000Z",
+  "earliestEvent": "2026-11-06T00:00:00.000Z",
   "latestEvent": "2026-12-05T03:15:00.000Z",
   "events": [
     {
@@ -94,7 +94,7 @@
       "id": "evt_1c14837a8e6c8d76",
       "occurredAt": "2026-12-05T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-05T13:45:00.000Z",
+      "ingestedAt": "2026-12-05T22:00:00.000Z",
       "category": "armed_assault",
       "label": "Armed assault — Balochistan, Balochistan, Pakistan",
       "cameoCode": "181",
@@ -108,29 +108,24 @@
       },
       "actors": [
         {
-          "name": "WORKER",
+          "name": "AUSTRALIAN",
           "role": "initiator",
-          "code": "LAB"
+          "code": "AUS"
         },
         {
-          "name": "TERRORIST",
-          "role": "initiator",
+          "name": "MILITANT",
+          "role": "target",
           "code": "UAF"
         },
         {
-          "name": "PAKISTAN",
-          "role": "target",
-          "code": "PAK"
-        },
-        {
-          "name": "PAKISTAN",
+          "name": "ISLAMABAD",
           "role": "initiator",
           "code": "PAK"
         },
         {
-          "name": "CHIEF MINISTER",
+          "name": "AUSTRALIAN",
           "role": "target",
-          "code": "GOV"
+          "code": "AUS"
         }
       ],
       "confidence": "reported",
@@ -174,6 +169,24 @@
           "publisher": "inquisitr.com",
           "publishedAt": "2026-12-05T13:45:00.000Z",
           "retrievedAt": "2026-12-05T14:34:45.364Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.brisbanetimes.com.au/national/one-australian-killed-others-now-safe-in-pakistan-gold-mine-attack-20261206-p61k3r.html",
+          "publisher": "brisbanetimes.com.au",
+          "publishedAt": "2026-12-05T22:00:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.newindianexpress.com/world/2026/Dec/05/pakistan-says-all-attackers-are-dead-in-mining-camp-attack-in-which-8-hostages-died-3",
+          "publisher": "newindianexpress.com",
+          "publishedAt": "2026-12-05T22:00:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
         }
       ]
     },
@@ -181,10 +194,10 @@
       "id": "evt_64c0f3a0e448cebe",
       "occurredAt": "2026-12-05T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-05T13:45:00.000Z",
+      "ingestedAt": "2026-12-05T22:00:00.000Z",
       "category": "armed_clash",
       "label": "Armed clash — Chagai, Balochistan, Pakistan",
-      "cameoCode": "193",
+      "cameoCode": "190",
       "location": {
         "lat": 26.4681,
         "lon": 65.785,
@@ -195,12 +208,17 @@
       },
       "actors": [
         {
-          "name": "GUNMEN",
+          "name": "GOVERNMENT",
           "role": "initiator",
-          "code": "UAF"
+          "code": "GOV"
         },
         {
           "name": "PAKISTAN",
+          "role": "initiator",
+          "code": "PAKGOV"
+        },
+        {
+          "name": "ISLAMABAD",
           "role": "target",
           "code": "PAK"
         }
@@ -228,6 +246,15 @@
           "publisher": "inquisitr.com",
           "publishedAt": "2026-12-05T13:45:00.000Z",
           "retrievedAt": "2026-12-05T14:34:45.364Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.newindianexpress.com/world/2026/Dec/05/8-killed-over-1000-rescued-in-pak-mine-attack-all-7-terrorists-neutralised",
+          "publisher": "newindianexpress.com",
+          "publishedAt": "2026-12-05T22:00:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
         }
       ]
     },
@@ -600,7 +627,7 @@
       "id": "evt_07d12936991b8cc4",
       "occurredAt": "2026-12-05T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-05T14:00:00.000Z",
+      "ingestedAt": "2026-12-05T22:15:00.000Z",
       "category": "armed_assault",
       "label": "Armed assault — Reko Diq, Balochistan, Pakistan",
       "cameoCode": "181",
@@ -614,14 +641,9 @@
       },
       "actors": [
         {
-          "name": "GOVERNMENT",
+          "name": "INSURGENT",
           "role": "initiator",
-          "code": "GOV"
-        },
-        {
-          "name": "MILITANT",
-          "role": "target",
-          "code": "UAF"
+          "code": "REB"
         },
         {
           "name": "PAKISTAN",
@@ -629,26 +651,31 @@
           "code": "PAK"
         },
         {
-          "name": "TERRORIST",
-          "role": "initiator",
-          "code": "UAF"
-        },
-        {
-          "name": "FOREIGN NATIONAL",
+          "name": "NATIONALS",
           "role": "target",
-          "code": "INT"
+          "code": "CVL"
         },
         {
-          "name": "MILITANT",
+          "name": "AUSTRALIAN",
           "role": "initiator",
+          "code": "AUS"
+        },
+        {
+          "name": "SOUTH AFRICAN",
+          "role": "target",
+          "code": "ZAF"
+        },
+        {
+          "name": "TERRORIST",
+          "role": "target",
           "code": "UAF"
         }
       ],
       "confidence": "reported",
       "severity": 4,
       "intensity": 4,
-      "reportCount": 6,
-      "distinctPublishers": 6,
+      "reportCount": 7,
+      "distinctPublishers": 7,
       "provenance": [
         {
           "sourceId": "gdelt",
@@ -712,6 +739,69 @@
           "publisher": "channelnewsasia.com",
           "publishedAt": "2026-12-05T14:00:00.000Z",
           "retrievedAt": "2026-12-05T14:34:45.364Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.arabnews.com/world/australian-south-african-nationals-among-eight-killed-in-pakistans-barricks-gold-mine-attack-3015378",
+          "publisher": "Arab News",
+          "publishedAt": "2026-12-05T21:30:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.theguardian.com/australia-news/2026/dec/06/one-australian-hostage-killed-by-militants-in-pakistan-barrick-reko-diq-mine-attack",
+          "publisher": "The Guardian",
+          "publishedAt": "2026-12-05T22:15:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.oneindia.com/international/pakistan-ends-reko-diq-mine-hostage-crisis-7-attackers-killed-8-dead-including-3-foreign-workers-8280713.html",
+          "publisher": "oneindia.com",
+          "publishedAt": "2026-12-05T20:45:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.theadvocate.com.au/story/9403789/aussie-and-seven-others-killed-in-pakistan-mine-attack/",
+          "publisher": "theadvocate.com.au",
+          "publishedAt": "2026-12-05T21:45:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.brisbanetimes.com.au/national/one-australian-killed-others-now-safe-in-pakistan-gold-mine-attack-20261206-p61k3r.html",
+          "publisher": "brisbanetimes.com.au",
+          "publishedAt": "2026-12-05T22:00:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://dnd.com.pk/terrorist-attack-on-reko-diq-questions-western-countries-for-hosting-baloch-terrorists/330959/",
+          "publisher": "dnd.com.pk",
+          "publishedAt": "2026-12-05T22:00:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.sbs.com.au/news/article/australian-hostage-killed-pakistan-mine-attack-reko-diq-barrick/hk36cksjv",
+          "publisher": "sbs.com.au",
+          "publishedAt": "2026-12-05T22:15:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
         }
       ]
     },
@@ -832,10 +922,10 @@
       "id": "evt_e5473e662a0fc63c",
       "occurredAt": "2026-12-05T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-05T03:15:00.000Z",
+      "ingestedAt": "2026-12-05T21:00:00.000Z",
       "category": "armed_assault",
       "label": "Armed assault — Islamabad, Islamabad, Pakistan",
-      "cameoCode": "181",
+      "cameoCode": "180",
       "location": {
         "lat": 33.7,
         "lon": 73.1667,
@@ -846,16 +936,26 @@
       },
       "actors": [
         {
-          "name": "MILITANT",
+          "name": "INSURGENT",
           "role": "initiator",
-          "code": "UAF"
+          "code": "REB"
+        },
+        {
+          "name": "ISLAMABAD",
+          "role": "initiator",
+          "code": "PAK"
+        },
+        {
+          "name": "AUSTRALIAN",
+          "role": "target",
+          "code": "AUS"
         }
       ],
       "confidence": "unconfirmed",
       "severity": 4,
       "intensity": 2,
-      "reportCount": 1,
-      "distinctPublishers": 1,
+      "reportCount": 2,
+      "distinctPublishers": 2,
       "provenance": [
         {
           "sourceId": "gdelt",
@@ -865,6 +965,24 @@
           "publisher": "thefrontierpost.com",
           "publishedAt": "2026-12-05T03:15:00.000Z",
           "retrievedAt": "2026-12-05T04:33:24.494Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.oneindia.com/international/pakistan-ends-reko-diq-mine-hostage-crisis-7-attackers-killed-8-dead-including-3-foreign-workers-8280713.html",
+          "publisher": "oneindia.com",
+          "publishedAt": "2026-12-05T20:45:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.wsbradio.com/news/world/australia-says-least/DWXV4QL6CU57RJ7DZ2MRM6SIWU/",
+          "publisher": "wsbradio.com",
+          "publishedAt": "2026-12-05T21:00:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
         }
       ]
     },
@@ -1208,7 +1326,7 @@
       "id": "evt_1eb58e5e23088386",
       "occurredAt": "2026-12-05T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-05T13:30:00.000Z",
+      "ingestedAt": "2026-12-05T21:00:00.000Z",
       "category": "armed_clash",
       "label": "Armed clash — Tehran, Tehran, Iran",
       "cameoCode": "190",
@@ -1222,34 +1340,14 @@
       },
       "actors": [
         {
-          "name": "VOTER",
+          "name": "APACHE",
           "role": "initiator",
-          "code": "CVL"
-        },
-        {
-          "name": "ARMED FORCES",
-          "role": "target",
-          "code": "MIL"
-        },
-        {
-          "name": "PRESIDENT",
-          "role": "initiator",
-          "code": "GOV"
-        },
-        {
-          "name": "UNITED STATES",
-          "role": "target",
-          "code": "USA"
+          "code": "apa"
         },
         {
           "name": "IRAN",
-          "role": "initiator",
+          "role": "target",
           "code": "IRN"
-        },
-        {
-          "name": "THE US",
-          "role": "initiator",
-          "code": "USA"
         }
       ],
       "confidence": "reported",
@@ -1302,6 +1400,15 @@
           "publisher": "ncr-iran.org",
           "publishedAt": "2026-12-05T13:30:00.000Z",
           "retrievedAt": "2026-12-05T14:34:45.364Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.cubaheadlines.com/articles/347450",
+          "publisher": "cubaheadlines.com",
+          "publishedAt": "2026-12-05T21:00:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
         }
       ]
     },
@@ -1827,7 +1934,7 @@
       "id": "evt_bacf7e154c980f70",
       "occurredAt": "2026-12-05T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-05T13:45:00.000Z",
+      "ingestedAt": "2026-12-05T22:00:00.000Z",
       "category": "armed_clash",
       "label": "Armed clash — Gaza, Israel (general), Israel",
       "cameoCode": "190",
@@ -1841,14 +1948,19 @@
       },
       "actors": [
         {
-          "name": "ISLAMIC",
+          "name": "AL JAZEERA",
           "role": "initiator",
-          "code": "MOS"
+          "code": "QATMED"
         },
         {
-          "name": "LEBANON",
+          "name": "ISRAEL",
           "role": "target",
-          "code": "LBN"
+          "code": "ISR"
+        },
+        {
+          "name": "SAUDI ARABIA",
+          "role": "target",
+          "code": "SAU"
         },
         {
           "name": "SAUDI",
@@ -1856,9 +1968,9 @@
           "code": "SAU"
         },
         {
-          "name": "KINGDOM",
+          "name": "MILITARY",
           "role": "target",
-          "code": "GOV"
+          "code": "MIL"
         }
       ],
       "confidence": "unconfirmed",
@@ -1884,6 +1996,24 @@
           "publisher": "stcatharinesstandard.ca",
           "publishedAt": "2026-12-05T13:45:00.000Z",
           "retrievedAt": "2026-12-05T14:34:45.364Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://dominicanrepublicpost.com/december-6-deadline-looms-for-israels-government-where-do-things-stand/",
+          "publisher": "dominicanrepublicpost.com",
+          "publishedAt": "2026-12-05T21:00:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.newsday.com/news/nation/saudi-houthis-f16-doha-forum-gaza-december-5-2026-s80739",
+          "publisher": "newsday.com",
+          "publishedAt": "2026-12-05T22:00:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
         }
       ]
     },
@@ -1891,7 +2021,7 @@
       "id": "evt_0019909d6d2b12b0",
       "occurredAt": "2026-12-05T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-05T12:45:00.000Z",
+      "ingestedAt": "2026-12-05T20:45:00.000Z",
       "category": "armed_clash",
       "label": "Armed clash — Plateau State, Plateau, Nigeria",
       "cameoCode": "190",
@@ -1905,22 +2035,17 @@
       },
       "actors": [
         {
-          "name": "ABUJA",
+          "name": "GOVERNMENT",
           "role": "initiator",
-          "code": "NGA"
+          "code": "GOV"
         },
         {
-          "name": "NIGERIA",
+          "name": "SECURITY PERSONNEL",
           "role": "target",
-          "code": "NGACVL"
-        },
-        {
-          "name": "ARMED MEN",
-          "role": "initiator",
-          "code": "UAF"
+          "code": "MIL"
         }
       ],
-      "confidence": "unconfirmed",
+      "confidence": "reported",
       "severity": 4,
       "intensity": 2,
       "reportCount": 1,
@@ -1934,6 +2059,15 @@
           "publisher": "ksevradio.com",
           "publishedAt": "2026-12-05T12:45:00.000Z",
           "retrievedAt": "2026-12-05T14:34:45.364Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.premiumtimesng.com/regional/north-central/930361-plateau-attacks-death-toll-hits-62-as-apc-pdp-suspend-political-activities.html",
+          "publisher": "Premium Times",
+          "publishedAt": "2026-12-05T20:45:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
         }
       ]
     },
@@ -1941,7 +2075,7 @@
       "id": "evt_63e235ff4bee8e06",
       "occurredAt": "2026-12-05T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-05T12:45:00.000Z",
+      "ingestedAt": "2026-12-05T22:30:00.000Z",
       "category": "armed_clash",
       "label": "Armed clash — Abuja, Abuja Federal Capital Territory, Nigeria",
       "cameoCode": "190",
@@ -1955,24 +2089,9 @@
       },
       "actors": [
         {
-          "name": "ABUJA",
-          "role": "initiator",
-          "code": "NGA"
-        },
-        {
-          "name": "REUTERS",
+          "name": "OPPOSITION SUPPORTER",
           "role": "target",
-          "code": "USAMED"
-        },
-        {
-          "name": "ARMED MEN",
-          "role": "initiator",
-          "code": "UAF"
-        },
-        {
-          "name": "ABUJA",
-          "role": "target",
-          "code": "NGA"
+          "code": "OPP"
         }
       ],
       "confidence": "unconfirmed",
@@ -1989,6 +2108,15 @@
           "publisher": "ksevradio.com",
           "publishedAt": "2026-12-05T12:45:00.000Z",
           "retrievedAt": "2026-12-05T14:34:45.364Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.riotimesonline.com/us-democracy-group-warns-nigeria-election/",
+          "publisher": "riotimesonline.com",
+          "publishedAt": "2026-12-05T22:30:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
         }
       ]
     },
@@ -1996,10 +2124,10 @@
       "id": "evt_0c2e8670d2ecd04f",
       "occurredAt": "2026-12-05T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-05T12:45:00.000Z",
+      "ingestedAt": "2026-12-05T22:00:00.000Z",
       "category": "armed_clash",
       "label": "Armed clash — Quetta, Balochistan, Pakistan",
-      "cameoCode": "190",
+      "cameoCode": "192",
       "location": {
         "lat": 30.199,
         "lon": 67.0097,
@@ -2010,26 +2138,26 @@
       },
       "actors": [
         {
-          "name": "PAKISTANI",
+          "name": "PAKISTAN",
           "role": "initiator",
           "code": "PAK"
         },
         {
-          "name": "LIBERATION ARMY",
-          "role": "initiator",
-          "code": "SEP"
-        },
-        {
-          "name": "PAKISTANI",
+          "name": "GUNMEN",
           "role": "target",
-          "code": "PAK"
+          "code": "UAF"
+        },
+        {
+          "name": "IRAN",
+          "role": "target",
+          "code": "IRN"
         }
       ],
       "confidence": "unconfirmed",
       "severity": 4,
       "intensity": 2,
-      "reportCount": 1,
-      "distinctPublishers": 1,
+      "reportCount": 2,
+      "distinctPublishers": 2,
       "provenance": [
         {
           "sourceId": "gdelt",
@@ -2039,6 +2167,24 @@
           "publisher": "presstv.co.uk",
           "publishedAt": "2026-12-05T12:45:00.000Z",
           "retrievedAt": "2026-12-05T14:34:45.364Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.wsbradio.com/news/world/australia-says-least/DWXV4QL6CU57RJ7DZ2MRM6SIWU/",
+          "publisher": "wsbradio.com",
+          "publishedAt": "2026-12-05T21:00:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://dnd.com.pk/reko-diq-project-attack-targets-pakistans-roadmap-to-reach-russia-via-iran/330965/",
+          "publisher": "dnd.com.pk",
+          "publishedAt": "2026-12-05T22:00:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
         }
       ]
     },
@@ -2046,7 +2192,7 @@
       "id": "evt_50a81016977dd1a4",
       "occurredAt": "2026-12-05T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-05T13:45:00.000Z",
+      "ingestedAt": "2026-12-05T22:15:00.000Z",
       "category": "armed_clash",
       "label": "Armed clash — Balochistan, Balochistan, Pakistan",
       "cameoCode": "190",
@@ -2060,33 +2206,33 @@
       },
       "actors": [
         {
-          "name": "PAKISTAN",
-          "role": "initiator",
-          "code": "PAKCOP"
-        },
-        {
-          "name": "MILITANT",
-          "role": "target",
-          "code": "UAF"
-        },
-        {
           "name": "PAKISTANI",
+          "role": "target",
+          "code": "PAKLAB"
+        },
+        {
+          "name": "PAKISTAN",
           "role": "initiator",
           "code": "PAK"
         },
         {
           "name": "PAKISTAN",
           "role": "target",
-          "code": "PAKCOP"
+          "code": "PAKLAB"
         },
         {
           "name": "GUNMEN",
-          "role": "initiator",
+          "role": "target",
           "code": "UAF"
         },
         {
+          "name": "AUSTRALIAN",
+          "role": "initiator",
+          "code": "AUS"
+        },
+        {
           "name": "PAKISTANI",
-          "role": "target",
+          "role": "initiator",
           "code": "PAK"
         }
       ],
@@ -2149,6 +2295,51 @@
           "publisher": "hawaiitribune-herald.com",
           "publishedAt": "2026-12-05T13:45:00.000Z",
           "retrievedAt": "2026-12-05T14:34:45.364Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.theguardian.com/australia-news/2026/dec/06/one-australian-hostage-killed-by-militants-in-pakistan-barrick-reko-diq-mine-attack",
+          "publisher": "The Guardian",
+          "publishedAt": "2026-12-05T22:15:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.ibtimes.co.uk/pakistan-reko-diq-mining-project-hostage-attack-1836883",
+          "publisher": "ibtimes.co.uk",
+          "publishedAt": "2026-12-05T21:00:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.wsbradio.com/news/world/australia-says-least/DWXV4QL6CU57RJ7DZ2MRM6SIWU/",
+          "publisher": "wsbradio.com",
+          "publishedAt": "2026-12-05T21:00:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://krdo.com/news/national-world/cnn-world/2026/12/05/hostages-including-foreign-nationals-taken-in-pakistan-says-provincial-official/",
+          "publisher": "krdo.com",
+          "publishedAt": "2026-12-05T21:30:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.brisbanetimes.com.au/national/one-australian-killed-others-now-safe-in-pakistan-gold-mine-attack-20261206-p61k3r.html",
+          "publisher": "brisbanetimes.com.au",
+          "publishedAt": "2026-12-05T22:00:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
         }
       ]
     },
@@ -2156,10 +2347,10 @@
       "id": "evt_2101d83b475ea2b9",
       "occurredAt": "2026-12-05T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-05T13:45:00.000Z",
+      "ingestedAt": "2026-12-05T21:30:00.000Z",
       "category": "armed_clash",
       "label": "Armed clash — Kaniv, Cherkas'ka Oblast', Ukraine",
-      "cameoCode": "194",
+      "cameoCode": "190",
       "location": {
         "lat": 49.7518,
         "lon": 31.46,
@@ -2170,24 +2361,9 @@
       },
       "actors": [
         {
-          "name": "RUSSIA",
-          "role": "initiator",
-          "code": "RUS"
-        },
-        {
           "name": "UKRAINE",
           "role": "initiator",
           "code": "UKR"
-        },
-        {
-          "name": "KYIV",
-          "role": "initiator",
-          "code": "UKR"
-        },
-        {
-          "name": "RUSSIA",
-          "role": "target",
-          "code": "RUS"
         }
       ],
       "confidence": "reported",
@@ -2222,6 +2398,15 @@
           "publisher": "aninews.in",
           "publishedAt": "2026-12-05T13:45:00.000Z",
           "retrievedAt": "2026-12-05T14:34:45.364Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.azernews.az/region/268741.html",
+          "publisher": "azernews.az",
+          "publishedAt": "2026-12-05T21:30:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
         }
       ]
     },
@@ -2229,7 +2414,7 @@
       "id": "evt_73c480f16684c54d",
       "occurredAt": "2026-12-05T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-05T13:15:00.000Z",
+      "ingestedAt": "2026-12-05T22:15:00.000Z",
       "category": "armed_clash",
       "label": "Armed clash — Reko Diq, Balochistan, Pakistan",
       "cameoCode": "190",
@@ -2243,34 +2428,34 @@
       },
       "actors": [
         {
-          "name": "MILITANT",
+          "name": "CHIEF MINISTER",
           "role": "initiator",
-          "code": "UAF"
+          "code": "GOV"
+        },
+        {
+          "name": "PAKISTAN",
+          "role": "initiator",
+          "code": "PAKGOV"
+        },
+        {
+          "name": "PAKISTANI",
+          "role": "target",
+          "code": "PAKCVL"
+        },
+        {
+          "name": "PAKISTANI",
+          "role": "initiator",
+          "code": "PAK"
         },
         {
           "name": "PAKISTAN",
           "role": "target",
-          "code": "PAK"
+          "code": "PAKGOV"
         },
         {
-          "name": "SECURITY PERSONNEL",
+          "name": "SECURITY FORCE",
           "role": "target",
-          "code": "MIL"
-        },
-        {
-          "name": "ASSUR",
-          "role": "initiator",
-          "code": "IRQ"
-        },
-        {
-          "name": "SECURITY PERSONNEL",
-          "role": "initiator",
-          "code": "MIL"
-        },
-        {
-          "name": "MILITANT",
-          "role": "target",
-          "code": "UAF"
+          "code": "COP"
         }
       ],
       "confidence": "reported",
@@ -2314,6 +2499,42 @@
           "publisher": "the-star.co.ke",
           "publishedAt": "2026-12-05T13:15:00.000Z",
           "retrievedAt": "2026-12-05T14:34:45.364Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.theguardian.com/australia-news/2026/dec/06/one-australian-hostage-killed-by-militants-in-pakistan-barrick-reko-diq-mine-attack",
+          "publisher": "The Guardian",
+          "publishedAt": "2026-12-05T22:15:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.oneindia.com/international/pakistan-ends-reko-diq-mine-hostage-crisis-7-attackers-killed-8-dead-including-3-foreign-workers-8280713.html",
+          "publisher": "oneindia.com",
+          "publishedAt": "2026-12-05T20:45:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.moreechampion.com.au/story/9403756/australian-killed-others-safe-in-pakistan-mine-attack/",
+          "publisher": "moreechampion.com.au",
+          "publishedAt": "2026-12-05T22:15:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.sbs.com.au/news/article/australian-hostage-killed-pakistan-mine-attack-reko-diq-barrick/hk36cksjv",
+          "publisher": "sbs.com.au",
+          "publishedAt": "2026-12-05T22:15:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
         }
       ]
     },
@@ -2406,10 +2627,10 @@
       "id": "evt_f66d1e3e148f5c32",
       "occurredAt": "2026-12-05T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-05T13:00:00.000Z",
+      "ingestedAt": "2026-12-05T22:15:00.000Z",
       "category": "armed_assault",
       "label": "Armed assault — Karaj, Tehran, Iran",
-      "cameoCode": "1823",
+      "cameoCode": "180",
       "location": {
         "lat": 35.8355,
         "lon": 51.0103,
@@ -2420,8 +2641,8 @@
       },
       "actors": [
         {
-          "name": "IRANIAN",
-          "role": "target",
+          "name": "IRAN",
+          "role": "initiator",
           "code": "IRN"
         }
       ],
@@ -2439,6 +2660,15 @@
           "publisher": "dailymail.com",
           "publishedAt": "2026-12-05T13:00:00.000Z",
           "retrievedAt": "2026-12-05T14:34:45.364Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://radaronline.com/p/iranian-father-killing-daughter-refused-testify-mother-in-divorce-case/",
+          "publisher": "radaronline.com",
+          "publishedAt": "2026-12-05T22:15:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
         }
       ]
     },
@@ -2446,10 +2676,10 @@
       "id": "evt_5951bc2173749747",
       "occurredAt": "2026-12-05T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-05T13:00:00.000Z",
+      "ingestedAt": "2026-12-05T22:15:00.000Z",
       "category": "armed_clash",
       "label": "Armed clash — Fitna, Punjab, Pakistan",
-      "cameoCode": "190",
+      "cameoCode": "193",
       "location": {
         "lat": 30.2667,
         "lon": 72.9833,
@@ -2460,34 +2690,14 @@
       },
       "actors": [
         {
-          "name": "SECURITY PERSONNEL",
-          "role": "target",
-          "code": "MIL"
-        },
-        {
-          "name": "ASSUR",
-          "role": "initiator",
-          "code": "IRQ"
-        },
-        {
-          "name": "PAKISTAN",
-          "role": "target",
-          "code": "PAK"
-        },
-        {
-          "name": "SECURITY PERSONNEL",
-          "role": "initiator",
-          "code": "MIL"
-        },
-        {
           "name": "PAKISTAN",
           "role": "initiator",
-          "code": "PAK"
+          "code": "PAKGOV"
         },
         {
-          "name": "HINDUSTAN",
+          "name": "GUNMEN",
           "role": "target",
-          "code": "IND"
+          "code": "UAF"
         }
       ],
       "confidence": "reported",
@@ -2504,6 +2714,15 @@
           "publisher": "The Express Tribune",
           "publishedAt": "2026-12-05T13:00:00.000Z",
           "retrievedAt": "2026-12-05T14:34:45.364Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.sbs.com.au/news/article/australian-hostage-killed-pakistan-mine-attack-reko-diq-barrick/hk36cksjv",
+          "publisher": "sbs.com.au",
+          "publishedAt": "2026-12-05T22:15:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
         }
       ]
     },
@@ -2945,7 +3164,7 @@
       "id": "evt_0b654f56dfecf840",
       "occurredAt": "2026-12-05T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-05T13:00:00.000Z",
+      "ingestedAt": "2026-12-05T22:15:00.000Z",
       "category": "armed_clash",
       "label": "Armed clash — Karaj, Tehran, Iran",
       "cameoCode": "190",
@@ -2959,14 +3178,19 @@
       },
       "actors": [
         {
+          "name": "PROSECUTOR",
+          "role": "target",
+          "code": "JUD"
+        },
+        {
           "name": "IRAN",
           "role": "initiator",
           "code": "IRN"
         },
         {
-          "name": "LOCAL MEDIA",
+          "name": "IRAN",
           "role": "target",
-          "code": "MED"
+          "code": "IRNJUD"
         }
       ],
       "confidence": "unconfirmed",
@@ -2983,6 +3207,15 @@
           "publisher": "dailymail.com",
           "publishedAt": "2026-12-05T13:00:00.000Z",
           "retrievedAt": "2026-12-05T14:34:45.364Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://radaronline.com/p/iranian-father-killing-daughter-refused-testify-mother-in-divorce-case/",
+          "publisher": "radaronline.com",
+          "publishedAt": "2026-12-05T22:15:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
         }
       ]
     },
@@ -4076,10 +4309,10 @@
       "id": "evt_9a240c0241204b6c",
       "occurredAt": "2026-12-05T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-05T13:45:00.000Z",
+      "ingestedAt": "2026-12-05T22:15:00.000Z",
       "category": "armed_assault",
       "label": "Armed assault — Chagai, Balochistan, Pakistan",
-      "cameoCode": "180",
+      "cameoCode": "181",
       "location": {
         "lat": 26.4681,
         "lon": 65.785,
@@ -4114,6 +4347,15 @@
           "publisher": "inquisitr.com",
           "publishedAt": "2026-12-05T13:45:00.000Z",
           "retrievedAt": "2026-12-05T14:34:45.364Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.moreechampion.com.au/story/9403756/australian-killed-others-safe-in-pakistan-mine-attack/",
+          "publisher": "moreechampion.com.au",
+          "publishedAt": "2026-12-05T22:15:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
         }
       ]
     },
@@ -4436,10 +4678,10 @@
       "id": "evt_1d29c7f22dd611c0",
       "occurredAt": "2026-12-05T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-05T13:45:00.000Z",
+      "ingestedAt": "2026-12-05T21:30:00.000Z",
       "category": "siege_blockade",
       "label": "Siege or blockade — Tehran, Tehran, Iran",
-      "cameoCode": "191",
+      "cameoCode": "1723",
       "location": {
         "lat": 35.75,
         "lon": 51.5148,
@@ -4450,14 +4692,14 @@
       },
       "actors": [
         {
-          "name": "IRAN",
+          "name": "WASHINGTON",
           "role": "initiator",
-          "code": "IRN"
+          "code": "USA"
         },
         {
-          "name": "NAVAL",
+          "name": "IRAN",
           "role": "target",
-          "code": "MIL"
+          "code": "IRN"
         }
       ],
       "confidence": "unconfirmed",
@@ -4474,6 +4716,15 @@
           "publisher": "realclearpolitics.com",
           "publishedAt": "2026-12-05T13:45:00.000Z",
           "retrievedAt": "2026-12-05T14:34:45.364Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.theyeshivaworld.com/news/israel-news/2632604/iran-standoff-foreign-minister-admits-u-s-sanctions-are-hurting-tehran-warns-renewed-war-could-erupt-at-any-moment.html",
+          "publisher": "theyeshivaworld.com",
+          "publishedAt": "2026-12-05T21:30:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
         }
       ]
     },
@@ -4519,6 +4770,1342 @@
           "publisher": "naturalnews.com",
           "publishedAt": "2026-12-05T13:45:00.000Z",
           "retrievedAt": "2026-12-05T14:34:45.364Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_b98fd7b324ba4006",
+      "occurredAt": "2026-12-05T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-05T21:30:00.000Z",
+      "category": "aerial_strike",
+      "label": "Aerial or missile strike — Kyiv, Kyyiv, Misto, Ukraine",
+      "cameoCode": "195",
+      "location": {
+        "lat": 50.4333,
+        "lon": 30.5167,
+        "name": "Kyiv, Kyyiv, Misto, Ukraine",
+        "countryFips": "UP",
+        "adm1": "UP12",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "AIR FORCE",
+          "role": "initiator",
+          "code": "MIL"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 5,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.azernews.az/region/268741.html",
+          "publisher": "azernews.az",
+          "publishedAt": "2026-12-05T21:30:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_4d3d6f882e0766f3",
+      "occurredAt": "2026-12-05T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-05T21:45:00.000Z",
+      "category": "aerial_strike",
+      "label": "Aerial or missile strike — Gwadar, Balochistan, Pakistan",
+      "cameoCode": "195",
+      "location": {
+        "lat": 25.1216,
+        "lon": 62.3254,
+        "name": "Gwadar, Balochistan, Pakistan",
+        "countryFips": "PK",
+        "adm1": "PK02",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "MILITANT",
+          "role": "initiator",
+          "code": "UAF"
+        },
+        {
+          "name": "AUSTRALIA",
+          "role": "target",
+          "code": "AUS"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 5,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.theadvocate.com.au/story/9403789/aussie-and-seven-others-killed-in-pakistan-mine-attack/",
+          "publisher": "theadvocate.com.au",
+          "publishedAt": "2026-12-05T21:45:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_bb64661c3b57c713",
+      "occurredAt": "2026-12-05T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-05T21:45:00.000Z",
+      "category": "aerial_strike",
+      "label": "Aerial or missile strike — Islamabad, Islamabad, Pakistan",
+      "cameoCode": "195",
+      "location": {
+        "lat": 33.7,
+        "lon": 73.1667,
+        "name": "Islamabad, Islamabad, Pakistan",
+        "countryFips": "PK",
+        "adm1": "PK08",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "MILITANT",
+          "role": "initiator",
+          "code": "UAF"
+        },
+        {
+          "name": "AUSTRALIA",
+          "role": "target",
+          "code": "AUS"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 5,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.theadvocate.com.au/story/9403789/aussie-and-seven-others-killed-in-pakistan-mine-attack/",
+          "publisher": "theadvocate.com.au",
+          "publishedAt": "2026-12-05T21:45:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_92ea67bd483462f2",
+      "occurredAt": "2026-12-05T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-05T22:30:00.000Z",
+      "category": "aerial_strike",
+      "label": "Aerial or missile strike — Shabelle, Bay, Somalia",
+      "cameoCode": "195",
+      "location": {
+        "lat": 2.19037,
+        "lon": 42.8761,
+        "name": "Shabelle, Bay, Somalia",
+        "countryFips": "SO",
+        "adm1": "SO04",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "SOMALIA",
+          "role": "initiator",
+          "code": "SOMGOVMIL"
+        },
+        {
+          "name": "SOMALIA",
+          "role": "target",
+          "code": "SOM"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 5,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.riotimesonline.com/somalia-says-airstrike-killed-al-shabaab-bomb-commander/",
+          "publisher": "riotimesonline.com",
+          "publishedAt": "2026-12-05T22:30:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_f3c8dc1e80d7433b",
+      "occurredAt": "2026-12-05T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-05T20:45:00.000Z",
+      "category": "armed_clash",
+      "label": "Armed clash — Gashish, Nigeria (general), Nigeria",
+      "cameoCode": "190",
+      "location": {
+        "lat": 9.45,
+        "lon": 8.76667,
+        "name": "Gashish, Nigeria (general), Nigeria",
+        "countryFips": "NI",
+        "adm1": "NI00",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "RESIDENTS",
+          "role": "target",
+          "code": "CVL"
+        },
+        {
+          "name": "COMMUNITY",
+          "role": "initiator",
+          "code": "CVL"
+        },
+        {
+          "name": "NIGERIA",
+          "role": "target",
+          "code": "NGA"
+        },
+        {
+          "name": "GOVERNMENT",
+          "role": "initiator",
+          "code": "GOV"
+        },
+        {
+          "name": "SECURITY PERSONNEL",
+          "role": "target",
+          "code": "MIL"
+        },
+        {
+          "name": "NIGERIA",
+          "role": "initiator",
+          "code": "NGA"
+        }
+      ],
+      "confidence": "reported",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.premiumtimesng.com/regional/north-central/930361-plateau-attacks-death-toll-hits-62-as-apc-pdp-suspend-political-activities.html",
+          "publisher": "Premium Times",
+          "publishedAt": "2026-12-05T20:45:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_f860d6f7f51f8337",
+      "occurredAt": "2026-12-05T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-05T20:45:00.000Z",
+      "category": "armed_clash",
+      "label": "Armed clash — Blue Nile State, An Nil al Azraq, Sudan",
+      "cameoCode": "190",
+      "location": {
+        "lat": 11.15,
+        "lon": 34.1,
+        "name": "Blue Nile State, An Nil al Azraq, Sudan",
+        "countryFips": "SU",
+        "adm1": "SU42",
+        "precision": "adm1"
+      },
+      "actors": [
+        {
+          "name": "SUDAN",
+          "role": "target",
+          "code": "SDN"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.thereporterethiopia.com/53910/",
+          "publisher": "thereporterethiopia.com",
+          "publishedAt": "2026-12-05T20:45:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_513ecc158115da32",
+      "occurredAt": "2026-12-05T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-05T20:45:00.000Z",
+      "category": "armed_clash",
+      "label": "Armed clash — Zaporizhzhya, Zaporiz'ka Oblast', Ukraine",
+      "cameoCode": "190",
+      "location": {
+        "lat": 47.8229,
+        "lon": 35.1903,
+        "name": "Zaporizhzhya, Zaporiz'ka Oblast', Ukraine",
+        "countryFips": "UP",
+        "adm1": "UP26",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "VILLAGE",
+          "role": "initiator",
+          "code": "CVL"
+        },
+        {
+          "name": "UKRAINE",
+          "role": "target",
+          "code": "UKR"
+        },
+        {
+          "name": "UKRAINE",
+          "role": "initiator",
+          "code": "UKRCVL"
+        }
+      ],
+      "confidence": "reported",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.rferl.org/a/33913991.html",
+          "publisher": "Radio Free Europe/Radio Liberty",
+          "publishedAt": "2026-12-05T20:45:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_67979e17e0068e0d",
+      "occurredAt": "2026-12-05T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-05T20:45:00.000Z",
+      "category": "armed_assault",
+      "label": "Armed assault — Zaporizhzhya, Zaporiz'ka Oblast', Ukraine",
+      "cameoCode": "182",
+      "location": {
+        "lat": 47.8229,
+        "lon": 35.1903,
+        "name": "Zaporizhzhya, Zaporiz'ka Oblast', Ukraine",
+        "countryFips": "UP",
+        "adm1": "UP26",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "UKRAINE",
+          "role": "initiator",
+          "code": "UKR"
+        },
+        {
+          "name": "RUSSIAN",
+          "role": "target",
+          "code": "RUS"
+        }
+      ],
+      "confidence": "reported",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.rferl.org/a/33913991.html",
+          "publisher": "Radio Free Europe/Radio Liberty",
+          "publishedAt": "2026-12-05T20:45:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_d6890412318c7d85",
+      "occurredAt": "2026-12-05T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-05T21:00:00.000Z",
+      "category": "armed_clash",
+      "label": "Armed clash — Wadala, Maharashtra, India",
+      "cameoCode": "190",
+      "location": {
+        "lat": 20.3833,
+        "lon": 73.9833,
+        "name": "Wadala, Maharashtra, India",
+        "countryFips": "IN",
+        "adm1": "IN16",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "ACTOR",
+          "role": "target",
+          "code": "ELI"
+        },
+        {
+          "name": "POLICE OFFICER",
+          "role": "initiator",
+          "code": "COP"
+        },
+        {
+          "name": "ACTOR",
+          "role": "initiator",
+          "code": "ELI"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.khaama.com/bollywood-actor-john-abraham-nearly-killed-in-film-shooting-795/",
+          "publisher": "khaama.com",
+          "publishedAt": "2026-12-05T21:00:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_805cfb657d991de8",
+      "occurredAt": "2026-12-05T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-05T21:15:00.000Z",
+      "category": "armed_clash",
+      "label": "Armed clash — Haryana, Haryana, India",
+      "cameoCode": "190",
+      "location": {
+        "lat": 29.6161,
+        "lon": 76.9806,
+        "name": "Haryana, Haryana, India",
+        "countryFips": "IN",
+        "adm1": "IN10",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "CHINA",
+          "role": "target",
+          "code": "CHN"
+        },
+        {
+          "name": "CHINA",
+          "role": "initiator",
+          "code": "CHN"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.ibtimes.co.in/maatrubhumi-song-row-salman-khan-moves-supreme-court-against-hc-order-restricting-madirapan-over-908931",
+          "publisher": "ibtimes.co.in",
+          "publishedAt": "2026-12-05T21:15:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_9b0a7989b0eab07f",
+      "occurredAt": "2026-12-05T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-05T21:15:00.000Z",
+      "category": "armed_assault",
+      "label": "Armed assault — Sihora, Maharashtra, India",
+      "cameoCode": "180",
+      "location": {
+        "lat": 21.4833,
+        "lon": 79.85,
+        "name": "Sihora, Maharashtra, India",
+        "countryFips": "IN",
+        "adm1": "IN16",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "VILLAGER",
+          "role": "initiator",
+          "code": "CVL"
+        },
+        {
+          "name": "SCHOOL",
+          "role": "target",
+          "code": "EDU"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.prokerala.com/news/articles/a1845278.html",
+          "publisher": "prokerala.com",
+          "publishedAt": "2026-12-05T21:15:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_5030e5ba948afcd5",
+      "occurredAt": "2026-12-05T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-05T21:15:00.000Z",
+      "category": "armed_clash",
+      "label": "Armed clash — Aurad, Karnataka, India",
+      "cameoCode": "193",
+      "location": {
+        "lat": 18.25,
+        "lon": 77.4333,
+        "name": "Aurad, Karnataka, India",
+        "countryFips": "IN",
+        "adm1": "IN19",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "KARNATAKA",
+          "role": "initiator",
+          "code": "INDCVL"
+        },
+        {
+          "name": "ACTIVIST",
+          "role": "target",
+          "code": "OPP"
+        },
+        {
+          "name": "ACTIVIST",
+          "role": "initiator",
+          "code": "OPP"
+        },
+        {
+          "name": "VILLAGE",
+          "role": "target",
+          "code": "CVL"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.prokerala.com/news/articles/a1845277.html",
+          "publisher": "prokerala.com",
+          "publishedAt": "2026-12-05T21:15:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_d6521d9fc54a121d",
+      "occurredAt": "2026-12-05T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-05T21:15:00.000Z",
+      "category": "armed_assault",
+      "label": "Armed assault — Guanare, Portuguesa, Venezuela",
+      "cameoCode": "182",
+      "location": {
+        "lat": 9.04183,
+        "lon": -69.7421,
+        "name": "Guanare, Portuguesa, Venezuela",
+        "countryFips": "VE",
+        "adm1": "VE18",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "VENEZUELAN",
+          "role": "initiator",
+          "code": "VEN"
+        },
+        {
+          "name": "VENEZUELA",
+          "role": "target",
+          "code": "VENOPP"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://aa.com.tr/en/americas/venezuelan-opposition-leader-machado-s-convoy-attacked-with-stones-sticks/4149168",
+          "publisher": "aa.com.tr",
+          "publishedAt": "2026-12-05T21:15:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_e31710d81170a818",
+      "occurredAt": "2026-12-05T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-05T21:15:00.000Z",
+      "category": "armed_clash",
+      "label": "Armed clash — Dhamar, Dhamar, Yemen",
+      "cameoCode": "190",
+      "location": {
+        "lat": 14.5427,
+        "lon": 44.4051,
+        "name": "Dhamar, Dhamar, Yemen",
+        "countryFips": "YM",
+        "adm1": "YM11",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "YEMEN",
+          "role": "initiator",
+          "code": "YEM"
+        },
+        {
+          "name": "SAUDI",
+          "role": "target",
+          "code": "SAU"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://aa.com.tr/en/middle-east/saudi-led-coalition-says-it-strikes-2-ballistic-missile-launchers-in-yemen/4149202",
+          "publisher": "aa.com.tr",
+          "publishedAt": "2026-12-05T21:15:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_acf309acfeba462a",
+      "occurredAt": "2026-12-05T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-05T22:30:00.000Z",
+      "category": "armed_clash",
+      "label": "Armed clash — Islamabad, Islamabad, Pakistan",
+      "cameoCode": "190",
+      "location": {
+        "lat": 33.7,
+        "lon": 73.1667,
+        "name": "Islamabad, Islamabad, Pakistan",
+        "countryFips": "PK",
+        "adm1": "PK08",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "CHINESE",
+          "role": "initiator",
+          "code": "CHN"
+        },
+        {
+          "name": "SEPARATIST",
+          "role": "target",
+          "code": "SEP"
+        },
+        {
+          "name": "CHINA",
+          "role": "initiator",
+          "code": "CHN"
+        },
+        {
+          "name": "THE US",
+          "role": "target",
+          "code": "USA"
+        },
+        {
+          "name": "PAKISTAN",
+          "role": "initiator",
+          "code": "PAK"
+        },
+        {
+          "name": "AFRICA",
+          "role": "target",
+          "code": "AFRCVL"
+        }
+      ],
+      "confidence": "reported",
+      "severity": 4,
+      "intensity": 3,
+      "reportCount": 5,
+      "distinctPublishers": 5,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.arabnews.com/world/australian-south-african-nationals-among-eight-killed-in-pakistans-barricks-gold-mine-attack-3015378",
+          "publisher": "Arab News",
+          "publishedAt": "2026-12-05T21:30:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.al-monitor.com/originals/2026/12/australian-south-african-nationals-among-eight-killed-pakistans-barricks-gold",
+          "publisher": "Al-Monitor",
+          "publishedAt": "2026-12-05T21:45:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://krdo.com/news/national-world/cnn-world/2026/12/05/hostages-including-foreign-nationals-taken-in-pakistan-says-provincial-official/",
+          "publisher": "krdo.com",
+          "publishedAt": "2026-12-05T21:30:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.theadvocate.com.au/story/9403789/aussie-and-seven-others-killed-in-pakistan-mine-attack/",
+          "publisher": "theadvocate.com.au",
+          "publishedAt": "2026-12-05T21:45:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://en.dailypakistan.com.pk/05-Dec-2026/kp-governors-rule-new-provinces-debate-in-focus-as-parliament-session-summoned-for-dec-8",
+          "publisher": "en.dailypakistan.com.pk",
+          "publishedAt": "2026-12-05T22:30:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_f335a7cf23c37da9",
+      "occurredAt": "2026-12-05T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-05T21:30:00.000Z",
+      "category": "armed_clash",
+      "label": "Armed clash — Suchiate, Chiapas, Mexico",
+      "cameoCode": "192",
+      "location": {
+        "lat": 14.6833,
+        "lon": -92.15,
+        "name": "Suchiate, Chiapas, Mexico",
+        "countryFips": "MX",
+        "adm1": "MX05",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "UNITED STATES",
+          "role": "initiator",
+          "code": "USACVL"
+        },
+        {
+          "name": "MEXICO",
+          "role": "target",
+          "code": "MEX"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://nypost.com/2026/12/05/us-news/border-patrol-chief-gives-blunt-response-to-native-american-tribe-fighting-trumps-wall-in-court/",
+          "publisher": "nypost.com",
+          "publishedAt": "2026-12-05T21:30:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_258e353afd8e58dc",
+      "occurredAt": "2026-12-05T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-05T21:45:00.000Z",
+      "category": "armed_clash",
+      "label": "Armed clash — Gwadar, Balochistan, Pakistan",
+      "cameoCode": "190",
+      "location": {
+        "lat": 25.1216,
+        "lon": 62.3254,
+        "name": "Gwadar, Balochistan, Pakistan",
+        "countryFips": "PK",
+        "adm1": "PK02",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "CHINESE",
+          "role": "initiator",
+          "code": "CHN"
+        },
+        {
+          "name": "SEPARATIST",
+          "role": "target",
+          "code": "SEP"
+        }
+      ],
+      "confidence": "reported",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.al-monitor.com/originals/2026/12/australian-south-african-nationals-among-eight-killed-pakistans-barricks-gold",
+          "publisher": "Al-Monitor",
+          "publishedAt": "2026-12-05T21:45:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_b9dfd688cabeb5d9",
+      "occurredAt": "2026-12-05T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-05T21:45:00.000Z",
+      "category": "armed_clash",
+      "label": "Armed clash — Tamil Nadu, Tamil Nadu, India",
+      "cameoCode": "190",
+      "location": {
+        "lat": 11,
+        "lon": 78,
+        "name": "Tamil Nadu, Tamil Nadu, India",
+        "countryFips": "IN",
+        "adm1": "IN25",
+        "precision": "adm1"
+      },
+      "actors": [
+        {
+          "name": "GOVERNMENT",
+          "role": "initiator",
+          "code": "GOV"
+        },
+        {
+          "name": "TAMIL NADU",
+          "role": "target",
+          "code": "IND"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.tamilguardian.com/content/india-cannot-have-it-both-ways",
+          "publisher": "tamilguardian.com",
+          "publishedAt": "2026-12-05T21:45:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_961006175cad0161",
+      "occurredAt": "2026-12-05T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-05T21:45:00.000Z",
+      "category": "armed_clash",
+      "label": "Armed clash — Allahu Akbar, Khorasan-e Ra?avi, Iran",
+      "cameoCode": "193",
+      "location": {
+        "lat": 37.2638,
+        "lon": 58.965,
+        "name": "Allahu Akbar, Khorasan-e Ra?avi, Iran",
+        "countryFips": "IR",
+        "adm1": "IR42",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "TERRORIST",
+          "role": "initiator",
+          "code": "UAF"
+        },
+        {
+          "name": "UNITED STATES",
+          "role": "target",
+          "code": "USA"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://pjmedia.com/catherinesalgado/2026/12/05/fort-hood-mass-murdering-terrorist-finally-receives-sentence-of-death-n4960070",
+          "publisher": "pjmedia.com",
+          "publishedAt": "2026-12-05T21:45:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_069c63c03c5596dd",
+      "occurredAt": "2026-12-05T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-05T21:45:00.000Z",
+      "category": "armed_assault",
+      "label": "Armed assault — Allahu Akbar, Khorasan-e Ra?avi, Iran",
+      "cameoCode": "182",
+      "location": {
+        "lat": 37.2638,
+        "lon": 58.965,
+        "name": "Allahu Akbar, Khorasan-e Ra?avi, Iran",
+        "countryFips": "IR",
+        "adm1": "IR42",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "UNITED STATES",
+          "role": "initiator",
+          "code": "USA"
+        },
+        {
+          "name": "TERRORIST",
+          "role": "target",
+          "code": "UAF"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://pjmedia.com/catherinesalgado/2026/12/05/fort-hood-mass-murdering-terrorist-finally-receives-sentence-of-death-n4960070",
+          "publisher": "pjmedia.com",
+          "publishedAt": "2026-12-05T21:45:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_d571d523d86ab442",
+      "occurredAt": "2026-12-05T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-05T22:00:00.000Z",
+      "category": "armed_clash",
+      "label": "Armed clash — Lahore, Punjab, Pakistan",
+      "cameoCode": "190",
+      "location": {
+        "lat": 31.5497,
+        "lon": 74.3436,
+        "name": "Lahore, Punjab, Pakistan",
+        "countryFips": "PK",
+        "adm1": "PK04",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "PAKISTAN",
+          "role": "initiator",
+          "code": "PAK"
+        },
+        {
+          "name": "JOURNALIST",
+          "role": "target",
+          "code": "MED"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://dnd.com.pk/reko-diq-project-attack-targets-pakistans-roadmap-to-reach-russia-via-iran/330965/",
+          "publisher": "dnd.com.pk",
+          "publishedAt": "2026-12-05T22:00:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_6f4ef7eba04340df",
+      "occurredAt": "2026-12-05T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-05T22:30:00.000Z",
+      "category": "armed_clash",
+      "label": "Armed clash — Juba, Wilayat Bahr al Jabal, South Sudan",
+      "cameoCode": "190",
+      "location": {
+        "lat": 4.84597,
+        "lon": 31.6012,
+        "name": "Juba, Wilayat Bahr al Jabal, South Sudan",
+        "countryFips": "OD",
+        "adm1": "OD01",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "MINISTRY",
+          "role": "initiator",
+          "code": "GOV"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.riotimesonline.com/somalia-says-airstrike-killed-al-shabaab-bomb-commander/",
+          "publisher": "riotimesonline.com",
+          "publishedAt": "2026-12-05T22:30:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_34a61561cba19216",
+      "occurredAt": "2026-12-05T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-05T22:30:00.000Z",
+      "category": "armed_clash",
+      "label": "Armed clash — Shabelle, Bay, Somalia",
+      "cameoCode": "190",
+      "location": {
+        "lat": 2.19037,
+        "lon": 42.8761,
+        "name": "Shabelle, Bay, Somalia",
+        "countryFips": "SO",
+        "adm1": "SO04",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "MINISTRY",
+          "role": "initiator",
+          "code": "GOV"
+        },
+        {
+          "name": "SOMALIA",
+          "role": "target",
+          "code": "SOM"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.riotimesonline.com/somalia-says-airstrike-killed-al-shabaab-bomb-commander/",
+          "publisher": "riotimesonline.com",
+          "publishedAt": "2026-12-05T22:30:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_5ba7d93114aa9cb8",
+      "occurredAt": "2026-12-05T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-05T22:30:00.000Z",
+      "category": "armed_clash",
+      "label": "Armed clash — Multan, Punjab, Pakistan",
+      "cameoCode": "190",
+      "location": {
+        "lat": 30.1956,
+        "lon": 71.4753,
+        "name": "Multan, Punjab, Pakistan",
+        "countryFips": "PK",
+        "adm1": "PK04",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "ISLAMABAD",
+          "role": "initiator",
+          "code": "PAK"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.pakistanlink.org/Headlines/Dec26/04/11.htm",
+          "publisher": "pakistanlink.org",
+          "publishedAt": "2026-12-05T22:30:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_280ac24e54cf4b2c",
+      "occurredAt": "2026-12-05T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-05T22:30:00.000Z",
+      "category": "armed_clash",
+      "label": "Armed clash — Karachi, Sindh, Pakistan",
+      "cameoCode": "193",
+      "location": {
+        "lat": 24.8667,
+        "lon": 67.05,
+        "name": "Karachi, Sindh, Pakistan",
+        "countryFips": "PK",
+        "adm1": "PK05",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "PAKISTAN",
+          "role": "initiator",
+          "code": "PAK"
+        },
+        {
+          "name": "UNITED KINGDOM",
+          "role": "target",
+          "code": "GBR"
+        },
+        {
+          "name": "ITALY",
+          "role": "target",
+          "code": "ITA"
+        },
+        {
+          "name": "ROME",
+          "role": "target",
+          "code": "ITA"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.pakistanlink.org/Headlines/Dec26/04/01.htm",
+          "publisher": "pakistanlink.org",
+          "publishedAt": "2026-12-05T22:30:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_5a04a7f4a9be931e",
+      "occurredAt": "2026-12-05T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-05T22:30:00.000Z",
+      "category": "armed_clash",
+      "label": "Armed clash — Leego, Bay, Somalia",
+      "cameoCode": "190",
+      "location": {
+        "lat": 2.71632,
+        "lon": 44.5115,
+        "name": "Leego, Bay, Somalia",
+        "countryFips": "SO",
+        "adm1": "SO04",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "SOMALIA",
+          "role": "initiator",
+          "code": "SOMGOVMIL"
+        },
+        {
+          "name": "SOMALIA",
+          "role": "target",
+          "code": "SOM"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.riotimesonline.com/somalia-says-airstrike-killed-al-shabaab-bomb-commander/",
+          "publisher": "riotimesonline.com",
+          "publishedAt": "2026-12-05T22:30:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_23911c4e3556f924",
+      "occurredAt": "2026-12-05T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-05T22:30:00.000Z",
+      "category": "siege_blockade",
+      "label": "Siege or blockade — Karachi, Sindh, Pakistan",
+      "cameoCode": "191",
+      "location": {
+        "lat": 24.8667,
+        "lon": 67.05,
+        "name": "Karachi, Sindh, Pakistan",
+        "countryFips": "PK",
+        "adm1": "PK05",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "WORKER",
+          "role": "initiator",
+          "code": "LAB"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 3,
+      "intensity": 1,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.pakistanlink.org/Headlines/Dec26/04/12.htm",
+          "publisher": "pakistanlink.org",
+          "publishedAt": "2026-12-05T22:30:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_e5854c820fe3f65e",
+      "occurredAt": "2026-12-05T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-05T22:30:00.000Z",
+      "category": "siege_blockade",
+      "label": "Siege or blockade — Lahore, Punjab, Pakistan",
+      "cameoCode": "191",
+      "location": {
+        "lat": 31.5497,
+        "lon": 74.3436,
+        "name": "Lahore, Punjab, Pakistan",
+        "countryFips": "PK",
+        "adm1": "PK04",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "WORKER",
+          "role": "initiator",
+          "code": "LAB"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 3,
+      "intensity": 1,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.pakistanlink.org/Headlines/Dec26/04/12.htm",
+          "publisher": "pakistanlink.org",
+          "publishedAt": "2026-12-05T22:30:00.000Z",
+          "retrievedAt": "2026-12-05T22:25:08.101Z"
         }
       ]
     },
@@ -205923,51 +207510,6 @@
           "publisher": "marxist.com",
           "publishedAt": "2026-11-06T20:45:00.000Z",
           "retrievedAt": "2026-11-06T21:40:43.659Z"
-        }
-      ]
-    },
-    {
-      "id": "evt_6275cdc4ed4f012c",
-      "occurredAt": "2026-11-05T17:30:00.000Z",
-      "dateBasis": "report_date",
-      "ingestedAt": "2026-11-05T17:30:00.000Z",
-      "category": "violent_repression",
-      "label": "Violent repression — Moscow, Moskva, Russia",
-      "cameoCode": "175",
-      "location": {
-        "lat": 55.7522,
-        "lon": 37.6156,
-        "name": "Moscow, Moskva, Russia",
-        "countryFips": "RS",
-        "adm1": "RS48",
-        "precision": "city"
-      },
-      "actors": [
-        {
-          "name": "RUSSIA",
-          "role": "initiator",
-          "code": "RUS"
-        },
-        {
-          "name": "JAPAN",
-          "role": "target",
-          "code": "JPNMED"
-        }
-      ],
-      "confidence": "unconfirmed",
-      "severity": 3,
-      "intensity": 1,
-      "reportCount": 1,
-      "distinctPublishers": 1,
-      "provenance": [
-        {
-          "sourceId": "gdelt",
-          "sourceName": "GDELT 2.0 Event Database",
-          "sourceTier": 1,
-          "url": "https://www.euronews.com/2026/11/05/putin-seizes-russian-operations-of-cigarette-giant-japan-tobacco-international",
-          "publisher": "euronews.com",
-          "publishedAt": "2026-11-05T17:30:00.000Z",
-          "retrievedAt": "2026-11-05T18:52:04.462Z"
         }
       ]
     }
