@@ -46,3 +46,44 @@
 .method section { grid-template-columns: minmax(260px, 1fr) minmax(0, 2.2fr) !important; }
 .method section > *:not(h2) { font-size: 18px; line-height: 1.6; max-width: 72ch; }
 .method section > h2 { font-size: clamp(30px, 3.2vw, 52px) !important; line-height: 1 !important; }
+
+/* The figures behind the method. */
+.m-live { margin: 40px 0 20px; }
+.m-figs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #0E0E0C; color: #F4F2EC; }
+.m-figs p { margin: 0; padding: 30px 28px 34px; border-right: 1px solid #3A3934; font-size: 18px; line-height: 1.35; font-weight: 600; }
+.m-figs p:last-child { border-right: 0; }
+.m-figs b { display: block; font-family: var(--head); font-variation-settings: "opsz" 144; font-weight: 700; font-size: clamp(56px, 6vw, 104px); line-height: 0.9; letter-spacing: -0.03em; margin-bottom: 14px; }
+.m-red { color: #E5322D; }
+.m-two { display: grid; grid-template-columns: 1.4fr 1fr; gap: 56px; margin-top: 48px; }
+.m-h { font-family: var(--head); font-variation-settings: "opsz" 144; font-weight: 700; font-size: clamp(30px, 3vw, 48px); line-height: 1; letter-spacing: -0.02em; margin: 0 0 20px; padding-top: 14px; border-top: 3px solid var(--fg); }
+.m-live > .m-h { margin-top: 48px; }
+.m-cats { list-style: none; margin: 0; padding: 0; }
+.m-cats li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; padding: 10px 0; font-size: 18px; font-weight: 600; }
+.m-cat-v { font-variant-numeric: tabular-nums; font-weight: 700; }
+.m-cat-bar { grid-column: 1 / -1; height: 12px; background: #E5322D; min-width: 4px; }
+.m-rings { width: 100%; max-width: 420px; height: auto; }
+.m-rings text { font: 700 18px Inter, sans-serif; fill: var(--fg); }
+.m-note { font-size: 18px; line-height: 1.5; margin: 12px 0 0; }
+.m-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; counter-reset: s; }
+.m-steps li { position: relative; padding: 22px 26px 26px 0; margin-right: 26px; border-top: 3px solid #E5322D; display: grid; gap: 10px; align-content: start; }
+.m-steps li:not(:last-child)::after { content: ""; position: absolute; top: -10px; right: -18px; border: 8px solid transparent; border-left: 12px solid #E5322D; }
+.m-step-n { font-family: var(--head); font-variation-settings: "opsz" 144; font-weight: 700; font-size: 64px; line-height: 0.85; }
+.m-step-t { font-size: 19px; line-height: 1.3; font-weight: 700; }
+.m-step-s { font-size: 16px; font-weight: 600; color: #E5322D; }
+.m-status { font-size: 16px; font-weight: 600; margin: 34px 0 0; }
+
+/* The written sections as a dense two-column page instead of one long column. */
+.method article { display: grid; grid-template-columns: repeat(auto-fill, minmax(560px, 1fr)); gap: 0 56px; align-items: start; }
+.method article > .title, .method article > .standfirst, .method article > .m-live, .method article > #corrections, .method article > section:has(.corrections) { grid-column: 1 / -1; }
+.method section { display: block !important; margin-top: 48px !important; padding-top: 14px !important; border-top: 3px solid var(--fg) !important; }
+.method section > h2 { position: static !important; margin: 0 0 16px !important; font-size: clamp(28px, 2.6vw, 42px) !important; }
+.method section > *:not(h2) { max-width: none !important; }
+.method-sources { display: grid; grid-template-columns: minmax(150px, auto) 1fr; gap: 10px 20px; font-size: 17px; }
+.method-sources dt { font-weight: 700; }
+.method-sources dd { margin: 0; }
+@media (max-width: 1100px) { .m-figs { grid-template-columns: repeat(2, minmax(0, 1fr)); } .m-figs p:nth-child(2) { border-right: 0; } .m-steps { grid-template-columns: 1fr 1fr; row-gap: 20px; } .m-steps li::after { display: none; } .m-two { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .method article { grid-template-columns: 1fr; } .m-figs, .m-steps { grid-template-columns: 1fr; } .m-figs p { border-right: 0; border-bottom: 1px solid #3A3934; } }
+.method .m-live .m-h { font-family: var(--head) !important; font-size: clamp(30px, 3vw, 48px) !important; font-weight: 700 !important; letter-spacing: -0.02em !important; line-height: 1 !important; margin: 0 0 20px !important; }
+.method ul { list-style: none; padding-left: 0; }
+.method ul li { position: relative; padding-left: 26px; margin-bottom: 8px; }
+.method ul li::before { content: ""; position: absolute; left: 0; top: 0.75em; width: 14px; height: 3px; background: #E5322D; }
