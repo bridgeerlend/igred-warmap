@@ -47,6 +47,8 @@ const S = {
       currency: (m) => `World Bank, official exchange rate against the US dollar, ${m.from} to ${m.to}`,
     },
     span: (a, b) => `${a} to ${b}`,
+    next: 'Next election', inDays: (n) => n === 0 ? 'today' : n === 1 ? 'tomorrow' : `in ${n} days`, ago: (n) => n === 1 ? 'yesterday' : `${n} days ago`,
+    levelLong: { low: 'Low risk', elevated: 'Elevated risk', high: 'High risk' }, breakdown: 'What the score is made of', open: 'Open',
     sw: 'Norsk', light: 'Light', dark: 'Dark',
   },
   nb: {
@@ -90,6 +92,8 @@ const S = {
       currency: (m) => `Verdensbanken, offisiell valutakurs mot amerikanske dollar, ${m.from} til ${m.to}`,
     },
     span: (a, b) => `${a} til ${b}`,
+    next: 'Neste valg', inDays: (n) => n === 0 ? 'i dag' : n === 1 ? 'i morgen' : `om ${n} dager`, ago: (n) => n === 1 ? 'i går' : `for ${n} dager siden`,
+    levelLong: { low: 'Lav risiko', elevated: 'Forhøyet risiko', high: 'Høy risiko' }, breakdown: 'Hva scoren består av', open: 'Åpne',
     sw: 'English', light: 'Lys', dark: 'Mørk',
   },
 };
@@ -101,16 +105,78 @@ function fmt(v, digits) {
 let data = null;
 const open = new Set();
 
+const DAY_MS = 86400000;
+const today = () => { const d = new Date(); d.setUTCHours(0, 0, 0, 0); return d.getTime(); };
+const daysTo = (e) => Math.round((Date.parse(`${e.date}T00:00:00Z`) - today()) / DAY_MS);
+const when = (e) => { const n = daysTo(e); return n >= 0 ? t().inDays(n) : t().ago(-n); };
+
+/** The six indicators as one bar: each segment as wide as its weight, as dark as its risk. */
+function bar(e, big = false) {
+  const s = t();
+  const w = data.method.weights;
+  const total = data.method.indicators.reduce((a, id) => a + w[id], 0);
+  return h(big ? 'div.vbar.vbar-big' : 'div.vbar', { role: 'img', 'aria-label': s.breakdown },
+    ...data.method.indicators.map((id) => {
+      const ind = e.indicators.find((x) => x.id === id);
+      const r = ind && ind.risk !== null ? ind.risk : null;
+      return h('span.vbar-seg', {
+        style: `flex:${w[id] / total};--r:${r === null ? 0 : r / 100}`,
+        class: r === null ? 'vbar-seg vbar-none' : 'vbar-seg',
+        title: `${s.ind[id]}: ${r === null ? s.missing : fmt(r, 0)}`,
+      }, big ? h('span.vbar-label', null, h('b', null, r === null ? '–' : fmt(r, 0)), s.ind[id]) : null);
+    }));
+}
+
+function nextUp() {
+  const s = t();
+  const nb = prefs.lang === 'nb';
+  const e = data.elections.filter((x) => x.status === 'upcoming' && daysTo(x) >= 0).sort((a, b) => a.date.localeCompare(b.date))[0];
+  if (!e) return [];
+  return [
+    h('p.next-label', null, `${s.next} · ${when(e)}`),
+    h('a.next-country', { href: `#${e.id}` }, nb ? e.country.nb : e.country.en),
+    h('p.next-kind', null, `${electionKind(e)} · ${fmtDay(`${e.date}T00:00:00Z`)}`),
+    e.score === null ? h('p', null, s.noScore) : h('p.next-score', null, h('b', { class: `risk-${e.level}` }, String(e.score)), h('span', null, s.levelLong[e.level])),
+    e.score === null ? null : bar(e, true),
+  ].filter(Boolean);
+}
+
+/** Twelve months on one line: each election a mark at its date, as tall as its score. */
+function timeline() {
+  const nb = prefs.lang === 'nb';
+  const t0 = today() - 12 * DAY_MS, t1 = today() + 365 * DAY_MS;
+  const pos = (ms) => `${((ms - t0) / (t1 - t0)) * 100}%`;
+  const months = [];
+  const d = new Date(t0); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() + 1);
+  while (d.getTime() < t1) {
+    months.push(h('span.tl-month', { style: `left:${pos(d.getTime())}` }, d.toLocaleDateString(nb ? 'nb-NO' : 'en-GB', { month: 'short', timeZone: 'UTC' }).replace('.', '')));
+    d.setUTCMonth(d.getUTCMonth() + 1);
+  }
+  const shown = data.elections.filter((e) => { const ms = Date.parse(`${e.date}T00:00:00Z`); return ms >= t0 && ms <= t1; });
+  // Names only where there is room: the riskiest first, none closer than a few per cent to another.
+  const named = new Set(); const taken = [];
+  for (const e of [...shown].filter((x) => x.score !== null).sort((a, b) => b.score - a.score)) {
+    const x = (Date.parse(`${e.date}T00:00:00Z`) - t0) / (t1 - t0) * 100;
+    if (taken.every((y) => Math.abs(y - x) > 7)) { taken.push(x); named.add(e.id); }
+  }
+  const marks = shown.map((e) => {
+    const ms = Date.parse(`${e.date}T00:00:00Z`);
+    return h('a.tl-mark', { href: `#${e.id}`, class: `tl-mark risk-bg-${e.level ?? 'none'}${e.status === 'held' ? ' is-held' : ''}`, style: `left:${pos(ms)};--h:${Math.max(10, e.score ?? 10)}%`, title: `${nb ? e.country.nb : e.country.en} · ${fmtDay(`${e.date}T00:00:00Z`)} · ${e.score ?? '–'}` },
+      named.has(e.id) ? h('span.tl-name', null, h('b', null, String(e.score)), nb ? e.country.nb : e.country.en) : null);
+  });
+  return [h('div.tl-track', null, h('span.tl-today', { style: `left:${pos(today())}` }), ...months, ...marks)];
+}
+
 function row(e) {
   const s = t();
   const nb = prefs.lang === 'nb';
   const isOpen = open.has(e.id);
   const button = h('button.vote-row', { type: 'button', 'aria-expanded': String(isOpen), 'aria-controls': `d-${e.id}`, onclick: () => toggle(e.id) },
-    h('span.vote-date', null, fmtDay(`${e.date}T00:00:00Z`)),
-    h('span', null, h('span.vote-country', null, nb ? e.country.nb : e.country.en), h('span.vote-kind', null, electionKind(e))),
+    h('span.vote-date', null, h('b', null, String(Number(e.date.slice(8, 10)))), h('span', null, new Date(`${e.date}T00:00:00Z`).toLocaleDateString(nb ? 'nb-NO' : 'en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }).replace('.', '')), h('span.vote-when', null, when(e))),
+    h('span.vote-mid', null, h('span.vote-country', null, nb ? e.country.nb : e.country.en), h('span.vote-kind', null, electionKind(e)), e.score === null ? null : bar(e)),
     e.score === null
       ? h('span.vote-score', null, h('span.meta', null, s.noScore))
-      : h('span.vote-score', null, h('b', { class: `risk-${e.level}` }, String(e.score)), h('span.meta', null, prefs.t.riskLevel[e.level])));
+      : h('span.vote-score', null, h('b', { class: `risk-${e.level}` }, String(e.score)), h('span', { class: `level-pill risk-bg-${e.level}` }, prefs.t.riskLevel[e.level])));
   return h('li', { id: e.id }, button, isOpen ? detail(e) : null);
 }
 
@@ -217,6 +283,8 @@ function render() {
   $('upcoming').replaceChildren(...(up.length ? up.map(row) : [h('li', null, h('p', null, s.none))]));
   $('held').replaceChildren(...(held.length ? held.map(row) : [h('li', null, h('p', null, s.none))]));
   $('method-body').replaceChildren(...methodBody().filter(Boolean));
+  $('next-up').replaceChildren(...nextUp());
+  $('timeline').replaceChildren(...timeline());
 }
 
 setupPrefs({ langButton: $('lang'), themeButton: $('theme'), onChange: render });

@@ -25,7 +25,8 @@
 #edition-date {
   font-size: clamp(40px, 10vw, 86px);
 }
-#edition-date .weekday { font-style: italic; }
+#edition-date .weekday { font-style: normal; display: block; }
+#edition-date { overflow-wrap: anywhere; }
 
 .standfirst { margin-top: clamp(14px, 2vw, 22px); }
 
@@ -169,7 +170,7 @@
     margin-bottom: 0;
   }
 
-  #edition-date { font-size: clamp(46px, 5vw, 76px); }
+  #edition-date { font-size: clamp(40px, 3.8vw, 64px); }
   .standfirst { max-width: 34ch; }
 
 
@@ -177,7 +178,7 @@
 
 @media (min-width: 1700px) {
   .edition { grid-template-columns: minmax(300px, 24%) minmax(0, 1fr); }
-  #edition-date { font-size: clamp(76px, 5.4vw, 104px); }
+  #edition-date { font-size: clamp(56px, 3.6vw, 80px); }
 }
 
 @media (min-width: 2300px) {

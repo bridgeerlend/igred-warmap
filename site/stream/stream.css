@@ -103,3 +103,24 @@
   .feed .line { grid-template-columns: 38px minmax(0, 1fr); gap: 0 10px; }
   .feed .line a { font-size: 14.5px; }
 }
+
+/* The last 24 hours, beside the feed. */
+.wire-side { margin-top: 40px; }
+@media (min-width: 1100px) {
+  .wire { display: grid; grid-template-columns: minmax(0, 72ch) minmax(300px, 440px); column-gap: clamp(40px, 6vw, 110px); align-items: start; }
+  .wire > .dateline { grid-column: 1 / -1; }
+  .wire > .column { grid-column: 1; }
+  .wire-side { grid-column: 2; grid-row: 2; position: sticky; top: 110px; margin-top: 0; }
+}
+.side-big { margin: 0 0 14px; font-size: 18px; font-weight: 700; }
+.side-big b { display: block; font-size: 72px; line-height: 0.9; letter-spacing: -0.04em; color: #E5322D; }
+.side-hours { display: flex; align-items: flex-end; gap: 2px; height: 90px; border-bottom: 2px solid var(--fg); }
+.side-hours span { flex: 1; background: var(--fg); min-height: 2px; }
+.side-hours span:nth-last-child(-n+24) { background: #E5322D; }
+.side-axis { display: flex; justify-content: space-between; margin: 6px 0 0; font-size: 14px; font-weight: 700; }
+.side-h { margin: 32px 0 8px; font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+.side-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.side-list li { position: relative; display: flex; justify-content: space-between; gap: 12px; padding: 5px 8px; font-size: 16px; font-weight: 600; }
+.side-list .side-k, .side-list .side-v { position: relative; z-index: 1; }
+.side-list .side-v { font-variant-numeric: tabular-nums; font-weight: 700; }
+.side-bar { position: absolute; left: 0; top: 0; bottom: 0; background: color-mix(in srgb, #1F8A4C 18%, transparent); }

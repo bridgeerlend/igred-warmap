@@ -81,7 +81,7 @@ const NAV_PAGES: Record<string, NavKey | null> = {
   'site/valg/index.html': 'elections',
   'site/metode/index.html': 'method',
   'www/index.html': null,
-  'www/knowledge/index.html': null,
+  'www/knowledge/index.html': 'knowledge',
   'www/ragusa/index.html': null,
 };
 

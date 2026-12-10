@@ -253,8 +253,42 @@ function applyStaticStrings() {
   $('theme').textContent = document.documentElement.dataset.theme === 'dark' ? (state.lang === 'nb' ? 'Lys' : 'Light') : (state.lang === 'nb' ? 'Mørk' : 'Dark');
 }
 
+/** The right-hand column: what the last 24 hours look like, counted from the lines on the page. */
+function renderSide() {
+  const el = $('wire-side');
+  if (!el) return;
+  const nb = state.lang === 'nb';
+  const now = Date.now();
+  const recent = state.items.filter((i) => now - Date.parse(i.at) < 24 * 3600 * 1000);
+  const hours = Array.from({ length: 48 }, () => 0);
+  for (const i of state.items) {
+    const ago = Math.floor((now - Date.parse(i.at)) / 3600000);
+    if (ago >= 0 && ago < 48) hours[47 - ago] += 1;
+  }
+  const top = (key, n) => {
+    const m = new Map();
+    for (const i of recent) { const k = key(i); if (k) m.set(k, (m.get(k) ?? 0) + 1); }
+    return [...m.entries()].sort((a, b) => b[1] - a[1]).slice(0, n);
+  };
+  const country = (i) => (i.place ? i.place.split(',').pop().trim() : null);
+  const places = top(country, 8);
+  const outlets = top((i) => i.outlet, 8);
+  const max = Math.max(1, ...hours);
+  const list = (rows) => {
+    const m = Math.max(1, ...rows.map((r) => r[1]));
+    return `<ol class="side-list">${rows.map(([k, v]) => `<li><span class="side-k">${escapeHtml(k)}</span><span class="side-v">${v}</span><span class="side-bar" style="width:${(v / m) * 100}%"></span></li>`).join('')}</ol>`;
+  };
+  el.innerHTML = `
+    <p class="side-big"><b>${recent.length}</b> ${nb ? 'linjer de siste 24 timene' : 'lines in the last 24 hours'}</p>
+    <div class="side-hours" role="img" aria-label="${nb ? 'Linjer per time, siste 48 timer' : 'Lines per hour, last 48 hours'}">${hours.map((v) => `<span style="height:${Math.max(2, (v / max) * 100)}%"></span>`).join('')}</div>
+    <p class="side-axis"><span>${nb ? '48 t siden' : '48 h ago'}</span><span>${nb ? 'nå' : 'now'}</span></p>
+    <h2 class="side-h">${nb ? 'Flest linjer om' : 'Most lines about'}</h2>${list(places)}
+    <h2 class="side-h">${nb ? 'Flest linjer fra' : 'Most lines from'}</h2>${list(outlets)}`;
+}
+
 function refresh() {
   applyStaticStrings();
+  renderSide();
   renderStandfirst();
   renderFilters();
   renderFeed();

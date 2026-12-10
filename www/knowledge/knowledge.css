@@ -50,3 +50,13 @@
   .masthead .controls { gap: 6px 11px; flex-wrap: wrap; justify-content: flex-start; }
   .masthead .controls .link-button { letter-spacing: 0.1em; }
 }
+
+/* Typeset covers in the site's colours, so the shelf reads as books and not as empty boxes. */
+.kb-cover.is-typeset { border: 0; padding: 14px; }
+.kb-book:nth-child(4n+1) .kb-cover.is-typeset { background: #0E0E0C; }
+.kb-book:nth-child(4n+2) .kb-cover.is-typeset { background: #1F8A4C; }
+.kb-book:nth-child(4n+3) .kb-cover.is-typeset { background: #E5322D; }
+.kb-book:nth-child(4n) .kb-cover.is-typeset { background: #EDE6D6; }
+.kb-book:not(:nth-child(4n)) .kb-cover.is-typeset .t, .kb-book:not(:nth-child(4n)) .kb-cover.is-typeset .a { color: #FBFAF7; }
+.kb-cover.is-typeset .t { font-size: clamp(16px, 1.4vw, 21px); letter-spacing: -0.01em; }
+.kb-book button:hover .kb-cover { transform: translateY(-6px) rotate(-1deg); box-shadow: 0 10px 0 -4px var(--fg); }

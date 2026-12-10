@@ -525,7 +525,7 @@ async function boot() {
   render();
 
   if (state.edition && state.edition.leadStoryIds.length > 0 && state.summaries.size === 0) {
-    showBanner('noProse', 'noProseBody');
+    // No drafted prose is the normal case for some editions; the page says nothing about it.
   }
 }
 
