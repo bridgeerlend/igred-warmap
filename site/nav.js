@@ -34,7 +34,6 @@ if (!document.getElementById('app') && !document.querySelector('.rr-foot')) {
   foot.innerHTML = `
   <div class="rr-foot-inner">
     <div class="rr-foot-top">
-      <p class="rr-foot-big" data-en="Armed conflict, with every source shown." data-nb="Væpnet konflikt, med alle kilder vist.">Armed conflict, with every source shown.</p>
       <a class="rr-foot-cta" href="https://map.igred.org/"><span data-en="Open the map" data-nb="Åpne kartet">Open the map</span>${arrowRight}</a>
     </div>
     <div class="rr-foot-cols">
