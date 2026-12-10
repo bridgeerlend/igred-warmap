@@ -39,6 +39,8 @@ const STRINGS = {
     weekCount: (n) => `${n} incidents this week`,
     playback: 'Thirty days of reported incidents',
     briefToday: (d) => `${BRAND.products.brief}, ${d}`,
+    todayHeading: 'The headlines today', crisesHeading: 'Most incidents this week',
+    todayNote: (n) => `${n} armed incidents reported in the last seven days. Open the map for every source.`,
     crisesToday: (n) => `${n} crises tracked`,
   },
   nb: {
@@ -66,6 +68,8 @@ const STRINGS = {
     weekCount: (n) => `${n} hendelser denne uken`,
     playback: 'Tretti dager med meldte hendelser',
     briefToday: (d) => `${BRAND.products.brief}, ${d}`,
+    todayHeading: 'Overskriftene i dag', crisesHeading: 'Flest hendelser denne uken',
+    todayNote: (n) => `${n} væpnede hendelser meldt de siste sju dagene. Åpne kartet for hver kilde.`,
     crisesToday: (n) => `${n} kriser fulgt`,
   },
 };
@@ -132,11 +136,23 @@ function paintBriefPreview() {
     : '';
 }
 
+/** Today's headlines from the Brief, each linked to its outlet, and the week's busiest crises. */
+function paintToday() {
+  const heads = home?.brief?.headlines ?? [];
+  const crises = (home?.crises ?? []).filter((c) => c.last7d > 0).sort((a, b) => b.last7d - a.last7d).slice(0, 8);
+  if (!heads.length && !crises.length) return;
+  $('today').hidden = false;
+  $('today-list').innerHTML = heads.slice(0, 8).map((h, i) => `<li><span class="today-n">${i + 1}</span><a href="${esc(h.url)}" target="_blank" rel="noopener noreferrer">${esc(h.headline)}</a><span class="today-pub">${esc(h.publisher)}</span></li>`).join('');
+  const max = Math.max(1, ...crises.map((c) => c.last7d));
+  $('today-bars').innerHTML = crises.map((c) => `<li><a href="https://map.igred.org/#crisis=${encodeURIComponent(c.id)}"><span class="tb-k">${esc(lang === 'nb' ? c.shortNb : c.short)}</span><span class="tb-v">${c.last7d}</span><span class="tb-bar" style="width:${(c.last7d / max) * 100}%"></span></a></li>`).join('');
+  $('today-note').textContent = home.incidents7d ? t().todayNote(new Intl.NumberFormat(lang === 'nb' ? 'nb-NO' : 'en-GB').format(home.incidents7d)) : '';
+}
+
 function setupToggles() {
   $('lang').addEventListener('click', () => {
     lang = lang === 'en' ? 'nb' : 'en';
     safeSet('igred-lang', lang);
-    paintStrings(); paintMapPreview(); paintBriefPreview();
+    paintStrings(); paintMapPreview(); paintBriefPreview(); paintToday();
     restartHero();
   });
   $('theme').addEventListener('click', () => {
@@ -215,6 +231,7 @@ async function start() {
   }
   paintMapPreview();
   paintBriefPreview();
+  paintToday();
   enableKnowledgeBase();
   // After the page has painted, so the film never competes with the first render.
   (window.requestIdleCallback ?? ((fn) => setTimeout(fn, 200)))(restartHero);

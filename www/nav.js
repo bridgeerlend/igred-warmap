@@ -33,7 +33,7 @@ if (!document.getElementById('app') && !document.querySelector('.rr-foot')) {
   foot.className = 'rr-foot';
   foot.style.setProperty('--night', `url("${night}")`);
   foot.innerHTML = `
-  <video class="rr-foot-film" muted loop playsinline preload="none" poster="${night}" aria-hidden="true"></video>
+  <video class="rr-foot-film" muted playsinline preload="none" poster="${night}" aria-hidden="true"></video>
   <div class="rr-foot-inner">
     <div class="rr-foot-top">
       <a class="rr-foot-cta" href="https://map.igred.org/"><span data-en="Open the map" data-nb="Åpne kartet">Open the map</span>${arrowRight}</a>
@@ -72,6 +72,14 @@ if (!document.getElementById('app') && !document.querySelector('.rr-foot')) {
       if (!entries.some((e) => e.isIntersecting)) return;
       video.src = film; video.play().catch(() => {}); obs.disconnect();
     }, { rootMargin: '300px' }).observe(foot);
+    /*
+     * The film runs 24 hours of satellite pictures, so its last frame is not its first. Instead of
+     * the browser's loop, which jumps and stutters, it fades into the still behind it, starts over
+     * out of sight and fades back in.
+     */
+    video.addEventListener('timeupdate', () => { if (video.duration && video.duration - video.currentTime < 0.6) video.classList.add('is-fading'); });
+    video.addEventListener('ended', () => { video.currentTime = 0; video.play().catch(() => {}); });
+    video.addEventListener('playing', () => { if (video.currentTime < 0.5) setTimeout(() => video.classList.remove('is-fading'), 120); });
   }
   const nb = () => document.documentElement.lang === 'nb';
   const labelFoot = () => { for (const el of foot.querySelectorAll('[data-en][data-nb]')) el.textContent = nb() ? el.dataset.nb : el.dataset.en; };
