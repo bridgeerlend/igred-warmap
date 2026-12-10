@@ -551,9 +551,8 @@ function setupFilter() {
     $('mapfilter').classList.toggle('is-open', open);
     toggle.setAttribute('aria-expanded', String(open));
   };
-  // Open only on a wide window with nothing chosen; folded behind its button otherwise, so it
-  // never covers a crisis or a narrow map.
-  setFilterOpen(innerWidth >= 1300 && !state.crisis && !state.country);
+  // Folded behind its button, so it never covers the map or the crisis names.
+  setFilterOpen(false);
   toggle.addEventListener('click', () => setFilterOpen(!$('mapfilter').classList.contains('is-open')));
 }
 

@@ -20,7 +20,7 @@ function css(name) {
 
 function palette() {
   return {
-    bg: css('--bg'), fg: css('--fg'), land: css('--land'), coast: css('--coast'), stipple: Number(css('--stipple-opacity')) || 0.2,
+    bg: css('--bg'), fg: css('--fg'), land: css('--land'), landFill: css('--land-fill'), coast: css('--coast'), stipple: Number(css('--stipple-opacity')) || 0.2,
     s: [css('--s1'), css('--s2'), css('--s3'), css('--s4'), css('--s5')],
     verified: css('--verified'), pick: css('--pick'),
   };
@@ -94,7 +94,7 @@ export async function createMap(container, options = {}) {
       },
       layers: [
         { id: 'sea', type: 'background', paint: { 'background-color': p.bg } },
-        { id: 'land', type: 'fill', source: 'countries', paint: { 'fill-pattern': 'stipple' } },
+        { id: 'land', type: 'fill', source: 'countries', paint: { 'fill-color': p.landFill } },
         { id: 'land-hit', type: 'fill', source: 'countries', paint: { 'fill-color': '#000', 'fill-opacity': 0 } },
         { id: 'coast', type: 'line', source: 'countries', paint: { 'line-color': p.coast, 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.35, 6, 0.9] } },
         { id: 'crisis-line', type: 'line', source: 'countries', filter: ['in', ['get', 'fips'], ['literal', ['-']]], paint: { 'line-color': p.pick, 'line-opacity': 0.45, 'line-width': 0.8 } },
@@ -181,9 +181,8 @@ export async function createMap(container, options = {}) {
       map.setPaintProperty('econ-core', 'circle-color', q.pick);
       map.setPaintProperty('elec', 'circle-stroke-color', q.fg);
       map.setPaintProperty('elec-dot', 'circle-color', q.fg);
-      if (map.hasImage('stipple')) map.removeImage('stipple');
-      const { image, ratio } = stippleImage(q);
-      map.addImage('stipple', image, { pixelRatio: ratio });
+      map.setPaintProperty('land', 'fill-color', q.landFill);
+      map.setPaintProperty('coast', 'line-color', q.coast);
     },
 
     setEconomy(points, visible) {
@@ -269,8 +268,10 @@ export async function createMap(container, options = {}) {
         if (m.el.hidden) continue;
         const pt = map.project(m.marker.getLngLat());
         const r = Math.max(10, m.size ?? 10) / 2;
-        const w = 7.4 * m.label.length + 12;
-        const box = { x0: pt.x + r + 2, x1: pt.x + r + 2 + w, y0: pt.y - 9, y1: pt.y + 9 };
+        const w = 8.2 * m.label.length + 12;
+        const flip = pt.x + r + 2 + w > map.getContainer().clientWidth - 8;
+        m.el.classList.toggle('label-left', flip);
+        const box = flip ? { x0: pt.x - r - 2 - w, x1: pt.x - r - 2, y0: pt.y - 10, y1: pt.y + 10 } : { x0: pt.x + r + 2, x1: pt.x + r + 2 + w, y0: pt.y - 10, y1: pt.y + 10 };
         const allowed = m.id === openCrisis || (openCrisis === null && (m.rank < 6 || zoom >= 3.2));
         const clash = placed.some((b) => !(box.x1 < b.x0 || box.x0 > b.x1 || box.y1 < b.y0 || box.y0 > b.y1));
         const show = allowed && (!clash || m.id === openCrisis);
