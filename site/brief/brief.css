@@ -375,3 +375,15 @@
   .stories { grid-template-columns: 1fr; }
   .story, .story:first-child { grid-column: auto; border-left: 0 !important; padding: 0 0 24px !important; border-bottom: 1px solid rgba(14, 14, 12, 0.2) !important; }
 }
+
+/* The week's number, Businessweek-size, on a block of colour. */
+.story-number { position: relative; aspect-ratio: 3 / 2; background: var(--red); color: #FBFAF7; padding: 18px 20px; display: flex; flex-direction: column; justify-content: space-between; }
+.story-number.is-down { background: var(--green); }
+.story-number b { font-family: var(--head); font-weight: 700; font-variation-settings: "opsz" 144; font-size: clamp(56px, 6vw, 104px); line-height: 0.85; letter-spacing: -0.04em; }
+.story-number span { font-size: 17px; font-weight: 700; max-width: 22ch; }
+.story-number .spark { position: absolute; right: 20px; top: 20px; width: 40%; height: 34%; }
+.story-number .spark rect, .story-number .spark rect.wk { fill: #FBFAF7; }
+.story-number .spark rect:not(.wk) { opacity: 0.55; }
+/* The place at night, with a red mark where it is. */
+.story-night img { filter: saturate(0.4); }
+.story-dot { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 6px rgba(229, 50, 45, 0.35), 0 0 0 14px rgba(229, 50, 45, 0.15); }

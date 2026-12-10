@@ -234,7 +234,7 @@ function crisisOf(story) {
 }
 
 /** A satellite picture of the place: four Sentinel-2 tiles (EOX, cloudless 2020) around a point. */
-function satellite(lon, lat, z = 7) {
+function satellite(lon, lat, z = 7, layer = 'day') {
   const n = 2 ** z;
   const fx = ((lon + 180) / 360) * n;
   const r = (lat * Math.PI) / 180;
@@ -242,9 +242,13 @@ function satellite(lon, lat, z = 7) {
   const x0 = Math.round(fx) - 1, y0 = Math.round(fy) - 1;
   const tiles = [];
   for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) {
-    tiles.push(`<img src="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/${z}/${y0 + dy}/${x0 + dx}.jpg" alt="" loading="lazy" decoding="async">`);
+    const url = layer === 'night'
+      ? `https://gibs.earthdata.nasa.gov/wmts/epsg3857/best/VIIRS_Black_Marble/default/2016-01-01/GoogleMapsCompatible_Level8/${z}/${y0 + dy}/${x0 + dx}.png`
+      : `https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/${z}/${y0 + dy}/${x0 + dx}.jpg`;
+    tiles.push(`<img src="${url}" alt="" loading="lazy" decoding="async">`);
   }
-  return tiles.join('');
+  const dot = layer === 'night' ? `<i class="story-dot" style="left:${((fx - x0) / 2) * 100}%;top:${((fy - y0) / 2) * 100}%"></i>` : '';
+  return tiles.join('') + dot;
 }
 
 /** The last 30 days of incidents in a crisis as bars, the last week in red. */
@@ -274,7 +278,7 @@ function storyLine(story) {
   return s.line(link(first), escapeHtml(day), others);
 }
 
-function renderStory(story, underThemeId) {
+function renderStory(story, underThemeId, index = 0) {
   const summary = state.summaries.get(story.id);
   // The section heading already names the primary theme; repeating it in the meta line
   // just adds noise. Only the secondary themes tell the reader something new.
@@ -301,20 +305,37 @@ function renderStory(story, underThemeId) {
   const pic = state.pictures[story.id];
   const credit = pic ? `${t().archive}: ${pic.subject}${[pic.author, pic.license].filter(Boolean).length ? ` · ${[pic.author, pic.license].filter(Boolean).join(', ')}` : ''} · Wikimedia Commons` : '';
   const nb = state.lang === 'nb';
-  const place = crisis ? (nb ? crisis.shortNb : crisis.short) : (story.countries?.[0]?.name ?? (story.themes?.[0] ? themeLabel(story.themes[0]) : ''));
+  const place = crisis ? (nb ? crisis.shortNb : crisis.short) : (story.countries?.[0]?.name ?? ((story.themes ?? []).find((x) => x.id !== underThemeId) ? themeLabel(story.themes.find((x) => x.id !== underThemeId)) : ''));
+  // The picture varies down a section so it never becomes a wall of the same kind: a Commons
+  // picture where there is one; otherwise the lead gets the place from space by day, and the
+  // stories after it take turns between the week's number, the place at night and by day.
   let picture = '';
+  let kind = 'none';
+  let hsh = 0; for (const ch of story.id) hsh = (hsh * 31 + ch.charCodeAt(0)) >>> 0;
+  const box = crisis && Array.isArray(crisis.bbox) ? crisis.bbox : crisis && Array.isArray(crisis.center) ? [crisis.center[0] - 2, crisis.center[1] - 2, crisis.center[0] + 2, crisis.center[1] + 2] : null;
+  const pt = box ? [box[0] + ((hsh % 1000) / 1000) * (box[2] - box[0]), box[1] + (((hsh >>> 10) % 1000) / 1000) * (box[3] - box[1])] : null;
   if (pic) {
+    kind = 'photo';
     picture = `<a class="story-pic" href="${escapeHtml(pic.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(credit)}"><img src="${escapeHtml(pic.thumb)}" alt="${escapeHtml(pic.subject)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.story-pic').remove()"></a>`;
-  } else if (crisis && Array.isArray(crisis.center)) {
-    // A different part of the crisis area for each story, so two stories on Ukraine do not share a picture.
-    let hsh = 0; for (const ch of story.id) hsh = (hsh * 31 + ch.charCodeAt(0)) >>> 0;
-    const [w, s, e, n] = Array.isArray(crisis.bbox) ? crisis.bbox : [crisis.center[0] - 2, crisis.center[1] - 2, crisis.center[0] + 2, crisis.center[1] + 2];
-    const lon = w + ((hsh % 1000) / 1000) * (e - w), lat = s + (((hsh >>> 10) % 1000) / 1000) * (n - s);
-    picture = `<div class="story-sat" title="Sentinel-2 cloudless 2020, EOX">${satellite(lon, lat, 7 + (hsh % 2))}<span class="story-place">${escapeHtml(place)}</span></div>`;
+  } else if (pt && (index === 0 || index % 3 === 0)) {
+    kind = 'day';
+    picture = `<div class="story-sat" title="Sentinel-2 cloudless 2020, EOX">${satellite(pt[0], pt[1], 7 + (hsh % 2))}<span class="story-place">${escapeHtml(place)}</span></div>`;
+  } else if (crisis && index % 3 === 1) {
+    kind = 'number';
+    const ch = Number(crisis.change7dPct);
+    const big = Number.isFinite(ch) && ch !== 0 ? `${ch > 0 ? '+' : '−'}${Math.abs(ch)} %` : String(crisis.last7d);
+    const what = Number.isFinite(ch) && ch !== 0
+      ? (nb ? `hendelser i ${place} denne uka mot uka før` : `incidents in ${place} this week against the week before`)
+      : (nb ? `hendelser i ${place} siste sju dager` : `incidents in ${place} in the past seven days`);
+    picture = `<div class="story-number ${ch > 0 ? 'is-up' : 'is-down'}"><b>${escapeHtml(big)}</b><span>${escapeHtml(what)}</span>${Array.isArray(crisis.daily) ? spark(crisis.daily) : ''}</div>`;
+  } else if (pt) {
+    kind = 'night';
+    picture = `<div class="story-sat story-night" title="NASA Black Marble">${satellite(pt[0], pt[1], 4 + (hsh % 2), 'night')}<span class="story-place">${escapeHtml(place)}</span></div>`;
   } else if (place) {
-    picture = `<div class="story-block story-block-${(story.id.charCodeAt(0) + story.id.length) % 3}"><span class="story-place">${escapeHtml(place)}</span></div>`;
+    kind = 'block';
+    picture = `<div class="story-block story-block-${hsh % 3}"><span class="story-place">${escapeHtml(place)}</span></div>`;
   }
-  const chart = crisis && Array.isArray(crisis.daily)
+  const chart = kind !== 'number' && crisis && Array.isArray(crisis.daily)
     ? `<div class="story-chart">${spark(crisis.daily)}<p>${nb ? `<b>${crisis.last7d}</b> hendelser i ${escapeHtml(place)} siste sju dager` : `<b>${crisis.last7d}</b> incidents in ${escapeHtml(place)} in the past seven days`}</p></div>`
     : '';
   return (
@@ -348,7 +369,7 @@ function renderSections() {
           shown += stories.length;
           return (
             `<h3 class="theme-heading">${escapeHtml(themeLabel(theme))}</h3>` +
-            `<ul class="stories">${stories.map((story) => renderStory(story, theme.id)).join('')}</ul>`
+            `<ul class="stories">${stories.map((story, i) => renderStory(story, theme.id, i)).join('')}</ul>`
           );
         })
         .join('');
