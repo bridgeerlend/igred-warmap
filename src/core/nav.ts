@@ -9,7 +9,6 @@ export type NavKey = 'map' | 'brief' | 'wire' | 'reports' | 'knowledge' | 'elect
 export const NAV: { key: NavKey; href: string; en: string; nb: string; den: string; dnb: string }[] = [
   { key: 'map', href: 'https://map.igred.org/', en: 'Map', nb: 'Kart', den: 'Every reported attack, with its source', dnb: 'Hvert rapporterte angrep, med kilde' },
   { key: 'brief', href: 'https://map.igred.org/brief/', en: 'Brief', nb: 'Brief', den: 'What changed today', dnb: 'Hva som endret seg i dag' },
-  { key: 'wire', href: 'https://map.igred.org/stream/', en: 'Wire', nb: 'Wire', den: 'Every report as it comes in', dnb: 'Hver melding etter hvert som den kommer' },
   { key: 'reports', href: 'https://igred.org/reports/', en: 'Reports', nb: 'Rapporter', den: 'The half-year reports', dnb: 'Halvårsrapportene' },
   { key: 'knowledge', href: 'https://igred.org/knowledge/', en: 'Knowledge base', nb: 'Kunnskapsbase', den: 'Books and research worth reading', dnb: 'Bøker og forskning verdt å lese' },
   { key: 'elections', href: 'https://map.igred.org/valg/', en: 'Elections', nb: 'Valg', den: 'Elections ahead and their risk', dnb: 'Kommende valg og risikoen rundt dem' },

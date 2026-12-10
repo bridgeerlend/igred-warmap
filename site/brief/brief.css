@@ -407,3 +407,21 @@
 .stories-all .story-pic img { height: 100% !important; }
 .stories-all .story-number b { font-size: clamp(48px, 4.2vw, 84px); white-space: nowrap; }
 .stories-all > .story:first-child .story-number b, .stories-all > .story:nth-child(9n + 5) .story-number b, .stories-all > .story:nth-child(9n + 9) .story-number b { font-size: clamp(64px, 6vw, 120px); }
+
+/* Latest reports, formerly the Wire: a black band under the front page. */
+.latest { background: #0E0E0C; color: #F4F2EC; padding: 56px var(--gutter, 32px) 64px; margin-top: 56px; }
+.latest-head { display: grid; grid-template-columns: auto 1fr; gap: 8px 40px; align-items: end; border-top: 3px solid #E5322D; padding-top: 18px; margin-bottom: 34px; }
+.latest-h { font-family: var(--head, Georgia, serif); font-weight: 700; font-variation-settings: "opsz" 144; letter-spacing: -0.03em; line-height: 0.95; font-size: clamp(44px, 5vw, 88px); margin: 0; color: #F4F2EC; }
+.latest-count { margin: 0; font-size: 18px; color: #F4F2EC; justify-self: end; }
+.latest-count b { font-size: 28px; color: #E5322D; }
+.latest-hours { grid-column: 1 / -1; display: flex; align-items: flex-end; gap: 3px; height: 64px; }
+.latest-hours span { flex: 1; background: #E5322D; }
+.latest-list { list-style: none; margin: 0; padding: 0; columns: 4 300px; column-gap: 36px; column-rule: 1px solid #3A3934; }
+.latest-list li { break-inside: avoid; display: grid; grid-template-columns: 52px 1fr; gap: 2px 12px; padding: 12px 0; border-bottom: 1px solid #3A3934; }
+.latest-time { font-variant-numeric: tabular-nums; font-weight: 700; color: #E5322D; font-size: 15px; }
+.latest-list a { color: #F4F2EC; font-weight: 600; font-size: 16px; line-height: 1.3; text-decoration: none; }
+.latest-list a:hover { color: #E5322D; }
+.latest-meta { grid-column: 2; font-size: 15px; color: #D8D5CC; }
+.latest-more { margin-top: 28px; background: none; border: 2px solid #F4F2EC; color: #F4F2EC; font: 700 16px/1 Inter, sans-serif; padding: 14px 22px; cursor: pointer; }
+.latest-more:hover { background: #F4F2EC; color: #0E0E0C; }
+@media (max-width: 700px) { .latest-head { grid-template-columns: 1fr; } .latest-count { justify-self: start; } }

@@ -43,7 +43,6 @@ if (!document.getElementById('app') && !document.querySelector('.rr-foot')) {
       <ul>
         <li><a href="https://map.igred.org/" data-en="Map" data-nb="Kart">Map</a></li>
         <li><a href="https://map.igred.org/brief/">Brief</a></li>
-        <li><a href="https://map.igred.org/stream/">Wire</a></li>
         <li><a href="https://igred.org/reports/" data-en="Reports" data-nb="Rapporter">Reports</a></li>
         <li><a href="https://map.igred.org/valg/" data-en="Elections" data-nb="Valg">Elections</a></li>
         <li><a href="https://map.igred.org/metode/" data-en="Method" data-nb="Metode">Method</a></li>
