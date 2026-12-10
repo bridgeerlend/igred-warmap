@@ -352,6 +352,68 @@ function renderStory(story, underThemeId, index = 0) {
   );
 }
 
+/*
+ * More photographs: for a story with no archive picture, the lead image of the Wikipedia article
+ * on a name in its headline (a city, a person, an institution). Only files on Wikimedia Commons
+ * are used, so only freely licensed pictures, and never maps, flags, logos or drawings. The
+ * picture replaces the satellite picture or the block of colour; the week's number stays.
+ */
+const photoCache = new Map();
+const STOP = new Set(['The', 'A', 'An', 'In', 'On', 'At', 'Of', 'For', 'To', 'And', 'As', 'By', 'With', 'After', 'Before', 'Over', 'From', 'Says', 'Say', 'New', 'First', 'Why', 'How', 'What', 'Who', 'Is', 'Are', 'Was', 'Will', 'Could', 'Thursday', 'Wednesday', 'Tuesday', 'Monday', 'Friday', 'Saturday', 'Sunday', 'Party', 'War']);
+function candidates(headline) {
+  const words = headline.replace(/[‘’'"“”:;,.?!()]/g, ' ').split(/\s+/).filter(Boolean);
+  const runs = [];
+  let run = [];
+  for (const w of words) {
+    if (/^[A-ZÆØÅÄÖÜ][\p{L}-]+$/u.test(w) && !STOP.has(w)) run.push(w);
+    else { if (run.length) runs.push(run.join(' ')); run = []; }
+  }
+  if (run.length) runs.push(run.join(' '));
+  return [...new Set(runs.sort((a, b) => b.split(' ').length - a.split(' ').length))].slice(0, 4);
+}
+async function wikiPhoto(title) {
+  if (photoCache.has(title)) return photoCache.get(title);
+  const job = fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g, '_'))}`)
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => {
+      const src = d?.thumbnail?.source;
+      if (!src || d.type === 'disambiguation') return null;
+      if (!src.includes('/wikipedia/commons/')) return null;
+      if (/\.svg|flag|map|logo|coat_of_arms|emblem|locator|seal_of/i.test(src)) return null;
+      const file = decodeURIComponent(src.split('/').slice(-2, -1)[0] ?? '');
+      return { src: src.replace(/\/\d+px-/, '/800px-'), page: `https://commons.wikimedia.org/wiki/File:${file}`, subject: d.title };
+    })
+    .catch(() => null);
+  photoCache.set(title, job);
+  return job;
+}
+async function addPhotos(byId) {
+  const items = [...document.querySelectorAll('#sections .story')].filter((li) => li.querySelector('.story-sat, .story-block'));
+  let i = 0;
+  const worker = async () => {
+    while (i < items.length) {
+      const li = items[i++];
+      const story = byId.get(li.id);
+      if (!story) continue;
+      for (const name of candidates(story.headline)) {
+        const photo = await wikiPhoto(name);
+        if (!photo) continue;
+        const media = li.querySelector('.story-sat, .story-block');
+        if (!media) break;
+        const a = document.createElement('a');
+        a.className = 'story-pic';
+        a.href = photo.page; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.title = `${photo.subject}, Wikimedia Commons`;
+        a.innerHTML = `<img src="${escapeHtml(photo.src)}" alt="${escapeHtml(photo.subject)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"><span class="story-place">${escapeHtml(photo.subject)}</span>`;
+        a.querySelector('img').addEventListener('error', () => a.replaceWith(media));
+        media.replaceWith(a);
+        break;
+      }
+    }
+  };
+  await Promise.all([worker(), worker(), worker(), worker()]);
+}
+
 function renderSections() {
   const edition = state.edition;
   const byId = new Map(edition.stories.map((story) => [story.id, story]));
@@ -391,6 +453,7 @@ function renderSections() {
     .join('');
 
   $('sections').innerHTML = html || `<p class="empty">${escapeHtml(t().noMatch)}</p>`;
+  addPhotos(byId);
   renderBrowseStatus(shown);
 }
 
