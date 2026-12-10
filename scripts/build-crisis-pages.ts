@@ -45,11 +45,11 @@ function page(c: Crisis | null, depth: number): string {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<link rel="icon" href="${up}favicon.ico" sizes="32x32">
-<link rel="icon" href="${up}favicon.svg" type="image/svg+xml">
-<link rel="icon" href="${up}favicon-32.png" type="image/png" sizes="32x32">
-<link rel="icon" href="${up}favicon-16.png" type="image/png" sizes="16x16">
-<link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
+<link rel="icon" href="${up}favicon.ico?v=rr" sizes="32x32">
+<link rel="icon" href="${up}favicon.svg?v=rr" type="image/svg+xml">
+<link rel="icon" href="${up}favicon-32.png?v=rr" type="image/png" sizes="32x32">
+<link rel="icon" href="${up}favicon-16.png?v=rr" type="image/png" sizes="16x16">
+<link rel="apple-touch-icon" href="${up}apple-touch-icon.png?v=rr">
 <link rel="manifest" href="${up}site.webmanifest">
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
