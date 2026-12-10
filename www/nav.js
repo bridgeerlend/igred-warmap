@@ -66,6 +66,7 @@ if (!document.getElementById('app') && !document.querySelector('.rr-foot')) {
   for (const old of document.querySelectorAll('footer.colophon')) if (!old.querySelector('[id]')) old.remove();
   document.body.appendChild(foot);
   // The film loads only when the footer comes into view, and not at all for readers who ask for less motion.
+  new IntersectionObserver(([e]) => document.body.classList.toggle('foot-in', e.intersectionRatio > 0.35), { threshold: [0, 0.35, 0.6] }).observe(foot);
   const video = foot.querySelector('.rr-foot-film');
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
     new IntersectionObserver((entries, obs) => {

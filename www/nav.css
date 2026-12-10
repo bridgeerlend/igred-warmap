@@ -85,7 +85,7 @@ body.homebody:has(.nav-open) { overflow: hidden; }
 
 /* ---------- the footer ---------- */
 .rr-foot {
-  position: relative; margin-top: 80px; color: #FBFAF7; background: #08080A var(--night) center 40% / cover no-repeat;
+  position: relative; margin-top: 80px; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; color: #FBFAF7; background: #08080A var(--night) center 40% / cover no-repeat;
   font-family: var(--text); overflow: hidden;
 }
 .rr-foot-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
@@ -115,3 +115,8 @@ body.homebody:has(.nav-open) { overflow: hidden; }
   .rr-foot-about { grid-column: 1 / -1; }
   .rr-foot-word { font-size: 13vw; }
 }
+
+/* When the footer fills the screen, the header steps aside and comes back on the way up. */
+.topbar, .masthead.is-sticky { transition: transform 360ms ease, background-color 240ms ease, border-color 240ms ease; }
+body.foot-in .topbar, body.foot-in .masthead.is-sticky { transform: translateY(-110%); }
+.rr-foot-inner { width: 100%; }
