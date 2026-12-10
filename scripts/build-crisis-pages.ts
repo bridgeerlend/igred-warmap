@@ -41,7 +41,7 @@ function page(c: Crisis | null, depth: number): string {
   const kept = existing && existsSync(existing) ? /<meta property="og:image" content="([^"]+)"/.exec(readFileSync(existing, 'utf-8'))?.[1]?.replace(/\?.*$/, '') : undefined;
   const image = kept ?? (c ? index.crises.find((x) => x.id === c.id)?.image?.src : undefined);
   return `<!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -54,14 +54,14 @@ function page(c: Crisis | null, depth: number): string {
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0B0B0A">
+<meta name="theme-color" content="#FBFAF7">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="${esc(BRAND.products.monitor)}">
 <meta property="og:title" content="${esc(c ? c.name : 'Crisis')}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${url}">
-${image ? `<meta property="og:image" content="${esc(image)}">\n<meta name="twitter:card" content="summary_large_image">\n` : '<meta name="twitter:card" content="summary">\n'}<script>try{if(localStorage.getItem('igred-theme-v2')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+${image ? `<meta property="og:image" content="${esc(image)}">\n<meta name="twitter:card" content="summary_large_image">\n` : '<meta name="twitter:card" content="summary">\n'}<script>try{if(localStorage.getItem('igred-theme-v3')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <link rel="preload" href="${up}fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${up}fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${up}fonts/fonts.css">

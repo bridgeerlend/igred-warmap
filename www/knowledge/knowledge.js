@@ -73,7 +73,7 @@ $('lang').addEventListener('click', () => { lang = lang === 'en' ? 'nb' : 'en'; 
 $('theme').addEventListener('click', () => {
   const root = document.documentElement;
   root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-  safeSet('igred-theme-v2', root.dataset.theme);
+  safeSet('igred-theme-v3', root.dataset.theme);
   render();
 });
 fetch('../knowledge.json', { cache: 'no-cache' }).then((r) => r.json()).then((d) => {

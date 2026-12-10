@@ -20,14 +20,15 @@ const STRINGS = {
     productsHeading: 'What we publish',
     mapBody: 'A live map of armed conflict. Open any crisis for the latest reporting, the numbers and every source behind them.',
     briefBody: 'A daily synthesis of geopolitical risk. Each edition is dated and fixed, so it can be cited.',
-    reportsBody: 'Half-yearly assessments of geopolitical risk, written to the same framework each time so findings compare across editions.',
+    reportsBody: 'Longer analyses of geopolitical risk and the economics around it, each with its sources and method.',
     baseBody: 'Books, articles and research worth reading, each with the institute’s own assessment of what it argues and where it holds.',
     aboutHeading: `About ${BRAND.name}`,
-    about1: `${BRAND.name} is an independent analysis body. We measure geopolitical risk as it unfolds, and what it means for the countries and sectors exposed to it.`,
+    about1: `${BRAND.name} is a small independent project. It tracks armed conflict as it is reported and keeps every source one click away.`,
+    about3: 'The name comes from the Republic of Ragusa, the Adriatic city-state that stayed independent for centuries through trade, diplomacy and good information.',
     about2: 'Everything we publish carries its sources. Each figure names where it came from, when it was collected, and links to the original, so a reader can check the work rather than take it on trust.',
-    role: 'Co-Founder & Analyst',
-    open: 'Open', read: 'Read', coming: 'Coming',
-    switchLang: 'NO', dark: 'Dark', light: 'Light',
+    role: 'Co-founder',
+    open: 'Open', read: 'Read', coming: 'Coming', latestReport: 'Latest report',
+    switchLang: 'Norsk', dark: 'Dark', light: 'Light',
     reportKicker: 'Half-yearly report', reportEdition: 'First edition', archive: 'Archive picture',
     reportCoverTitle: 'Geopolitical risk', reportPicture: 'A cairn on Molden, Sogn og Fjordane · Øyvind Holmstad, CC BY-SA 4.0 · Wikimedia Commons',
     feedbackHeading: 'Write to us', feedbackName: 'Name', feedbackEmail: 'E-mail, if you would like an answer',
@@ -45,14 +46,15 @@ const STRINGS = {
     productsHeading: 'Hva vi publiserer',
     mapBody: 'Et levende kart over væpnet konflikt. Åpne en krise for siste nytt, tallene og hver kilde bak dem.',
     briefBody: 'En daglig sammenstilling av geopolitisk risiko. Hver utgave er datert og låst, så den kan siteres.',
-    reportsBody: 'Halvårlige vurderinger av geopolitisk risiko, skrevet etter samme rammeverk hver gang så funnene kan sammenlignes.',
+    reportsBody: 'Lengre analyser av geopolitisk risiko og økonomien rundt den, med kilder og metode.',
     baseBody: 'Bøker, artikler og forskning verdt å lese, hver med instituttets egen vurdering av hva den hevder og hvor den holder.',
     aboutHeading: `Om ${BRAND.name}`,
-    about1: `${BRAND.name} er et uavhengig analysemiljø. Vi måler geopolitisk risiko mens den utvikler seg, og hva den betyr for landene og sektorene som er utsatt for den.`,
+    about1: `${BRAND.name} er et lite, uavhengig prosjekt. Det følger væpnet konflikt slik den blir meldt, og hver kilde er ett klikk unna.`,
+    about3: 'Navnet kommer fra republikken Ragusa, bystaten i Adriaterhavet som holdt seg uavhengig i flere hundre år gjennom handel, diplomati og god informasjon.',
     about2: 'Alt vi publiserer har kilder. Hvert tall sier hvor det kommer fra, når det ble hentet, og lenker til originalen, så leseren kan sjekke arbeidet i stedet for å ta det på tro.',
-    role: 'Medgründer og analytiker',
-    open: 'Åpne', read: 'Les', coming: 'Kommer',
-    switchLang: 'EN', dark: 'Mørk', light: 'Lys',
+    role: 'Medgründer',
+    open: 'Åpne', read: 'Les', coming: 'Kommer', latestReport: 'Siste rapport',
+    switchLang: 'English', dark: 'Mørk', light: 'Lys',
     reportKicker: 'Halvårlig rapport', reportEdition: 'Første utgave', archive: 'Arkivbilde',
     reportCoverTitle: 'Geopolitisk risiko', reportPicture: 'Varde på Molden, Sogn og Fjordane · Øyvind Holmstad, CC BY-SA 4.0 · Wikimedia Commons',
     feedbackHeading: 'Skriv til oss', feedbackName: 'Navn', feedbackEmail: 'E-post, hvis du vil ha svar',
@@ -115,10 +117,10 @@ function paintBriefPreview() {
   const box = $('preview-brief');
   const credit = $('preview-brief-credit');
   const headlines = home?.brief?.headlines ?? [];
-  const lead = headlines.find((x) => x.picture) ?? headlines[0];
+  const lead = headlines[0];
   if (!lead) { box.innerHTML = ''; credit.textContent = ''; return; }
   const date = new Date(`${home.brief.date}T00:00:00Z`).toLocaleDateString(lang === 'nb' ? 'nb-NO' : 'en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
-  const pic = lead.picture;
+  const pic = null;
   box.classList.toggle('has-picture', !!pic);
   box.innerHTML = (pic ? `<img src="${esc(pic.src)}" alt="${esc(pic.subject)}" loading="lazy" decoding="async" referrerpolicy="no-referrer">` : '') +
     `<div class="cover-band"><p class="meta">${esc(t().briefToday(date))}</p><p class="preview-headline">${esc(lead.headline)}</p><p class="meta">${esc(lead.publisher)}</p></div>`;
@@ -138,7 +140,7 @@ function setupToggles() {
   $('theme').addEventListener('click', () => {
     const root = document.documentElement;
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    safeSet('igred-theme-v2', root.dataset.theme);
+    safeSet('igred-theme-v3', root.dataset.theme);
     paintStrings();
   });
 }

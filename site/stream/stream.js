@@ -305,14 +305,14 @@ function wire() {
   });
 
   const root = document.documentElement;
-  const theme = localStorage.getItem('igred-theme-v2');
-  // Dark by default across every page; light only once the reader has chosen it.
-  root.dataset.theme = theme === 'light' ? 'light' : 'dark';
+  const theme = localStorage.getItem('igred-theme-v3');
+  // Light by default across every page; dark only once the reader has chosen it.
+  root.dataset.theme = theme === 'dark' ? 'dark' : 'light';
   const syncTheme = () => { $('theme').textContent = root.dataset.theme === 'dark' ? (state.lang === 'nb' ? 'Lys' : 'Light') : (state.lang === 'nb' ? 'Mørk' : 'Dark'); };
   syncTheme();
   $('theme').addEventListener('click', () => {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('igred-theme-v2', root.dataset.theme);
+    localStorage.setItem('igred-theme-v3', root.dataset.theme);
     syncTheme();
   });
 }

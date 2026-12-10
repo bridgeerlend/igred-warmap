@@ -16,7 +16,7 @@ export interface Brand {
   editorial: string;
   filePrefix: string;
   mark: { accent: string; light: string; dark: string; viewBox: string; accentPath: string; stonePaths: string[] };
-  favicon: { viewBox: string; background: string; radius: number; accentPath: string; stonePaths: string[] };
+  favicon: { viewBox: string; background: string; radius: number; accentPath: string; stonePaths: string[]; letterPath?: string; letterColor?: string };
 }
 
 export function loadBrand(): Brand {
@@ -31,6 +31,8 @@ export const BRAND = loadBrand();
 /** The mark for a page header: the light stones in currentColor, the accent stone fixed. */
 export function markSvg(b: Brand = BRAND): string {
   const m = b.mark;
+  // No symbol: the name stands alone as a wordmark.
+  if (!m.accentPath && m.stonePaths.length === 0) return '';
   return `<svg class="brand-mark" viewBox="${m.viewBox}" aria-hidden="true" focusable="false">`
     + `<path d="${m.accentPath}" fill="${m.accent}"/>`
     + m.stonePaths.map((d) => `<path d="${d}" fill="currentColor"/>`).join('')
@@ -48,7 +50,8 @@ export function faviconSvg(b: Brand = BRAND): string {
   const [x, y, w, h] = f.viewBox.split(' ').map(Number);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${f.viewBox}"><title>${b.name}</title>`
     + `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${f.radius}" fill="${f.background}"/>`
-    + `<path d="${f.accentPath}" fill="${b.mark.accent}"/>`
+    + (f.letterPath ? `<path d="${f.letterPath}" fill="${f.letterColor ?? b.mark.light}"/>` : '')
+    + (f.accentPath ? `<path d="${f.accentPath}" fill="${b.mark.accent}"/>` : '')
     + f.stonePaths.map((d) => `<path d="${d}" fill="${b.mark.light}"/>`).join('')
     + '</svg>\n';
 }

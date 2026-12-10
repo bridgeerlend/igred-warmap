@@ -24,8 +24,8 @@ export function navHtml(active: NavKey | null, indent = '  '): string {
     `${i}<button type="button" class="link-button nav-toggle" aria-expanded="false" aria-controls="nav-items" data-en="Menu" data-nb="Meny">Menu</button>`,
     `${i}<div class="nav-items" id="nav-items">`,
     ...items,
-    `${i}  <button type="button" class="link-button" id="lang">NO</button>`,
-    `${i}  <button type="button" class="link-button" id="theme">Light</button>`,
+    `${i}  <button type="button" class="link-button" id="lang">Norsk</button>`,
+    `${i}  <button type="button" class="link-button" id="theme">Dark</button>`,
     `${i}</div>`,
     `${indent}</nav>`,
   ].join('\n');

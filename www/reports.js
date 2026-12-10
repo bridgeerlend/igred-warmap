@@ -26,7 +26,7 @@ function paint() {
 langButton?.addEventListener('click', () => { lang = lang === 'nb' ? 'en' : 'nb'; safeSet('igred-lang', lang); paint(); });
 themeButton?.addEventListener('click', () => {
   root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
-  safeSet('igred-theme-v2', root.dataset.theme);
+  safeSet('igred-theme-v3', root.dataset.theme);
   paint();
 });
 paint();

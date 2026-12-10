@@ -48,9 +48,9 @@ export function startHero({ canvas, scene, data, world, strings, lang = 'en', fr
     const s = Math.round(5 * dpr);
     tile.width = tile.height = s;
     const g = tile.getContext('2d');
-    g.fillStyle = 'rgba(247,245,239,0.30)';
+    g.fillStyle = 'rgba(14,14,12,0.30)';
     g.beginPath(); g.arc(1.5 * dpr, 1.5 * dpr, 0.62 * dpr, 0, Math.PI * 2); g.fill();
-    g.fillStyle = 'rgba(247,245,239,0.18)';
+    g.fillStyle = 'rgba(14,14,12,0.16)';
     g.beginPath(); g.arc(4 * dpr, 4 * dpr, 0.42 * dpr, 0, Math.PI * 2); g.fill();
     stipple = ctx.createPattern(tile, 'repeat');
   }
@@ -100,7 +100,7 @@ export function startHero({ canvas, scene, data, world, strings, lang = 'en', fr
   function draw(cam, { dots = 'week', day = lastDay, focus = null, dim = 0, ringT = 0 } = {}) {
     const s = cover() * cam.z;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = '#0B0B0A';
+    ctx.fillStyle = '#FBFAF7';
     ctx.fillRect(0, 0, W, H);
     ctx.setTransform(dpr * s, 0, 0, dpr * s, dpr * (W / 2 - cam.x * s), dpr * (H / 2 - cam.y * s));
 
@@ -109,14 +109,14 @@ export function startHero({ canvas, scene, data, world, strings, lang = 'en', fr
     ctx.fillStyle = stipple;
     ctx.fill(land);
     ctx.lineWidth = 0.55 / s;
-    ctx.strokeStyle = 'rgba(247,245,239,0.36)';
+    ctx.strokeStyle = 'rgba(14,14,12,0.40)';
     ctx.stroke(coast);
 
     drawDots(s, { dots, day, focus, dim });
 
     // The crisis in focus gets a thin ring that draws itself.
     if (focus && ringT > 0) {
-      ctx.strokeStyle = 'rgba(140,199,255,0.9)';
+      ctx.strokeStyle = 'rgba(31,138,76,0.95)';
       ctx.lineWidth = 1 / s;
       ctx.beginPath();
       ctx.arc(focus.x, focus.y, 26 / s * 3, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.min(1, ringT));
@@ -124,7 +124,7 @@ export function startHero({ canvas, scene, data, world, strings, lang = 'en', fr
     }
     if (dim > 0) {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.fillStyle = `rgba(11,11,10,${0.55 * dim})`;
+      ctx.fillStyle = `rgba(251,250,247,${0.6 * dim})`;
       ctx.fillRect(0, 0, W, H);
     }
   }

@@ -14,7 +14,7 @@ const [MONITOR_1, ...MONITOR_REST] = BRAND.products.monitor.split(' ');
 export const STRINGS = {
   en: {
     brief: 'Brief', wire: 'Wire', methodNav: 'Method', map: 'Map',
-    switchLang: 'NO', switchLangLabel: 'Bytt til norsk',
+    switchLang: 'Norsk', switchLangLabel: 'Bytt til norsk',
     dark: 'Dark', light: 'Light',
     titleLine1: MONITOR_1, titleLine2: MONITOR_REST.join(' '),
     search: 'Search a crisis, country or place',
@@ -122,7 +122,7 @@ export const STRINGS = {
   },
   nb: {
     brief: 'Brief', wire: 'Wire', methodNav: 'Metode', map: 'Kart',
-    switchLang: 'EN', switchLangLabel: 'Switch to English',
+    switchLang: 'English', switchLangLabel: 'Switch to English',
     dark: 'Mørk', light: 'Lys',
     titleLine1: MONITOR_1, titleLine2: MONITOR_REST.join(' '),
     search: 'Søk etter krise, land eller sted',
@@ -265,7 +265,7 @@ export function setupPrefs({ langButton, themeButton, onChange }) {
   prefs.lang = storedLang === 'nb' || storedLang === 'en'
     ? storedLang
     : (navigator.language || '').toLowerCase().match(/^(nb|nn|no)/) ? 'nb' : 'en';
-  root.dataset.theme = safeGet('igred-theme-v2') === 'light' ? 'light' : 'dark';
+  root.dataset.theme = safeGet('igred-theme-v3') === 'dark' ? 'dark' : 'light';
 
   const paint = () => {
     root.lang = prefs.lang;
@@ -283,7 +283,7 @@ export function setupPrefs({ langButton, themeButton, onChange }) {
   });
   themeButton?.addEventListener('click', () => {
     root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-    safeSet('igred-theme-v2', root.dataset.theme);
+    safeSet('igred-theme-v3', root.dataset.theme);
     paint();
     onChange?.('theme');
   });

@@ -488,7 +488,7 @@ function md(src: string | undefined, ctx: Ctx, slug: string): string {
 
 function head(title: string, description: string, url: string, up: string, extra = ''): string {
   return `<!doctype html>
-<html lang="nb" data-theme="dark">
+<html lang="nb" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -500,12 +500,12 @@ function head(title: string, description: string, url: string, up: string, extra
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(description)}">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#0B0B0A">
+<meta name="theme-color" content="#FBFAF7">
 <link rel="canonical" href="${esc(url)}">
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:url" content="${esc(url)}">
-<script>try{if(localStorage.getItem('igred-theme-v2')==='light')document.documentElement.dataset.theme='light'}catch(e){}</script>
+<script>try{if(localStorage.getItem('igred-theme-v3')==='dark')document.documentElement.dataset.theme='dark'}catch(e){}</script>
 <link rel="preload" href="${up}fonts/fraunces-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${up}fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${up}fonts/fonts.css">

@@ -47,7 +47,7 @@ const S = {
       currency: (m) => `World Bank, official exchange rate against the US dollar, ${m.from} to ${m.to}`,
     },
     span: (a, b) => `${a} to ${b}`,
-    sw: 'NO', light: 'Light', dark: 'Dark',
+    sw: 'Norsk', light: 'Light', dark: 'Dark',
   },
   nb: {
     title: 'Valg', page: 'Valg',
@@ -90,7 +90,7 @@ const S = {
       currency: (m) => `Verdensbanken, offisiell valutakurs mot amerikanske dollar, ${m.from} til ${m.to}`,
     },
     span: (a, b) => `${a} til ${b}`,
-    sw: 'EN', light: 'Lys', dark: 'Mørk',
+    sw: 'English', light: 'Lys', dark: 'Mørk',
   },
 };
 const t = () => S[prefs.lang];
