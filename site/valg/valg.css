@@ -117,3 +117,17 @@
 .vote-score b { font-size: 52px; }
 .votes-list > li { border-top: 1px solid rgba(14, 14, 12, 0.25); }
 .votes-list > li:first-child { border-top: 3px solid var(--fg); }
+
+/* Wide: the year edge to edge, the elections as a dense grid of cards. */
+.votes { max-width: none !important; }
+.votes-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 0 28px; }
+.votes-list > li { border-top: 3px solid var(--fg); border-bottom: 0 !important; }
+.votes-list > li:has(.vote-detail) { grid-column: 1 / -1; }
+.votes-list .vote-row { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "date score" "mid score"; gap: 6px 16px; align-items: start; padding: 16px 0 22px; }
+.votes-list .vote-date { grid-area: date; font-size: 17px; }
+.votes-list .vote-mid { grid-area: mid; }
+.votes-list .vote-score { grid-area: score; align-self: start; }
+.votes-list .vote-score b { font-size: 56px; }
+.votes-list .vote-kind { display: block; font-size: 16px; margin-top: 4px; }
+.votes-list .vbar { max-width: none; }
+.vote-detail { margin-left: 0 !important; display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 0 48px; }

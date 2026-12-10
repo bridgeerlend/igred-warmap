@@ -511,7 +511,7 @@ function head(title: string, description: string, url: string, up: string, extra
 <link rel="stylesheet" href="${up}fonts/fonts.css">
 <link rel="stylesheet" href="${up}atlas.css">
 <link rel="stylesheet" href="${up}nav.css">
-<link rel="stylesheet" href="${up}reports.css">
+<link rel="stylesheet" href="${up}reports.css?v=2150">
 ${extra}</head>`;
 }
 

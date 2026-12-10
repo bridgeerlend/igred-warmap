@@ -38,3 +38,11 @@
 
 .method section > h2 { font-family: var(--head); font-variation-settings: "opsz" 144; letter-spacing: -0.02em; }
 .method section:nth-of-type(3n + 1) > h2 { color: #E5322D; }
+
+/* Wide: the page uses the screen, the text keeps a reading measure. */
+.method { max-width: none !important; padding-inline: var(--gutter) !important; }
+.method .title { font-size: clamp(64px, 9vw, 150px) !important; }
+.method .standfirst { font-size: clamp(20px, 1.8vw, 26px) !important; max-width: 40ch !important; line-height: 1.35; font-weight: 600; }
+.method section { grid-template-columns: minmax(260px, 1fr) minmax(0, 2.2fr) !important; }
+.method section > *:not(h2) { font-size: 18px; line-height: 1.6; max-width: 72ch; }
+.method section > h2 { font-size: clamp(30px, 3.2vw, 52px) !important; line-height: 1 !important; }
