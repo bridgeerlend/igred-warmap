@@ -320,7 +320,7 @@ function renderStory(story, underThemeId, index = 0) {
   } else if (pt && (index === 0 || index % 3 === 0)) {
     kind = 'day';
     picture = `<div class="story-sat" title="Sentinel-2 cloudless 2020, EOX">${satellite(pt[0], pt[1], 7 + (hsh % 2))}<span class="story-place">${escapeHtml(place)}</span></div>`;
-  } else if (crisis && index % 3 === 1) {
+  } else if (crisis && index % 3 === 1 && (Number(crisis.last7d) > 0 || Number(crisis.change7dPct))) {
     kind = 'number';
     const ch = Number(crisis.change7dPct);
     const big = Number.isFinite(ch) && ch !== 0 ? `${ch > 0 ? '+' : '−'}${Math.abs(ch)} %` : String(crisis.last7d);
@@ -435,41 +435,14 @@ async function addPhotos(byId) {
 function renderSections() {
   const edition = state.edition;
   const byId = new Map(edition.stories.map((story) => [story.id, story]));
-  const labels = FIELD_LABEL[state.lang];
-  let shown = 0;
-
-  const html = edition.sections
-    .map((section) => {
-      const themes = section.themes
-        .map((theme) => {
-          const stories = sortStories(
-            theme.storyIds.map((id) => byId.get(id)).filter(Boolean).filter(passesFilters),
-          );
-          if (stories.length === 0) return '';
-          shown += stories.length;
-          return (
-            `<h3 class="theme-heading">${escapeHtml(themeLabel(theme))}</h3>` +
-            `<ul class="stories">${stories.map((story, i) => renderStory(story, theme.id, i)).join('')}</ul>`
-          );
-        })
-        .join('');
-
-      // A field with nothing left in it prints no heading rather than an empty one.
-      if (themes === '') return '';
-      const count = section.themes
-        .flatMap((theme) => theme.storyIds.map((id) => byId.get(id)))
-        .filter((story) => story && passesFilters(story)).length;
-
-      return (
-        `<section class="field">` +
-        `<h2 class="field-heading">${escapeHtml(labels[section.field] ?? section.fieldLabel)}</h2>` +
-        `<p class="field-count">${escapeHtml(t().stories(count))}</p>` +
-        themes +
-        `</section>`
-      );
-    })
-    .join('');
-
+  // One front page, edge to edge: every story in the edition in one dense grid, the most
+  // covered first. The themes still filter it from the row above.
+  const seen = new Set();
+  const all = sortStories(edition.stories.filter((s) => !seen.has(s.id) && seen.add(s.id)).filter(passesFilters));
+  const shown = all.length;
+  const html = all.length
+    ? `<ul class="stories stories-all">${all.map((story, i) => renderStory(story, null, i)).join('')}</ul>`
+    : '';
   $('sections').innerHTML = html || `<p class="empty">${escapeHtml(t().noMatch)}</p>`;
   addPhotos(byId);
   renderBrowseStatus(shown);

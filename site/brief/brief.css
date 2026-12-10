@@ -387,3 +387,21 @@
 /* The place at night, with a red mark where it is. */
 .story-night img { filter: saturate(0.4); }
 .story-dot { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 6px rgba(229, 50, 45, 0.35), 0 0 0 14px rgba(229, 50, 45, 0.15); }
+
+/* ---------- one dense front page, edge to edge ---------- */
+.edition { max-width: none !important; padding-inline: var(--gutter); }
+.edition .dateline { margin: 0 calc(-1 * var(--gutter)) !important; }
+.stories-all { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)) !important; grid-auto-flow: row dense; gap: 34px 26px !important; margin-top: 26px !important; }
+.stories-all > .story { padding: 0 !important; margin: 0 !important; border: 0 !important; border-top: 3px solid var(--ink) !important; padding-top: 12px !important; grid-column: auto !important; }
+.stories-all > .story:first-child { grid-column: span 2 !important; }
+.stories-all > .story:nth-child(9n + 5), .stories-all > .story:nth-child(9n + 9) { grid-column: span 2 !important; }
+.stories-all > .story:first-child .story-pic, .stories-all > .story:first-child .story-sat, .stories-all > .story:first-child .story-block, .stories-all > .story:first-child .story-number { aspect-ratio: 16 / 10; }
+.stories-all > .story:first-child .story-headline { font-size: clamp(36px, 3.4vw, 60px) !important; }
+.stories-all > .story:nth-child(9n + 5) .story-headline, .stories-all > .story:nth-child(9n + 9) .story-headline { font-size: clamp(26px, 2.2vw, 36px) !important; }
+.stories-all .story-headline { font-size: clamp(20px, 1.5vw, 24px) !important; }
+@media (max-width: 700px) {
+  .stories-all > .story:first-child, .stories-all > .story:nth-child(9n + 5), .stories-all > .story:nth-child(9n + 9) { grid-column: auto !important; grid-row: auto; }
+}
+.stories-all .story-pic, .stories-all .story-sat, .stories-all .story-block, .stories-all .story-number { aspect-ratio: 3 / 2 !important; height: auto !important; }
+.stories-all > .story:nth-child(9n + 5) :is(.story-pic, .story-sat, .story-block, .story-number), .stories-all > .story:nth-child(9n + 9) :is(.story-pic, .story-sat, .story-block, .story-number), .stories-all > .story:first-child :is(.story-pic, .story-sat, .story-block, .story-number) { aspect-ratio: 2 / 1 !important; }
+.stories-all .story-pic img { height: 100% !important; }
