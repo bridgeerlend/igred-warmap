@@ -54,6 +54,11 @@ body.home { --page-fg: var(--fg); --page-s3: var(--s3); --page-pick: var(--pick)
   padding: 6px; line-height: 0;
 }
 .hero-down:hover { color: #1F8A4C; }
+.hero-down svg { width: clamp(52px, 6vw, 96px); height: auto; }
+.hero-down svg path { stroke-width: 2; }
+@keyframes hero-nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+.hero-down { animation: hero-nudge 2.4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .hero-down { animation: none; } }
 
 /* Scene text: monumental names and kinetic headlines over the map. */
 .hero-scene {
@@ -206,4 +211,4 @@ a.entry:hover .link-button { color: var(--pick); border-bottom-color: var(--pick
 .cover-foot { display: flex; justify-content: space-between; align-items: baseline; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; border-top: 1px solid var(--hair); padding-top: 10px; }
 
 @media (prefers-reduced-motion: reduce) { .hero-video { display: none; } .hero { background: #0E0E0C url(film/ragusa-poster.jpg) center / cover no-repeat; } }
-.hero-wm { position: absolute; left: var(--gutter); bottom: clamp(20px, 4vw, 38px); z-index: 3; width: 64px; height: 64px; color: #FBFAF7; opacity: 0.45; pointer-events: none; }
+.hero-wm { position: absolute; left: var(--gutter); bottom: clamp(20px, 4vw, 38px); z-index: 3; width: clamp(120px, 15vw, 240px); height: clamp(120px, 15vw, 240px); color: #FBFAF7; opacity: 0.5; pointer-events: none; }
