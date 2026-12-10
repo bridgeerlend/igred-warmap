@@ -6,18 +6,20 @@
 
 .hero {
   position: relative; height: 100svh; min-height: 520px; overflow: hidden;
-  background: #FBFAF7; color: #0E0E0C;
-  /* The film is always light, whichever theme the rest of the page is in. */
-  --fg: #0E0E0C; --fg-2: #0E0E0C; --bg: #FBFAF7; --hair: rgba(14, 14, 12, 0.18);
+  background: #0E0E0C; color: #FBFAF7;
+  /* The film is always dark, whichever theme the rest of the page is in. */
+  --fg: #FBFAF7; --fg-2: #FBFAF7; --bg: #0E0E0C; --hair: rgba(251, 250, 247, 0.2);
 }
-.hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.hero-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+/* A soft shade at the top keeps the menu readable over bright frames. */
+.hero::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 160px; z-index: 1; pointer-events: none; background: linear-gradient(rgba(14,14,12,0.55), rgba(14,14,12,0)); }
 
 .topbar {
   position: fixed; left: 0; right: 0; top: 0; z-index: 40;
   display: flex; justify-content: space-between; align-items: center; gap: 12px 24px;
   padding: max(16px, env(safe-area-inset-top)) var(--gutter) 14px;
   /* Over the film it is always light on dark, whatever the theme. */
-  color: #0E0E0C; --fg: #0E0E0C; --s3: #AE3E16; --pick: #1F8A4C;
+  color: #FBFAF7; --fg: #FBFAF7; --s3: #F2914A; --pick: #5CC98A;
   transition: background-color 240ms ease, border-color 240ms ease;
   border-bottom: 1px solid transparent;
 }
@@ -33,9 +35,9 @@ body.home { --page-fg: var(--fg); --page-s3: var(--s3); --page-pick: var(--pick)
 /* The tagline sits under the name, lined up with its first letter. */
 .hero-mark .hero-name { padding-left: 0; }
 /* Over the film the mark is light whatever the theme; past it, it follows the page. */
-.topbar:not(.is-solid) .brand-mark { color: #0E0E0C; }
+.topbar:not(.is-solid) .brand-mark { color: #FBFAF7; }
 /* The folded menu over the film keeps the film's dark ground under its light text. */
-.topbar:not(.is-solid) .site-nav .nav-items { background: #FBFAF7; border-color: rgba(14, 14, 12, 0.18); }
+.topbar:not(.is-solid) .site-nav .nav-items { background: #0E0E0C; border-color: rgba(251, 250, 247, 0.2); }
 @media (max-width: 640px) {
   /* The mark and the Menu button share one line, as on every other page. */
   .topbar { flex-direction: row; align-items: center; gap: 10px; }
@@ -48,7 +50,7 @@ body.home { --page-fg: var(--fg); --page-s3: var(--s3); --page-pick: var(--pick)
   font-size: clamp(13px, 1.1vw, 15px); max-width: 40ch;
 }
 .hero-down {
-  position: absolute; right: var(--gutter); bottom: clamp(20px, 4vw, 38px); z-index: 3; color: #0E0E0C;
+  position: absolute; right: var(--gutter); bottom: clamp(20px, 4vw, 38px); z-index: 3; color: #FBFAF7;
   padding: 6px; line-height: 0;
 }
 .hero-down:hover { color: #1F8A4C; }
@@ -202,3 +204,6 @@ a.entry:hover .link-button { color: var(--pick); border-bottom-color: var(--pick
 .cover-title span { display: block; }
 .cover-title .italic { font-style: italic; }
 .cover-foot { display: flex; justify-content: space-between; align-items: baseline; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; border-top: 1px solid var(--hair); padding-top: 10px; }
+
+@media (prefers-reduced-motion: reduce) { .hero-video { display: none; } .hero { background: #0E0E0C url(film/ragusa-poster.jpg) center / cover no-repeat; } }
+.hero-wm { position: absolute; left: var(--gutter); bottom: clamp(20px, 4vw, 38px); z-index: 3; width: 64px; height: 64px; color: #FBFAF7; opacity: 0.45; pointer-events: none; }

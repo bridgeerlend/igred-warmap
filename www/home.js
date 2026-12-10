@@ -148,7 +148,8 @@ function setupToggles() {
 }
 
 function restartHero() {
-  if (!home || !world) return;
+  // The hero is now a film; the old data-drawn canvas only runs where a page still has one.
+  if (!home || !world || !$('hero-canvas')) return;
   hero?.stop();
   $('hero-scene').replaceChildren();
   const q = new URLSearchParams(location.search);
