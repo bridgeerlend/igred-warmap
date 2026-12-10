@@ -78,3 +78,7 @@ body.homebody:has(.nav-open) { overflow: hidden; }
   .masthead.has-nav .controls { flex: none; width: auto; justify-content: flex-end; }
   .has-nav .brand strong { white-space: normal; }
 }
+
+/* The mark always leads home, also over the open menu. */
+.has-nav .brand { position: relative; z-index: 70; }
+.nav-open .brand, .nav-open .brand .brand-mark, .nav-open .brand strong { color: #FBFAF7; }
