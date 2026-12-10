@@ -185,12 +185,12 @@ function renderDateline() {
     `<span class="weekday">${escapeHtml(weekday)}</span><span>${escapeHtml(rest)}</span>`;
 
   const outlets = new Set(edition.stories.flatMap((story) => story.articles.map((a) => a.publisher))).size;
-  $('standfirst').innerHTML = t().standfirst(
-    edition.stories.length,
-    outlets,
-    edition.articlesConsidered,
-    edition.feedsTotal,
-  );
+  const nb = state.lang === 'nb';
+  const stat = (n, label) => `<span class="stat"><b>${n}</b>${escapeHtml(label)}</span>`;
+  $('standfirst').innerHTML =
+    stat(edition.stories.length, nb ? 'saker' : 'stories') +
+    stat(outlets, nb ? 'medier' : 'outlets') +
+    stat(edition.articlesConsidered, nb ? 'artikler lest' : 'articles read');
 }
 
 /**
@@ -231,6 +231,31 @@ function sortStories(stories) {
 function crisisOf(story) {
   const fips = new Set((story.countries ?? []).map((c) => c.fips));
   return state.crises.find((c) => c.fips.some((f) => fips.has(f))) ?? null;
+}
+
+/** A satellite picture of the place: four Sentinel-2 tiles (EOX, cloudless 2020) around a point. */
+function satellite(lon, lat, z = 7) {
+  const n = 2 ** z;
+  const fx = ((lon + 180) / 360) * n;
+  const r = (lat * Math.PI) / 180;
+  const fy = ((1 - Math.log(Math.tan(r) + 1 / Math.cos(r)) / Math.PI) / 2) * n;
+  const x0 = Math.round(fx) - 1, y0 = Math.round(fy) - 1;
+  const tiles = [];
+  for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 2; dx++) {
+    tiles.push(`<img src="https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/${z}/${y0 + dy}/${x0 + dx}.jpg" alt="" loading="lazy" decoding="async">`);
+  }
+  return tiles.join('');
+}
+
+/** The last 30 days of incidents in a crisis as bars, the last week in red. */
+function spark(daily) {
+  const max = Math.max(1, ...daily);
+  const w = 3, gap = 1.5, h = 40;
+  const bars = daily.map((v, i) => {
+    const bh = Math.max(1, (v / max) * h);
+    return `<rect x="${i * (w + gap)}" y="${h - bh}" width="${w}" height="${bh}"${i >= daily.length - 7 ? ' class="wk"' : ''}/>`;
+  }).join('');
+  return `<svg class="spark" viewBox="0 0 ${daily.length * (w + gap)} ${h}" preserveAspectRatio="none" aria-hidden="true">${bars}</svg>`;
 }
 
 /** Who reported a story, as one sentence: the first outlet, then the others by name, the rest counted. */
@@ -275,15 +300,29 @@ function renderStory(story, underThemeId) {
   // as such so it is never taken for a picture of the event.
   const pic = state.pictures[story.id];
   const credit = pic ? `${t().archive}: ${pic.subject}${[pic.author, pic.license].filter(Boolean).length ? ` · ${[pic.author, pic.license].filter(Boolean).join(', ')}` : ''} · Wikimedia Commons` : '';
-  const picture = pic
-    ? `<a class="story-pic" href="${escapeHtml(pic.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(credit)}"><img src="${escapeHtml(pic.thumb)}" alt="${escapeHtml(pic.subject)}" loading="lazy" decoding="async" referrerpolicy="no-referrer"></a>`
+  const nb = state.lang === 'nb';
+  const place = crisis ? (nb ? crisis.shortNb : crisis.short) : (story.countries?.[0]?.name ?? (story.themes?.[0] ? themeLabel(story.themes[0]) : ''));
+  let picture = '';
+  if (pic) {
+    picture = `<a class="story-pic" href="${escapeHtml(pic.url)}" target="_blank" rel="noopener noreferrer" title="${escapeHtml(credit)}"><img src="${escapeHtml(pic.thumb)}" alt="${escapeHtml(pic.subject)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.closest('.story-pic').remove()"></a>`;
+  } else if (crisis && Array.isArray(crisis.center)) {
+    // A different part of the crisis area for each story, so two stories on Ukraine do not share a picture.
+    let hsh = 0; for (const ch of story.id) hsh = (hsh * 31 + ch.charCodeAt(0)) >>> 0;
+    const [w, s, e, n] = Array.isArray(crisis.bbox) ? crisis.bbox : [crisis.center[0] - 2, crisis.center[1] - 2, crisis.center[0] + 2, crisis.center[1] + 2];
+    const lon = w + ((hsh % 1000) / 1000) * (e - w), lat = s + (((hsh >>> 10) % 1000) / 1000) * (n - s);
+    picture = `<div class="story-sat" title="Sentinel-2 cloudless 2020, EOX">${satellite(lon, lat, 7 + (hsh % 2))}<span class="story-place">${escapeHtml(place)}</span></div>`;
+  } else if (place) {
+    picture = `<div class="story-block story-block-${(story.id.charCodeAt(0) + story.id.length) % 3}"><span class="story-place">${escapeHtml(place)}</span></div>`;
+  }
+  const chart = crisis && Array.isArray(crisis.daily)
+    ? `<div class="story-chart">${spark(crisis.daily)}<p>${nb ? `<b>${crisis.last7d}</b> hendelser i ${escapeHtml(place)} siste sju dager` : `<b>${crisis.last7d}</b> incidents in ${escapeHtml(place)} in the past seven days`}</p></div>`
     : '';
-
   return (
     `<li class="story${pic ? ' has-pic' : ''}" id="${escapeHtml(story.id)}">` +
     picture +
     `<h3 class="story-headline"><a href="${escapeHtml(story.headlineFrom.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(story.headline)}</a></h3>` +
     `<p class="story-line">${storyLine(story)}${crisisLink ? ` ${crisisLink}.` : ''}</p>` +
+    chart +
     (summary
       ? `<div class="story-summary">${escapeHtml(summary.text)}<span class="attribution">${escapeHtml(t().drafted)}</span></div>`
       : '') +
