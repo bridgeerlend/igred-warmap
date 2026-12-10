@@ -1,0 +1,44 @@
+/* The Ragusa page: one long read on the shared Atlas foundation. */
+.rg-masthead { padding-left: var(--gutter); padding-right: var(--gutter); }
+.rg { max-width: 1180px; margin: 0 auto; padding: clamp(28px, 5vw, 64px) var(--gutter) 72px; }
+.rg .title { font-size: clamp(52px, 9vw, 112px); margin-bottom: 22px; }
+.rg .standfirst { max-width: 62ch; font-size: clamp(17px, 1.5vw, 20px); line-height: 1.55; }
+
+.rg-facts {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0;
+  margin: 40px 0 8px; border-top: 1px solid var(--hair); border-bottom: 1px solid var(--hair);
+}
+.rg-facts div { padding: 16px 18px 16px 0; }
+.rg-facts dt { font-size: 14px; margin: 0 0 4px; }
+.rg-facts dd { margin: 0; font-family: var(--display); font-size: 26px; font-weight: 600; line-height: 1.15; }
+
+.rg-body { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
+@media (min-width: 1000px) { .rg-body { grid-template-columns: 220px minmax(0, 1fr); gap: 56px; } }
+
+.rg-toc { display: none; }
+@media (min-width: 1000px) {
+  .rg-toc { display: block; position: sticky; top: 96px; align-self: start; padding-top: 40px; }
+  .rg-toc ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; counter-reset: t; }
+  .rg-toc li { counter-increment: t; font-size: 15px; line-height: 1.35; }
+  .rg-toc li::before { content: counter(t) " "; font-variant-numeric: tabular-nums; margin-right: 6px; }
+  .rg-toc a { color: var(--fg); text-decoration: none; }
+  .rg-toc a:hover { color: var(--pick); }
+}
+
+.rg-text { max-width: 68ch; }
+.rg-text section { padding-top: 40px; }
+.rg-text h2 { margin: 0 0 14px; font-family: var(--display); font-weight: 700; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.15; }
+.rg-text p { margin: 0 0 16px; font-size: 18px; line-height: 1.7; }
+.rg-text p.quote { font-family: var(--display); font-style: italic; font-size: 24px; line-height: 1.4; margin: 24px 0; padding-left: 18px; border-left: 3px solid var(--pick); }
+
+.rg-time { list-style: none; margin: 8px 0 0; padding: 0; border-top: 1px solid var(--hair); }
+.rg-time li { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--hair-soft); font-size: 17px; line-height: 1.5; }
+.rg-time b { font-family: var(--display); font-size: 19px; font-variant-numeric: tabular-nums; }
+
+.rg-sources { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--hair); }
+.rg-sources h2 { font-size: 22px; }
+.rg-sources ol { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+.rg-sources li { font-size: 15px; line-height: 1.5; }
+.rg-sources a { color: var(--fg); }
+
+[data-lang]:not(.is-on) { display: none; }
