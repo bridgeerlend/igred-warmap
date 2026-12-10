@@ -20,11 +20,4 @@ if (nav) {
   document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape' && header.classList.contains('nav-open')) { setOpen(false); toggle?.focus(); } });
   new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   label();
-  // The menu's clock: the time in Dubrovnik, the old Ragusa.
-  const clock = nav.querySelector('.nav-clock');
-  if (clock) {
-    const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Zagreb', hour: '2-digit', minute: '2-digit' });
-    const tick = () => { clock.textContent = 'Dubrovnik ' + fmt.format(new Date()); };
-    tick(); setInterval(tick, 20000);
-  }
 }
