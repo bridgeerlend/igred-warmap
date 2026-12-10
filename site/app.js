@@ -567,6 +567,7 @@ function renderLegend() {
     `<span class="key"><i class="sw verified"></i>${esc(t.keyVerified)}</span>`;
 }
 
+let basemap = 'night';
 function renderStatic() {
   const t = prefs.t;
   for (const node of document.querySelectorAll('[data-i18n]')) {
@@ -584,6 +585,7 @@ function renderStatic() {
   $('play').textContent = state.playing ? t.pause : t.play;
   $('now').textContent = t.now;
   $('zoom-in').setAttribute('aria-label', t.zoomIn);
+  $('basemap').textContent = basemap === 'night' ? t.basemapDay : t.basemapNight;
   $('zoom-out').setAttribute('aria-label', t.zoomOut);
   $('method').textContent = t.method;
   $('ranking').textContent = t.ranking;
@@ -717,6 +719,11 @@ async function start() {
   $('zoom-in').addEventListener('click', () => atlas.map.zoomIn());
   $('zoom-out').addEventListener('click', () => atlas.map.zoomOut());
   $('zoom-reset').addEventListener('click', () => atlas.fit(WORLD, padding()));
+  $('basemap').addEventListener('click', () => {
+    basemap = basemap === 'night' ? 'day' : 'night';
+    atlas.setBasemap(basemap);
+    $('basemap').textContent = basemap === 'night' ? prefs.t.basemapDay : prefs.t.basemapNight;
+  });
 
   refresh({ keepSearch: true });
   if (state.crisis) openCrisis(state.crisis, { frame: !view });

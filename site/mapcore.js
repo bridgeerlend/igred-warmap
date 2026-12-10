@@ -16,8 +16,9 @@ export const WORLD = [[-160, -50], [178, 72]];
 export const ACTIVE = [[-92, -12], [128, 50]];
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+let cssRoot = null;
 function css(name) {
-  return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+  return getComputedStyle(cssRoot ?? document.documentElement).getPropertyValue(name).trim();
 }
 
 function palette() {
@@ -44,10 +45,11 @@ function stippleImage(p) {
 }
 
 const HEX_MAX = 6;
-const hexColor = (p) => ['interpolate', ['linear'], ['get', 'n'], 1, p.s[0], 4, p.s[2], 12, p.s[4]];
+const hexColor = (p) => p.s[4];
+const bubble = (px) => ['min', px * 0.62, ['+', 2.5, ['*', 2.6, ['sqrt', ['get', 'n']]]]];
 const toMerc = ([lon, lat]) => [(lon + 180) / 360, (1 - Math.log(Math.tan(Math.PI / 4 + (Math.max(-85, Math.min(85, lat)) * Math.PI) / 360)) / Math.PI) / 2];
 const fromMerc = ([x, y]) => [x * 360 - 180, (360 / Math.PI) * Math.atan(Math.exp(Math.PI * (1 - 2 * y))) - 90];
-/** Pointy-top hexagons in Web Mercator, about `px` pixels across at zoom `z`. */
+/** Incidents gathered on a hexagonal grid in Web Mercator, `px` pixels apart at zoom `z`; each cell is drawn as one circle sized by its count. */
 function hexbin(features, z, px = 26) {
   const size = px / 2 / (512 * 2 ** z);
   const cells = new Map();
@@ -67,10 +69,9 @@ function hexbin(features, z, px = 26) {
   const out = [];
   for (const c of cells.values()) {
     const cx = size * Math.sqrt(3) * (c.q + c.r / 2), cy = size * 1.5 * c.r;
-    const ring = [];
-    for (let i = 0; i < 7; i++) { const a = (Math.PI / 180) * (60 * (i % 6) - 30); ring.push(fromMerc([cx + size * 0.94 * Math.cos(a), cy + size * 0.94 * Math.sin(a)])); }
     const top = [...c.crises.entries()].sort((a, b) => b[1] - a[1])[0][0];
-    out.push({ type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring] }, properties: { n: c.n, c: top, cx: fromMerc([cx, cy])[0], cy: fromMerc([cx, cy])[1] } });
+    const at = fromMerc([cx, cy]);
+    out.push({ type: 'Feature', geometry: { type: 'Point', coordinates: at }, properties: { n: c.n, c: top, cx: at[0], cy: at[1] } });
   }
   return out;
 }
@@ -109,7 +110,16 @@ function loadWorld(topo) {
   return { world, boxes };
 }
 
+/** The satellite pictures under the map. Night: NASA's Black Marble from last night, gap-filled,
+ *  over the 2016 composite where a tile is missing. Day: the Sentinel-2 cloudless mosaic by EOX. */
+const GIBS = 'https://gibs.earthdata.nasa.gov/wmts/epsg3857/best';
+function lastNight() {
+  const d = new Date(Date.now() - 36 * 3600 * 1000);
+  return d.toISOString().slice(0, 10);
+}
+
 export async function createMap(container, options = {}) {
+  cssRoot = typeof container === 'string' ? document.getElementById(container) : container;
   const topo = await fetch(options.vendor ?? 'vendor/countries-50m.json').then((r) => r.json());
   const { world, boxes } = loadWorld(topo);
   const names = new Map(world.features.map((f) => [f.properties.fips, f.properties.name]));
@@ -121,6 +131,11 @@ export async function createMap(container, options = {}) {
       version: 8,
       sources: {
         countries: { type: 'geojson', data: world },
+        marble: { type: 'raster', tileSize: 256, maxzoom: 8, tiles: [`${GIBS}/VIIRS_Black_Marble/default/2016-01-01/GoogleMapsCompatible_Level8/{z}/{y}/{x}.png`],
+          attribution: 'NASA Black Marble (VIIRS)' },
+        night: { type: 'raster', tileSize: 256, maxzoom: 8, tiles: [`${GIBS}/VIIRS_NOAA20_GapFilled_BRDF_Corrected_DayNightBand_Radiance/default/${lastNight()}/GoogleMapsCompatible_Level8/{z}/{y}/{x}.png`] },
+        day: { type: 'raster', tileSize: 256, maxzoom: 14, tiles: ['https://tiles.maps.eox.at/wmts/1.0.0/s2cloudless-2020_3857/default/g/{z}/{y}/{x}.jpg'],
+          attribution: 'Sentinel-2 cloudless by EOX IT Services (contains modified Copernicus Sentinel data 2020)' },
         events: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
         hex: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
         pulse: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
@@ -129,15 +144,18 @@ export async function createMap(container, options = {}) {
       },
       layers: [
         { id: 'sea', type: 'background', paint: { 'background-color': p.bg } },
-        { id: 'land', type: 'fill', source: 'countries', paint: { 'fill-color': p.landFill } },
+        { id: 'marble', type: 'raster', source: 'marble', paint: { 'raster-opacity': ['interpolate', ['linear'], ['zoom'], 3, 0.95, 4.5, 0.35], 'raster-saturation': -0.7 } },
+        { id: 'night', type: 'raster', source: 'night', minzoom: 3, paint: { 'raster-opacity': ['interpolate', ['linear'], ['zoom'], 3, 0, 4.5, 0.9], 'raster-contrast': 0.15 } },
+        { id: 'day', type: 'raster', source: 'day', layout: { visibility: 'none' }, paint: { 'raster-saturation': -0.15, 'raster-brightness-max': 0.8 } },
+        { id: 'land', type: 'fill', source: 'countries', paint: { 'fill-color': p.landFill, 'fill-opacity': 0 } },
         { id: 'land-hit', type: 'fill', source: 'countries', paint: { 'fill-color': '#000', 'fill-opacity': 0 } },
         { id: 'coast', type: 'line', source: 'countries', paint: { 'line-color': p.coast, 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.35, 6, 0.9] } },
         { id: 'crisis-line', type: 'line', source: 'countries', filter: ['in', ['get', 'fips'], ['literal', ['-']]], paint: { 'line-color': p.pick, 'line-opacity': 0.45, 'line-width': 0.8 } },
         { id: 'pick-line', type: 'line', source: 'countries', filter: ['==', ['get', 'fips'], '-'], paint: { 'line-color': p.pick, 'line-width': 1.2 } },
         // Hexagons: incidents counted per cell, so dense places read as places and not as a pile of
         // dots. Single incidents take over once the reader has zoomed in far enough to tell them apart.
-        { id: 'hex-fill', type: 'fill', source: 'hex', maxzoom: HEX_MAX,
-          paint: { 'fill-color': hexColor(p), 'fill-opacity': 0.82, 'fill-outline-color': p.bg } },
+        { id: 'hex-fill', type: 'circle', source: 'hex', maxzoom: HEX_MAX,
+          paint: { 'circle-color': hexColor(p), 'circle-opacity': 0.82, 'circle-radius': bubble(window.innerWidth < 700 ? 22 : 34), 'circle-stroke-color': p.bg, 'circle-stroke-width': 0, 'circle-blur': 0.08 } },
         {
           id: 'ev-hollow', type: 'circle', source: 'events', minzoom: HEX_MAX - 0.5, filter: ['all', ['==', ['get', 'o'], 0], ['==', ['get', 'v'], 0]],
           layout: { 'circle-sort-key': ['get', 'k'] },
@@ -179,7 +197,7 @@ export async function createMap(container, options = {}) {
     minZoom: 0,
     maxZoom: 10,
     renderWorldCopies: false,
-    attributionControl: false,
+    attributionControl: { compact: true },
     dragRotate: false,
     pitchWithRotate: false,
     touchPitch: false,
@@ -222,9 +240,17 @@ export async function createMap(container, options = {}) {
       map.setPaintProperty('elec', 'circle-stroke-color', q.fg);
       map.setPaintProperty('elec-dot', 'circle-color', q.fg);
       map.setPaintProperty('land', 'fill-color', q.landFill);
-      map.setPaintProperty('hex-fill', 'fill-color', hexColor(q));
-      map.setPaintProperty('hex-fill', 'fill-outline-color', q.bg);
+      map.setPaintProperty('hex-fill', 'circle-color', hexColor(q));
+      map.setPaintProperty('hex-fill', 'circle-stroke-color', q.bg);
       map.setPaintProperty('coast', 'line-color', q.coast);
+    },
+
+    /** 'night' or 'day': which satellite picture lies under the map. */
+    setBasemap(kind) {
+      const day = kind === 'day';
+      map.setLayoutProperty('day', 'visibility', day ? 'visible' : 'none');
+      map.setLayoutProperty('night', 'visibility', day ? 'none' : 'visible');
+      map.setLayoutProperty('marble', 'visibility', day ? 'none' : 'visible');
     },
 
     setEconomy(points, visible) {
@@ -251,7 +277,7 @@ export async function createMap(container, options = {}) {
       const z = Math.max(0, Math.floor(map.getZoom() * 2) / 2);
       if (z === binnedAt && lastEvents === binnedFrom) return;
       binnedAt = z; binnedFrom = lastEvents;
-      map.getSource('hex').setData({ type: 'FeatureCollection', features: hexbin(lastEvents, z, map.getContainer().clientWidth < 700 ? 15 : 24) });
+      map.getSource('hex').setData({ type: 'FeatureCollection', features: hexbin(lastEvents, z, map.getContainer().clientWidth < 700 ? 22 : 34) });
     },
 
     /** Others fade back while a crisis is open, so its own incidents read first. */
@@ -262,7 +288,7 @@ export async function createMap(container, options = {}) {
       map.setPaintProperty('ev-filled', 'circle-opacity', id === null ? 0.95 : ['case', ['==', ['get', 'c'], id], 0.95, 0.2]);
       map.setPaintProperty('ev-hollow', 'circle-stroke-opacity', id === null ? 0.72 : ['case', ['==', ['get', 'c'], id], 0.8, 0.16]);
       map.setPaintProperty('ev-verified', 'circle-opacity', dim);
-      map.setPaintProperty('hex-fill', 'fill-opacity', id === null ? 0.82 : ['case', ['==', ['get', 'c'], id], 0.9, 0.15]);
+      map.setPaintProperty('hex-fill', 'circle-opacity', id === null ? 0.78 : ['case', ['==', ['get', 'c'], id], 0.9, 0.12]);
       for (const m of markers.values()) m.el.classList.toggle('is-open', m.id === id);
     },
 

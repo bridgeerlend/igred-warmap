@@ -376,7 +376,7 @@ body.mapapp { display: flex; flex-direction: column; min-height: 100svh; }
 }
 
 /* ---------- hexagons, the key behind the filter, a wide crisis panel ---------- */
-.sw.hexramp { width: 34px; height: 11px; border-radius: 0; background: linear-gradient(90deg, var(--s1), var(--s3), var(--s5)); clip-path: polygon(6% 0, 94% 0, 100% 50%, 94% 100%, 6% 100%, 0 50%); }
+.sw.hexramp { width: 30px; height: 16px; border-radius: 0; background: radial-gradient(circle at 5px 11px, var(--s4) 4px, transparent 4.5px), radial-gradient(circle at 21px 8px, var(--s4) 8px, transparent 8.5px); }
 .legend { display: none; }
 body.show-key .legend { display: flex; }
 .mapfilter-toggle::after { content: ""; }
@@ -385,3 +385,11 @@ body.show-key .legend { display: flex; }
   body.has-detail .rail .bars svg { height: 96px; }
   body.has-detail .cv-pane { max-width: 760px; }
 }
+
+/* The map is a satellite picture, so it is always dark whatever the page's theme. */
+.map { --s1: #FFB15C; --s2: #FF9147; --s3: #FF7036; --s4: #FF5230; --s5: #FF3B2F; --bg: #05070C; --fg: #FBFAF7; --coast: rgba(251, 250, 247, 0.22); --land-fill: #05070C; --hair: rgba(251, 250, 247, 0.2); background: #05070C; }
+.map .maplibregl-ctrl-attrib { font-size: 12px; background: rgba(5, 7, 12, 0.7); color: #FBFAF7; }
+.map .maplibregl-ctrl-attrib a { color: #FBFAF7; }
+.map .maplibregl-ctrl-attrib-button { filter: invert(1); }
+.zoom .link-button { background: rgba(5, 7, 12, 0.75); color: #FBFAF7; border-bottom-color: #FBFAF7; padding: 4px 8px; }
+.zoom .link-button:hover { color: #5CC98A; }

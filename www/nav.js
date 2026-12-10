@@ -21,3 +21,51 @@ if (nav) {
   new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
   label();
 }
+
+// The footer, the same on every page but the map itself: a closing line over the earth at night,
+// the links, and the name across the whole width.
+if (!document.getElementById('app') && !document.querySelector('.rr-foot')) {
+  const night = new URL('img/night.jpg', import.meta.url).href;
+  const arrowUp = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20V5M5 11l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
+  const arrowRight = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
+  const foot = document.createElement('footer');
+  foot.className = 'rr-foot';
+  foot.style.setProperty('--night', `url("${night}")`);
+  foot.innerHTML = `
+  <div class="rr-foot-inner">
+    <div class="rr-foot-top">
+      <p class="rr-foot-big" data-en="Armed conflict, with every source shown." data-nb="Væpnet konflikt, med alle kilder vist.">Armed conflict, with every source shown.</p>
+      <a class="rr-foot-cta" href="https://map.igred.org/"><span data-en="Open the map" data-nb="Åpne kartet">Open the map</span>${arrowRight}</a>
+    </div>
+    <div class="rr-foot-cols">
+      <p class="rr-foot-about" data-en="A student project that maps reported armed conflict. Every incident links to the outlet that reported it." data-nb="Et studentprosjekt som kartlegger rapportert væpnet konflikt. Hver hendelse lenker til mediet som meldte den.">A student project that maps reported armed conflict. Every incident links to the outlet that reported it.</p>
+      <ul>
+        <li><a href="https://map.igred.org/" data-en="Map" data-nb="Kart">Map</a></li>
+        <li><a href="https://map.igred.org/brief/">Brief</a></li>
+        <li><a href="https://map.igred.org/stream/">Wire</a></li>
+        <li><a href="https://igred.org/reports/" data-en="Reports" data-nb="Rapporter">Reports</a></li>
+        <li><a href="https://map.igred.org/valg/" data-en="Elections" data-nb="Valg">Elections</a></li>
+        <li><a href="https://map.igred.org/metode/" data-en="Method" data-nb="Metode">Method</a></li>
+      </ul>
+      <ul>
+        <li><a href="https://igred.org/ragusa/" data-en="Why Ragusa" data-nb="Hvorfor Ragusa">Why Ragusa</a></li>
+        <li><a href="https://igred.org/knowledge/" data-en="Knowledge base" data-nb="Kunnskapsbase">Knowledge base</a></li>
+        <li><a href="mailto:contact@igred.org">contact@igred.org</a></li>
+        <li><a href="https://www.linkedin.com/company/ragusa-research/" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+    <p class="rr-foot-word" aria-hidden="true">Ragusa Research</p>
+    <div class="rr-foot-bottom">
+      <p><span>© ${new Date().getFullYear()} Ragusa Research</span> · <span data-en="Night lights: NASA Black Marble" data-nb="Nattlys: NASA Black Marble">Night lights: NASA Black Marble</span></p>
+      <a class="rr-foot-up" href="#top"><span data-en="Back to top" data-nb="Til toppen">Back to top</span>${arrowUp}</a>
+    </div>
+  </div>`;
+  foot.querySelector('.rr-foot-up').addEventListener('click', (ev) => { ev.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  // A colophon that only repeated the name and the address gives way to the footer.
+  for (const old of document.querySelectorAll('footer.colophon')) if (!old.querySelector('[id]')) old.remove();
+  document.body.appendChild(foot);
+  const nb = () => document.documentElement.lang === 'nb';
+  const labelFoot = () => { for (const el of foot.querySelectorAll('[data-en][data-nb]')) el.textContent = nb() ? el.dataset.nb : el.dataset.en; };
+  new MutationObserver(labelFoot).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+  labelFoot();
+}
