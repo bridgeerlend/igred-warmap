@@ -638,7 +638,7 @@ function listPage(reports: Report[]): string {
     + `<div class="r-cover r-cover-${i % 3}" aria-hidden="true">`
     + L((w) => (r.type === 'halvar' ? w.halvar : w.analyse), 'span', ' class="r-cover-kind"')
     + L((_w, l) => new Date(`${r.date}T00:00:00Z`).toLocaleDateString(l === 'nb' ? 'nb-NO' : 'en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }), 'span', ' class="r-cover-title"')
-    + `<span class="r-cover-mark">Ragusa Research</span></div>`
+    + `<span class="r-cover-mark">${esc(BRAND.name)}</span></div>`
     + `<div class="r-entry-text"><h2 class="r-entry-title" lang="${r.lang}">${esc(r.title)}</h2>`
     + `<p class="r-entry-ingress" lang="${r.lang}">${esc(r.ingress)}</p>`
     + L((w, l) => `${r.type === 'halvar' ? w.halvar : w.analyse}${r.period ? `, ${r.period}` : ''}. ${listJoin(r.authors, w)}, ${day(r.date, l)}.`, 'p', ' class="r-entry-by"')

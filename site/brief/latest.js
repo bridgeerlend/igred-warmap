@@ -18,6 +18,16 @@ const short = (place) => {
   const out = [...new Set([parts[0], parts[parts.length - 1]])].filter(Boolean);
   return out.join(', ');
 };
+const TYPE = {
+  air: ['Air strike', 'Luftangrep'], artillery: ['Shelling', 'Artilleri'], clash: ['Clash', 'Sammenstøt'],
+  bomb: ['Bombing', 'Bombeangrep'], civilians: ['Attack on civilians', 'Angrep på sivile'], killings: ['Killing', 'Drap'],
+  other: ['Incident', 'Hendelse'],
+};
+let typeByUrl = new Map();
+const label = (i, nb) => {
+  const t = TYPE[typeByUrl.get(i.url)] ?? TYPE.other;
+  return `${t[nb ? 1 : 0]}${i.place ? `, ${i.place}` : ''}`;
+};
 const clock = (iso) => (String(iso).length > 10 ? String(iso).slice(11, 16) : '');
 
 async function json(file) {
@@ -71,14 +81,15 @@ function render() {
       <div class="latest-hours" role="img" aria-label="${nb ? 'Meldinger per time, siste 48 timer' : 'Reports per hour, last 48 hours'}">${hours.map((v) => `<span style="height:${Math.max(3, (v / max) * 100)}%"></span>`).join('')}</div>
     </div>
     <ol class="latest-list">${page.map((i) => `
-      <li><span class="latest-time">${esc(clock(i.at) || String(i.at).slice(0, 10))}</span><a href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${esc(i.headline ?? (nb ? `Hendelse ved ${i.place ?? ''}` : `Incident at ${i.place ?? ''}`))}</a><span class="latest-meta">${esc(i.outlet)}${i.headline && i.place ? `, ${esc(i.place)}` : ''}</span></li>`).join('')}
+      <li><span class="latest-time">${esc(clock(i.at) || String(i.at).slice(0, 10))}</span><a href="${esc(i.url)}" target="_blank" rel="noopener noreferrer">${esc(i.headline ?? label(i, nb))}</a><span class="latest-meta">${esc(i.outlet)}${i.headline && i.place ? `, ${esc(i.place)}` : ''}</span></li>`).join('')}
     </ol>
     ${left > 0 ? `<button type="button" class="latest-more">${nb ? 'Eldre meldinger' : 'Older reports'} (${left})</button>` : ''}`;
   el.querySelector('.latest-more')?.addEventListener('click', () => { shown += STEP * 2; render(); });
 }
 
 async function boot() {
-  const [w, s] = await Promise.all([json('wire.json').catch(() => null), json('stories.json').catch(() => null)]);
+  const [w, s, m] = await Promise.all([json('wire.json').catch(() => null), json('stories.json').catch(() => null), json('map-events.json').catch(() => null)]);
+  if (m) typeByUrl = new Map(m.events.map((e) => [e[10], m.types[e[14]]]));
   items = merge([w ? fromWire(w) : [], s ? fromStories(s) : []]);
   render();
   document.getElementById('lang')?.addEventListener('click', () => setTimeout(render, 0));

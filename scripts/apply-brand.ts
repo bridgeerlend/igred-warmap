@@ -77,7 +77,6 @@ for (const p of ['site/brand.js', 'www/brand.js']) write(p, moduleSource(BRAND))
 const NAV_PAGES: Record<string, NavKey | null> = {
   'site/index.html': 'map',
   'site/brief/index.html': 'brief',
-  'site/stream/index.html': 'wire',
   'site/valg/index.html': 'elections',
   'site/metode/index.html': 'method',
   'www/index.html': null,
@@ -94,8 +93,8 @@ function stampNav(body: string, active: NavKey | null): string {
   // The header that holds it is measured for the fold.
   body = body.replace(/<(header|div) class="((?:masthead|topbar)[^"]*?)"/, (all, tag: string, cls: string) => (cls.includes('has-nav') ? all : `<${tag} class="${cls} has-nav"`));
   const up = /href="((?:\.\.\/)*)atlas\.css"/.exec(body)?.[1] ?? '';
-  if (!body.includes(`${up}nav.css"`)) body = body.replace(`href="${up}atlas.css">`, `href="${up}atlas.css">\n<link rel="stylesheet" href="${up}nav.css">`);
-  if (!body.includes(`${up}nav.js"`)) body = body.replace('</body>', `<script type="module" src="${up}nav.js"></script>\n</body>`);
+  if (!new RegExp(`${up.replace(/\./g, '\\.')}nav\\.css(\\?v=\\w+)?"`).test(body)) body = body.replace(`href="${up}atlas.css">`, `href="${up}atlas.css">\n<link rel="stylesheet" href="${up}nav.css">`);
+  if (!new RegExp(`${up.replace(/\./g, '\\.')}nav\\.js(\\?v=\\w+)?"`).test(body)) body = body.replace('</body>', `<script type="module" src="${up}nav.js"></script>\n</body>`);
   return body;
 }
 

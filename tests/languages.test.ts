@@ -12,7 +12,9 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { chromium, type Browser } from 'playwright';
 import { repoRoot } from '../src/core/util/paths.js';
 
-const PAGES = ['/site/', '/site/crisis/sudan/', '/site/metode/', '/site/valg/', '/site/brief/', '/site/stream/',
+const BRAND = JSON.parse(readFileSync(path.join(repoRoot, 'config/brand.json'), 'utf-8'));
+
+const PAGES = ['/site/', '/site/crisis/sudan/', '/site/metode/', '/site/valg/', '/site/brief/',
   '/www/', '/www/knowledge/', '/www/reports/', '/rx/2026-h2/', '/rx/2026-10-sudan-kordofan/'];
 // The two example reports (docs/report-examples/), built for this test and served under /rx/.
 const EXAMPLES = path.join(os.tmpdir(), 'varde-language-examples');
@@ -28,7 +30,7 @@ const SCAN = `(() => {
   const own = document.documentElement.lang;
   const sel = 'header, nav, footer, .colophon, button, label, th, h1, h2, .meta, [data-i18n], .legend, .mapfilter, .skip, .standfirst';
   const skip = (el) => el.closest('[lang]:not(html)')?.getAttribute('lang') && el.closest('[lang]:not(html)').getAttribute('lang') !== own
-    || el.closest('.cv-news, .cv-headlines, .wire-list, .line, .story, .stories, .cv-bg, .pop, .vote-why, .vote-result, .cv-summary, .cv-machine-text, .kb-shelves, .kb-dialog');
+    || el.closest('.brand, .wordmark, .cv-news, .cv-headlines, .wire-list, .line, .story, .stories, .cv-bg, .pop, .vote-why, .vote-result, .cv-summary, .cv-machine-text, .kb-shelves, .kb-dialog');
   const out = new Set();
   for (const el of document.querySelectorAll(sel)) {
     if (skip(el)) continue;
@@ -73,7 +75,9 @@ describe('every page speaks the reader\'s language', () => {
         await p.goto(`${base}${page}`, { waitUntil: 'load' });
         await p.waitForTimeout(1500);
         expect(await p.evaluate('document.documentElement.lang')).toBe(lang);
-        const text = await p.evaluate(SCAN) as string;
+        // Product names are names in both languages ("Ragusa Map"), not words of either.
+        let text = await p.evaluate(SCAN) as string;
+        for (const name of Object.values(BRAND.products) as string[]) for (const form of [name, name.replace(' ', ' | ')]) text = text.split(form).join(' ');
         await ctx.close();
         const found = TELLS[lang].filter((w) => new RegExp(`(?<![\\p{L}])${w}(?![\\p{L}])`, 'u').test(text));
         expect(found, `${page} (${lang}) shows: ${found.join(', ')}\n${text.slice(0, 1200)}`).toEqual([]);

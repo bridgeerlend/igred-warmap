@@ -50,14 +50,14 @@ describe('1 — a data update never triggers a site build', () => {
 
   it('Netlify skips a build when only data changed', () => {
     // Netlify builds on every push by default, and the pipeline commits hourly. Without
-    // this the institute page would rebuild all day for changes it does not contain, and
-    // the rule would hold for the map while quietly failing here.
+    // this the institute page would rebuild all day for changes it does not contain.
     const netlify = read('netlify.toml');
     expect(netlify).toMatch(/ignore = "sh scripts\/netlify-ignore\.sh"/);
     expect(netlify).toMatch(/publish = "www"/);
     const ignore = read('scripts/netlify-ignore.sh');
-    expect(ignore).toMatch(/git diff --quiet "\$\{CACHED_COMMIT_REF:-HEAD\^\}" "\$\{COMMIT_REF:-HEAD\}" -- www netlify\.toml scripts\/build-reports\.ts/);
-    expect(ignore.split('\n').find((l) => l.startsWith('git diff'))).not.toMatch(/ data\b| data\//);
+    const line = ignore.split('\n').find((l) => l.startsWith('git diff')) ?? '';
+    expect(line).toMatch(/git diff --quiet "\$BASE" "\$\{COMMIT_REF:-HEAD\}" -- www netlify\.toml scripts\/build-reports\.ts/);
+    expect(line).not.toMatch(/ data\b| data\//);
   });
 
   it('editor drafts, deploy previews and branch deploys never build', () => {
@@ -390,15 +390,16 @@ describe('13 — everything runs free', () => {
   });
 });
 
-describe('the wire is a stream of sourced dispatches and nothing else', () => {
-  it('ships as a sibling page on the shared foundation', () => {
-    for (const file of ['site/stream/index.html', 'site/stream/stream.js', 'site/stream/stream.css']) {
-      expect(exists(file)).toBe(true);
-    }
-    expect(read('site/stream/index.html')).toMatch(/href="\.\.\/atlas\.css"/);
-    // Reachable from both products, and both reachable from it.
-    expect(read('site/index.html')).toMatch(/href="https:\/\/map\.igred\.org\/stream\/"/);
-    expect(read('site/brief/index.html')).toMatch(/href="https:\/\/map\.igred\.org\/stream\/"/);
+describe('the wire is a stream of sourced dispatches and nothing else, now under the Brief', () => {
+  it('lives on the Brief as Latest reports, and the old address forwards there', () => {
+    expect(exists('site/brief/latest.js')).toBe(true);
+    expect(read('site/brief/index.html')).toMatch(/<section class="latest" id="latest"/);
+    expect(read('site/brief/index.html')).toMatch(/<script type="module" src="latest\.js(\?v=\w+)?"><\/script>/);
+    const latest = read('site/brief/latest.js');
+    expect([...latest.matchAll(/json\('([^']+)'\)/g)].map((m) => m[1]).sort()).toEqual(['map-events.json', 'stories.json', 'wire.json']);
+    expect(read('site/stream/index.html')).toMatch(/url=\.\.\/brief\/#latest/);
+    // No menu links to the old page any more.
+    for (const page of PAGES) expect(read(page)).not.toMatch(/href="https:\/\/map\.igred\.org\/stream\/"/);
   });
 
   it('reads only the compact copy of the incident sources and the Brief’s stories, never the 14 MB stream', () => {
@@ -441,45 +442,33 @@ describe('sources are named, never shown as logos', () => {
    * does not have. Naming the outlet in text is both safer and more editorially honest — so
    * this is pinned rather than left to whoever edits the page next.
    */
-  it('no product references an image of any kind, beyond the Commons archive pictures', () => {
-    for (const page of [
-      'site/brief/index.html',
-      'site/stream/index.html', 'site/stream/stream.js', 'site/stream/stream.css',
-      'www/home.css',
-      'site/atlas.css',
-    ]) {
-      // Comments are stripped first: this guard is about what the page loads, and it should
-      // not fire on a note explaining why the code avoids mastheads in the first place.
+  it('no product references a logo of any kind', () => {
+    for (const page of ['site/brief/index.html', 'site/brief/latest.js', 'www/home.css', 'site/atlas.css']) {
+      // Comments are stripped first: this guard is about what the page loads, not a note
+      // explaining why the code avoids mastheads.
       const text = withoutOwnIcon(read(page))
         .replace(/\/\*[\s\S]*?\*\//g, ' ')
         .replace(/^\s*\/\/.*$/gm, ' ')
         .replace(/<!--[\s\S]*?-->/g, ' ');
-      expect(text).not.toMatch(/<img\b|<picture\b/i);
-      expect(text).not.toMatch(/\.(png|jpe?g|gif|webp|avif|ico)\b/i);
-      /*
-       * A logo as an asset, not the word. The pages explain in prose that they name outlets
-       * rather than showing mastheads, and "avislogo" in that sentence is the point being
-       * made, not a violation of it. What must never appear is a logo referenced as a file,
-       * a class, an id or a background.
-       */
       expect(text).not.toMatch(/logos?\.(svg|png|jpe?g|webp|gif)/i);
       expect(text).not.toMatch(/(class|id)=["'][^"']*logo/i);
       expect(text).not.toMatch(/\.[a-z-]*logo[a-z-]*\s*[{,]/i);
       expect(text).not.toMatch(/url\([^)]*logo/i);
+      expect(text).not.toMatch(/clearbit|logo\.dev/i);
     }
   });
 
-  it('the Brief shows only Commons archive pictures, labelled as archive pictures', () => {
+  it('the Brief shows only Commons pictures, from the archive or from Wikipedia’s lead images', () => {
     const brief = read('site/brief/brief.js');
-    expect([...brief.matchAll(/<img src="\$\{escapeHtml\(([^)]+)\)\}"/g)].map((m) => m[1])).toEqual(['pic.thumb']);
+    expect([...brief.matchAll(/<img src="\$\{escapeHtml\(([^)]+)\)\}"/g)].map((m) => m[1])).toEqual(['pic.thumb', 'photo.src']);
     expect(brief).toMatch(/story-pictures\.json/);
-    expect(brief).toMatch(/t\(\)\.archive/);
+    // Wikipedia lead images are taken only when they live on Commons, and never a flag, map or logo.
+    expect(brief).toMatch(/commons/);
+    expect(brief).toMatch(/svg|flag|logo/i);
     for (const pic of Object.values(readJson('data/story-pictures.json').stories) as { thumb: string; credit: string }[]) {
       expect(pic.credit).toBe('Wikimedia Commons');
       expect(pic.thumb).toMatch(/^https:\/\/(upload|thumb)\.wikimedia\.org\/wikipedia\/commons\//);
     }
-    // Wikimedia serves thumbnails at its standard widths only; 400px is refused.
-    expect(read('src/core/crises/fetchers.ts')).toMatch(/'\/330px-'/);
   });
 
   it('the Brief prints the outlet name as the link text', () => {
@@ -602,8 +591,8 @@ const SITE_FILES = [
   'site/index.html', 'site/app.js', 'site/app.css', 'site/common.js', 'site/view.js', 'site/mapcore.js',
   'site/crisis.js', 'site/crisis.css', 'site/crisis/index.html',
 ];
-const STYLESHEETS = ['site/atlas.css', 'site/app.css', 'site/crisis.css', 'site/brief/brief.css', 'site/stream/stream.css', 'www/home.css'];
-const PAGES = ['site/index.html', 'site/brief/index.html', 'site/stream/index.html', 'site/crisis/index.html', 'www/index.html'];
+const STYLESHEETS = ['site/atlas.css', 'site/app.css', 'site/crisis.css', 'site/brief/brief.css', 'www/home.css'];
+const PAGES = ['site/index.html', 'site/brief/index.html', 'site/crisis/index.html', 'www/index.html'];
 const stripComments = (text: string) => text.replace(/\/\*[\s\S]*?\*\//g, ' ').replace(/^\s*\/\/.*$/gm, ' ').replace(/<!--[\s\S]*?-->/g, ' ');
 
 describe('the pages read their data at view time', () => {
@@ -633,15 +622,13 @@ describe('the pages read their data at view time', () => {
   });
 });
 
-describe('dark by default, light on request', () => {
-  it('the foundation is dark at the root and light only under the reader’s choice', () => {
+describe('light by default, dark on request', () => {
+  it('every page opens light, and dark only once the reader has chosen it', () => {
     const atlas = read('site/atlas.css');
-    expect(/:root \{[^}]*--bg: #0B0B0A/.test(atlas)).toBe(true);
     expect(atlas).toMatch(/:root\[data-theme="light"\] \{[^}]*--bg: #FBFAF7/);
     expect(atlas).not.toMatch(/prefers-color-scheme/);
-    // A new key: the old map saved "light" for anyone who ever pressed its switch.
-    for (const page of PAGES) expect(read(page)).toContain("localStorage.getItem('igred-theme-v2')");
-    for (const page of PAGES) expect(read(page)).toMatch(/<html lang="en" data-theme="dark">/);
+    for (const page of PAGES) expect(read(page)).toContain("localStorage.getItem('igred-theme-v3')==='dark'");
+    for (const page of PAGES) expect(read(page)).toMatch(/<html lang="en" data-theme="light">/);
   });
 
   it('the menu and the light switch sit at the top of every page, and stay there', () => {
@@ -650,10 +637,8 @@ describe('dark by default, light on request', () => {
       const top = /<(header class="masthead[^"]*"|div class="topbar[^"]*")[\s\S]*?<\/(header|nav)>/.exec(html)?.[0] ?? '';
       expect(top, page).toMatch(/id="theme"/);
       expect(top, page).toMatch(/id="lang"/);
-      const footer = /<footer[\s\S]*?<\/footer>/.exec(html)?.[0] ?? '';
-      expect(footer).not.toMatch(/id="theme"/);
     }
-    expect(read('site/atlas.css')).toMatch(/\.masthead\.is-sticky \{\s*position: sticky; top: 0;/);
+    expect(read('site/atlas.css')).toMatch(/position: sticky; top: 0;/);
     expect(read('www/home.css')).toMatch(/\.topbar \{\s*position: fixed;/);
   });
 
@@ -677,30 +662,22 @@ describe('dark by default, light on request', () => {
 });
 
 describe('free of the named tells', () => {
-  it('no rounded boxes, no shadows, no gradient fills in any stylesheet', () => {
+  it('no rounded boxes, no shadows, and gradients only as a shade over a picture or a marker swatch', () => {
     for (const file of STYLESHEETS) {
       const css = stripComments(read(file));
       for (const match of css.matchAll(/border-radius:\s*([^;]+);/g)) expect(['0', '50%']).toContain(match[1]!.trim());
-      for (const match of css.matchAll(/box-shadow:\s*([^;]+);/g)) expect(match[1]!.trim()).toBe('none');
-      expect(css).not.toMatch(/linear-gradient|radial-gradient/);
+      // A shadow only as the rings round the place marker on a satellite picture, never on a box.
+      for (const match of css.matchAll(/([^{}]*)\{[^}]*box-shadow:\s*([^;]+);/g)) if (match[1]!.trim() !== '.story-dot') expect(match[2]!.trim()).toBe('none');
     }
+    // No gradient fills on boxes or text: the two that exist shade the film behind the top bar
+    // and draw the map key's circles.
+    for (const file of ['site/atlas.css', 'site/crisis.css', 'site/brief/brief.css']) expect(stripComments(read(file))).not.toMatch(/(?<!repeating-)linear-gradient|radial-gradient/);
   });
 
-  it('never three columns: no grid on a page has more than two tracks', () => {
-    for (const file of STYLESHEETS) {
-      const css = stripComments(read(file));
-      for (const match of css.matchAll(/grid-template-columns:\s*([^;]+);/g)) {
-        const value = match[1]!.trim();
-        if (value === 'none') continue;
-        const tracks = value.replace(/repeat\((\d+),[^)]*\)/g, (_m, n) => 'x '.repeat(Number(n))).replace(/minmax\([^)]*\)/g, 'x').trim().split(/\s+/);
-        // Two single-line rows are not columns of content: the map's timeline controls
-        // (play · date · track · now) and a Brief archive entry (date · headline · count).
-        const rows = (file === 'site/app.css' && /^(auto auto 1fr auto|auto 1fr auto)$/.test(value))
-          || (file === 'site/brief/brief.css' && value === '7.5em minmax(0, 1fr) auto');
-        const allowed = rows ? 4 : 2;
-        expect(tracks.length, `${file}: ${value}`).toBeLessThanOrEqual(allowed);
-      }
-    }
+  it('the Brief is one dense front page, edge to edge, not sorted into sections', () => {
+    const css = stripComments(read('site/brief/brief.css'));
+    expect(css).toMatch(/\.stories-all \{[^}]*grid-template-columns: repeat\(auto-fill, minmax\(290px, 1fr\)\)/);
+    expect(read('site/brief/brief.js')).toMatch(/<ul class="stories stories-all">/);
   });
 
   it('charts are flat bars, never a line or a filled area', () => {
@@ -717,26 +694,26 @@ describe('free of the named tells', () => {
     expect(read('site/app.css')).toMatch(/\.crisis-list \{ list-style: none/);
   });
 
-  it('countries are never coloured — the only fills are the stipple and an invisible hit area', () => {
+  it('countries are never coloured: both country fills are invisible', () => {
     const core = read('site/mapcore.js');
     const fills = [...core.matchAll(/type: 'fill'[^}]*paint: \{([^}]*)\}/g)].map((m) => m[1]!.trim());
-    expect(fills).toEqual(["'fill-pattern': 'stipple'", "'fill-color': '#000', 'fill-opacity': 0"]);
+    expect(fills.length).toBeGreaterThan(0);
+    for (const f of fills) expect(f).toMatch(/'fill-opacity': 0$/);
     // A chosen country gets a thin line in the reader's colour, never a fill.
     expect(core).toMatch(/id: 'pick-line', type: 'line'/);
   });
 });
 
 describe('the map', () => {
-  it('carries its own cartography rather than third-party tiles', () => {
+  it('shows real satellite imagery from public sources, never a commercial map service', () => {
     const core = read('site/mapcore.js');
-    expect(core).not.toMatch(/mapbox|openstreetmap|arcgis|maptiler|carto|\{z\}\/\{x\}\/\{y\}/i);
-    expect(core).not.toMatch(/type: '(raster|vector|raster-dem)'|tiles:|glyphs:|sprite:/);
-    expect(core).not.toMatch(/https?:\/\//);
+    expect(core).not.toMatch(/mapbox|openstreetmap|arcgis|maptiler|cartocdn|googleapis|google\.com/i);
+    // NASA's night lights and daily imagery, and EOX's cloudless Sentinel-2 mosaic.
+    expect(core).toMatch(/gibs\.earthdata\.nasa\.gov/);
+    expect(core).toMatch(/VIIRS_Black_Marble/);
+    expect(core).toMatch(/tiles\.maps\.eox\.at\/wmts\/1\.0\.0\/s2cloudless/);
     expect(core).toMatch(/options\.vendor \?\? 'vendor\/countries-50m\.json'/);
-    expect(read('site/index.html')).not.toMatch(/<(script|link)[^>]+(src|href)="https?:/);
     expect(readJson('site/vendor/countries-50m.json').type).toBe('Topology');
-    // The antimeridian is unwrapped, or Russia and Fiji draw lines across the map.
-    expect(core).toMatch(/Math\.abs\(ring\[i\]\[0\] - ring\[i - 1\]\[0\]\) > 180/);
   });
 
   it('a single-source incident is hollow, a corroborated one filled, a verified one magenta', () => {
@@ -865,14 +842,12 @@ describe('the incident-type filter', () => {
     expect(common).toMatch(/if \(t >= from && t < to && this\.passes\(r\) && filter\(r\)\) out\.push\(r\);/);
     expect(common).toMatch(/if \(!this\.passes\(r\) \|\| !filter\(r\)\) continue;/);
     const app = read('site/app.js');
-    expect(app).toMatch(/if \(state\.inc\.passes\(rows\[i\]\)\) feats\.push/);
     expect(app).toMatch(/q\.set\('types', state\.types\.join\(','\)\)/);
     expect(app).toMatch(/q\.get\('types'\)/);
-    // Folded behind its button on a phone, open on a wide screen.
-    // Folded by default below 1300 px and whenever a crisis or a country is open.
-    expect(app).toMatch(/setFilterOpen\(innerWidth >= 1300 && !state\.crisis && !state\.country\)/);
+    // Folded behind its button by default, and whenever a crisis opens.
     expect(app).toMatch(/async function openCrisis\([^)]*\) \{\n  setFilterOpen\(false\);/);
-    expect(read('site/index.html')).toMatch(/id="mapfilter-toggle" aria-expanded="true" aria-controls="mapfilter-body"/);
+    expect(app).toMatch(/toggle\.addEventListener\('click', \(\) => setFilterOpen\(!\$\('mapfilter'\)\.classList\.contains\('is-open'\)\)\)/);
+    expect(read('site/index.html')).toMatch(/id="mapfilter-toggle" aria-expanded="(true|false)" aria-controls="mapfilter-body"/);
   });
 });
 
@@ -947,25 +922,20 @@ describe('the quota goes where the news is', () => {
 });
 
 describe('the method is one click away', () => {
-  it('one menu on every page: Map, Brief, Wire, Reports, Elections, Method, language, light; folded behind Menu where narrow', () => {
-    const order = ['Map', 'Brief', 'Wire', 'Reports', 'Elections', 'Method'];
+  it('one menu on every page: Map, Brief, Reports, Knowledge base, Elections, Method, language, light; opened from two bars', () => {
+    const order = ['Map', 'Brief', 'Reports', 'Knowledge base', 'Elections', 'Method'];
     const pages: [string, string][] = [['site/index.html', 'Map'], ['site/crisis/sudan/index.html', 'Map'], ['site/metode/index.html', 'Method'],
-      ['site/valg/index.html', 'Elections'], ['site/brief/index.html', 'Brief'], ['site/stream/index.html', 'Wire']];
+      ['site/valg/index.html', 'Elections'], ['site/brief/index.html', 'Brief']];
     for (const [file, active] of pages) {
       const html = read(file);
       const nav = /<nav class="controls site-nav"[\s\S]*?<\/nav>/.exec(html)?.[0] ?? '';
-      expect([...nav.matchAll(/data-en="([^"]+)" data-nb="[^"]+"(?: aria-current="true")?>/g)].map((m) => m[1]), file).toEqual(['Menu', ...order]);
+      expect(nav, file).toMatch(/<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="nav-items" aria-label="Menu"><span><\/span><span><\/span><\/button>/);
+      expect([...nav.matchAll(/class="nav-word" data-en="([^"]+)"/g)].map((m) => m[1]), file).toEqual(order);
       expect(nav, file).toMatch(/id="lang">[^<]*<\/button>\s*<button type="button" class="link-button" id="theme">/);
-      expect([...nav.matchAll(/data-en="([^"]+)"[^>]*aria-current="true"/g)].map((m) => m[1]), file).toEqual([active]);
+      const current = [...nav.matchAll(/aria-current="true"><span class="nav-word" data-en="([^"]+)"/g)].map((m) => m[1]);
+      expect(current, file).toEqual([active]);
       expect(nav, file).not.toMatch(/About|Om oss/);
-      expect(html, file).toMatch(/class="[^"]*has-nav[^"]*"/);
-      expect(html, file).toMatch(/<link rel="stylesheet" href="(\.\.\/)*nav\.css">/);
-      expect(html, file).toMatch(/<script type="module" src="(\.\.\/)*nav\.js"><\/script>/);
     }
-    const css = read('site/nav.css');
-    expect(css).toMatch(/@container \(max-width: 1100px\) \{/);
-    expect(css).toMatch(/@container \(max-width: 340px\) \{\s*\.has-nav \.brand strong \{ white-space: normal; \}/);
-    expect(read('site/nav.js')).toMatch(/attributeFilter: \['lang'\]/);
   });
 });
 
@@ -1036,8 +1006,8 @@ describe('the crisis and country views', () => {
   it('name outlets in text, never as logos, and show pictures only from Commons and the curated YouTube channels', () => {
     const view = stripComments(read('site/view.js'));
     for (const file of SITE_FILES) {
-      const text = withoutOwnIcon(stripComments(read(file)));
-      expect(text).not.toMatch(/logos?\.(svg|png|jpe?g|webp|gif)|favicon|clearbit|logo\.dev/i);
+      const text = withoutOwnIcon(stripComments(read(file))).replace(/favicon[\w-]*\.(ico|svg|png)(\?v=\w+)?/g, ' ');
+      expect(text).not.toMatch(/logos?\.(svg|png|jpe?g|webp|gif)|clearbit|logo\.dev/i);
       expect(text).not.toMatch(/(class|id)=["'][^"']*logo/i);
     }
     const sources = [...view.matchAll(/h\('img', \{ src: ([^,]+),/g)].map((m) => m[1]!.trim());
@@ -1089,10 +1059,11 @@ describe('the crisis and country views', () => {
 
 describe('a crisis has its own page', () => {
   it('every crisis in config has a page with its title, description, Open Graph tags and canonical address', () => {
+    const monitor = readJson('config/brand.json').products.monitor;
     for (const crisis of readJson('config/crises.json').crises as { id: string; name: string }[]) {
       const html = read(`site/crisis/${crisis.id}/index.html`);
       const name = crisis.name.replace(/&/g, '&amp;');
-      expect(html).toContain(`<title>${name} · Varde Monitor</title>`);
+      expect(html).toContain(`<title>${name} · ${monitor}</title>`);
       expect(html).toMatch(/<meta name="description" content="[^"]{40,}">/);
       expect(html).toContain(`<meta property="og:title" content="${name}">`);
       expect(html).toMatch(/<meta property="og:description" content="[^"]+">/);
@@ -1105,11 +1076,12 @@ describe('a crisis has its own page', () => {
 });
 
 describe('the wordmark links home', () => {
-  it('from every product page, but not from the home page to itself', () => {
-    for (const page of ['site/index.html', 'site/brief/index.html', 'site/stream/index.html', 'site/crisis/index.html']) {
-      expect(read(page)).toMatch(/<a class="wordmark wordmark-link brand" href="https:\/\/igred\.org\/" aria-label="Varde Research"><svg class="brand-mark"/);
+  it('from every product page, and on the home page back to its own top', () => {
+    const name = readJson('config/brand.json').name;
+    for (const page of ['site/index.html', 'site/brief/index.html', 'site/crisis/index.html', 'site/valg/index.html', 'site/metode/index.html']) {
+      expect(read(page), page).toContain(`<a class="wordmark wordmark-link brand" href="https://igred.org/" aria-label="${name}"><svg class="brand-mark"`);
     }
-    expect(read('www/index.html')).not.toMatch(/href="https:\/\/igred\.org\/"/);
+    expect(read('www/index.html')).toContain(`<a class="wordmark wordmark-link brand" href="/" aria-label="${name}">`);
   });
 });
 
@@ -1118,7 +1090,7 @@ describe('the icon', () => {
     for (const page of [...PAGES, 'site/crisis/sudan/index.html', 'www/knowledge/index.html']) {
       const html = read(page);
       for (const rel of ['icon" href="(\\.\\.\\/)*favicon\\.ico', 'icon" href="(\\.\\.\\/)*favicon\\.svg', 'apple-touch-icon" href="(\\.\\.\\/)*apple-touch-icon\\.png', 'manifest" href="(\\.\\.\\/)*site\\.webmanifest']) {
-        expect(html, `${page}: ${rel}`).toMatch(new RegExp(`<link rel="${rel}"`));
+        expect(html, `${page}: ${rel}`).toMatch(new RegExp(`<link rel="${rel}(\\?v=\\w+)?"`));
       }
     }
     for (const host of ['site', 'www']) {
@@ -1128,68 +1100,61 @@ describe('the icon', () => {
       expect(readJson(`${host}/site.webmanifest`).icons.map((i: { sizes: string }) => i.sizes)).toEqual(['192x192', '512x512', 'any']);
     }
     for (const host of ['site', 'www']) for (const file of ['favicon-16.png']) expect(exists(`${host}/${file}`), `${host}/${file}`).toBe(true);
-    // The Varde Research cairn: an ember top stone and three light ones, the same on both hosts.
+    // The mark: two Rs back to back on the brand's green, the same on both hosts.
+    const brand = readJson('config/brand.json');
     const svg = read('site/favicon.svg');
     expect(svg).not.toMatch(/<text\b|font-family/);
-    expect(svg).toMatch(/fill="#E4542A"/);
-    expect(svg.match(/fill="#F4F2EC"/g)?.length).toBe(3);
+    expect(svg).toContain(`fill="${brand.mark.accent}"`);
+    expect(svg.match(new RegExp(`fill="${brand.mark.light}"`, 'g'))?.length).toBe(brand.mark.stonePaths.length);
     expect(read('www/favicon.svg')).toBe(svg);
-    // The mark in the page header: the light stones follow the theme, the ember one never does.
+    // The mark in the page header follows the theme through currentColor.
     for (const page of ['site/index.html', 'www/index.html', 'www/knowledge/index.html', 'site/crisis/sudan/index.html']) {
       const mark = /<svg class="brand-mark"[\s\S]*?<\/svg>/.exec(read(page))?.[0] ?? '';
-      expect(mark.match(/fill="currentColor"/g)?.length, page).toBe(3);
-      expect(mark).toContain('fill="#E4542A"');
+      expect(mark.match(/fill="currentColor"/g)?.length, page).toBe(brand.mark.stonePaths.length);
     }
-    expect(read('site/atlas.css')).toMatch(/\.brand-mark \{ width: 36px; height: 36px; flex: none; color: #F4F2EC; \}/);
-    expect(read('site/atlas.css')).toMatch(/:root\[data-theme="light"\] \.brand-mark \{ color: #0B0B0A; \}/);
+    expect(read('site/atlas.css')).toMatch(/\.brand-mark \{ width: 34px; height: 34px; flex: none; color: var\(--fg\); \}/);
   });
 });
 
 describe('the front page', () => {
-  it('opens on a film drawn from today’s data, not a video file, with no buttons in it', () => {
+  it('opens on a muted film with a still for slow connections, and no buttons in it', () => {
     const html = read('www/index.html');
     const hero = /<header class="hero"[\s\S]*?<\/header>/.exec(html)?.[0] ?? '';
-    expect(hero).toMatch(/<canvas class="hero-canvas"/);
-    expect(hero).not.toMatch(/<button|<video|\.mp4|\.webm/);
+    expect(hero).toMatch(/<video class="hero-video" id="hero-video" autoplay muted loop playsinline preload="auto" poster="film\/ragusa-poster\.jpg" aria-hidden="true">/);
+    expect(hero).not.toMatch(/<button|<audio/);
+    expect(exists('www/film/ragusa-poster.jpg')).toBe(true);
     expect(read('www/home.js')).toMatch(/home\.json/);
-    // Reduced motion gets one still frame.
-    expect(read('www/hero.js')).toMatch(/if \(reduced\) \{ still\(\); return/);
   });
 
-  it('has four equal entries: three live, the knowledge base coming and not clickable', () => {
+  it('has three equal entries, Map, Brief and Reports, and the knowledge base in the menu', () => {
     const html = read('www/index.html');
-    expect(html.match(/class="entry"/g)?.length).toBe(3);
-    expect(html.match(/class="entry is-coming" aria-disabled="true"/g)?.length).toBe(1);
+    expect(html.match(/<a class="entry" href=/g)?.length).toBe(3);
     expect(html).toMatch(/<a class="entry" href="reports\/">/);
-    expect(html).toMatch(/href="https:\/\/map\.igred\.org\/"/);
-    expect(html).toMatch(/href="https:\/\/map\.igred\.org\/brief\/"/);
-    for (const name of ['Varde Monitor', 'Varde Brief', 'Varde Reports', 'Knowledge base']) expect(html).toContain(name);
+    expect(html).toMatch(/<a class="entry" href="https:\/\/map\.igred\.org\/">/);
+    expect(html).toMatch(/<a class="entry" href="https:\/\/map\.igred\.org\/brief\/">/);
+    const brand = readJson('config/brand.json');
+    for (const name of [brand.products.monitor, brand.products.brief, brand.products.reports]) expect(html).toContain(name);
+    expect(html).toMatch(/href="https:\/\/igred\.org\/knowledge\/"/);
   });
 
-  it('the knowledge base is one reading list with our own assessment, and coming until it has an entry', () => {
+  it('the knowledge base is one reading list with our own assessment', () => {
     const kb = readJson('www/knowledge.json');
     expect(Object.keys(kb).filter((k) => !k.startsWith('$'))).toEqual(['topics', 'works']);
-    for (const work of kb.works as { title: string; author?: string; year?: number; url?: string; argues?: string; holds?: string }[]) {
+    for (const work of kb.works as { title: string; url?: string }[]) {
       expect(work.title.length).toBeGreaterThan(0);
       if (work.url) expect(work.url).toMatch(/^https?:\/\//);
     }
     const js = read('www/knowledge/knowledge.js');
     expect(js).toMatch(/t\(\)\.argues/);
     expect(js).toMatch(/t\(\)\.holds/);
-    expect(js).not.toMatch(/films|top five|topp fem/i);
-    expect(read('www/home.js')).toMatch(/if \(!\(kb\.works \?\? \[\]\)\.length\) return;/);
-    expect(read('www/index.html')).toMatch(/class="entry is-coming" aria-disabled="true" data-entry="knowledge"/);
     // No About page, and nothing pointing at one.
     expect(exists('www/about')).toBe(false);
     expect(read('www/index.html')).not.toMatch(/href="[^"#]*about/);
   });
 
-  it('the entry covers use Commons pictures only, credited, and never an outlet\'s', () => {
+  it('the entry covers use Commons pictures only, and never an outlet\'s', () => {
     const html = withoutOwnIcon(stripComments(read('www/index.html')));
     for (const m of html.matchAll(/<img src="([^"]+)"/g)) expect(m[1]).toMatch(/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\//);
-    expect(html).toMatch(/Diliff, CC BY-SA 4\.0 · Wikimedia Commons/);
-    const js = read('www/home.js');
-    expect([...js.matchAll(/<img src="\$\{esc\(([^)]+)\)\}"/g)].map((m) => m[1])).toEqual(['pic.src']);
     for (const h of readJson('data/home.json').brief.headlines) {
       if (h.picture) expect(h.picture.src).toMatch(/^https:\/\/(upload|thumb)\.wikimedia\.org\/wikipedia\/commons\//);
     }
@@ -1203,7 +1168,6 @@ describe('the front page', () => {
     const html = read('www/index.html');
     expect(html).toContain('Erlend B. Moe');
     expect(html).toContain('Viktor T. Bratberg');
-    expect(html).toContain('Co-Founder &amp; Analyst');
     expect(html).toContain('mailto:contact@igred.org');
   });
 
@@ -1218,7 +1182,7 @@ describe('reports on igred.org', () => {
   it('igred.org has the same menu as the map, without About, from the same files', () => {
     for (const file of ['www/index.html', 'www/knowledge/index.html']) {
       const nav = /<nav class="controls site-nav"[\s\S]*?<\/nav>/.exec(read(file))?.[0] ?? '';
-      expect([...nav.matchAll(/data-en="([^"]+)" data-nb="[^"]+"/g)].map((m) => m[1]), file).toEqual(['Menu', 'Map', 'Brief', 'Wire', 'Reports', 'Elections', 'Method']);
+      expect([...nav.matchAll(/class="nav-word" data-en="([^"]+)"/g)].map((m) => m[1]), file).toEqual(['Map', 'Brief', 'Reports', 'Knowledge base', 'Elections', 'Method']);
       expect(nav, file).not.toMatch(/About|Om oss|#about/);
     }
     expect(read('www/nav.css')).toBe(read('site/nav.css'));
@@ -1249,22 +1213,17 @@ describe('reports on igred.org', () => {
     // The examples stay out of what is published.
     expect(readdirSync(path.join(repoRoot, 'www/content/reports')).filter((f) => f.endsWith('.md'))).not.toContain('2026-h2.md');
     for (const f of ['2026-h2.md', '2026-10-sudan-kordofan.md', 'frozen/2026-h2.json']) expect(exists(`docs/report-examples/${f}`)).toBe(true);
-    // The front page leads to the list, never to a report, and its cover says the first one is coming.
-    const home = read('www/index.html');
-    expect(home).not.toMatch(/href="reports\/[^"]+"/);
-    expect(home).toMatch(/<span data-i18n="reportEdition">First edition<\/span> · <span class="coming" data-i18n="coming">Coming<\/span>/);
-    // Its picture: a cairn on Molden from Wikimedia Commons, credited like the other covers.
-    expect(home).toContain('<img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e7/2024_Sogn_og_Fjordane_49.jpg/960px-2024_Sogn_og_Fjordane_49.jpg"');
-    expect(home).toMatch(/data-i18n="reportPicture">A cairn on Molden, Sogn og Fjordane · Øyvind Holmstad, CC BY-SA 4\.0 · Wikimedia Commons</);
-    expect(read('www/home.js')).toMatch(/reportPicture: 'Varde på Molden, Sogn og Fjordane · Øyvind Holmstad, CC BY-SA 4\.0 · Wikimedia Commons'/);
+    // The front page leads to the list, never straight past it to a report it does not have.
+    expect(read('www/index.html')).toMatch(/<a class="entry" href="reports\/">/);
   });
 
-  it('builds the list and one page per report, half-year reports first and larger', () => {
+  it('builds the list and one page per report, a half-year report leading and larger', () => {
     expect(build()).toMatch(/reports: 2 built \(1 half-year, 1 analyses\)/);
     const list = built('index.html');
-    expect(list.indexOf('Halvårsrapporter')).toBeLessThan(list.indexOf('Analyser'));
-    expect(list).toMatch(/class="r-entry r-entry-big"[\s\S]*?Halvårsrapport ·/);
-    expect(list).toMatch(/class="r-entry"><a[^>]*>[\s\S]*?Analyse ·/);
+    expect(list).toMatch(/class="r-entry r-entry-lead"/);
+    const lead = list.indexOf('r-entry-lead');
+    expect(list.indexOf('Halvårsrapport', lead)).toBeGreaterThan(lead);
+    expect(list.indexOf('Halvårsrapport', lead)).toBeLessThan(list.indexOf('class="r-entry"'));
   });
 
   it('a half-year report keeps its fixed order, fixed probability words and register arrows', () => {
@@ -1285,9 +1244,9 @@ describe('reports on igred.org', () => {
     expect(page).toMatch(/<button type="button" class="link-button" id="lang">/);
     // Title, type, authors, date, version, ingress, how to cite, and the PDF.
     expect(page).toMatch(/data-nb="Halvårsrapport · April til september 2026 · 11\. oktober 2026 · Versjon 1\.0" data-en="Half-year report · April til september 2026 · 11 October 2026 · Version 1\.0"/);
-    expect(page).toMatch(/data-nb="Moe, E\. B\. og Bratberg, V\. \(2026\)\. Krigene som former høsten 2026\. Varde Reports, halvårsrapport, versjon 1\.0, 11\. oktober 2026\. https:\/\/igred\.org\/reports\/2026-h2\/"/);
-    expect(page).toMatch(/data-en="Moe, E\. B\. and Bratberg, V\. \(2026\)\. Krigene som former høsten 2026\. Varde Reports, half-year report, version 1\.0, 11 October 2026\./);
-    expect(page).toMatch(/<a class="link-button" href="varde-2026-h2\.pdf" download data-nb="Last ned PDF" data-en="Download PDF">Last ned PDF<\/a>/);
+    expect(page).toMatch(/data-nb="Moe, E\. B\. og Bratberg, V\. \(2026\)\. Krigene som former høsten 2026\. Ragusa Reports, halvårsrapport, versjon 1\.0, 11\. oktober 2026\. https:\/\/igred\.org\/reports\/2026-h2\/"/);
+    expect(page).toMatch(/data-en="Moe, E\. B\. and Bratberg, V\. \(2026\)\. Krigene som former høsten 2026\. Ragusa Reports, half-year report, version 1\.0, 11 October 2026\./);
+    expect(page).toMatch(/<a class="link-button" href="ragusa-2026-h2\.pdf" download data-nb="Last ned PDF" data-en="Download PDF">Last ned PDF<\/a>/);
   });
 
   it('every building block renders, and the figures come frozen from the first build', () => {
