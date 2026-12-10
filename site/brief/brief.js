@@ -360,7 +360,18 @@ function renderStory(story, underThemeId, index = 0) {
  */
 const photoCache = new Map();
 const STOP = new Set(['The', 'A', 'An', 'In', 'On', 'At', 'Of', 'For', 'To', 'And', 'As', 'By', 'With', 'After', 'Before', 'Over', 'From', 'Says', 'Say', 'New', 'First', 'Why', 'How', 'What', 'Who', 'Is', 'Are', 'Was', 'Will', 'Could', 'Thursday', 'Wednesday', 'Tuesday', 'Monday', 'Friday', 'Saturday', 'Sunday', 'Party', 'War']);
-function candidates(headline) {
+/* A country's article opens on a flag or a map, so a country is pictured by its capital. */
+const PLACE = {
+  Iran: 'Tehran', Germany: 'Berlin', Ukraine: 'Kyiv', Russia: 'Moscow', Pakistan: 'Islamabad', Afghanistan: 'Kabul', Norway: 'Oslo',
+  EU: 'Berlaymont building', 'European Commission': 'Berlaymont building', 'European Union': 'Berlaymont building', UN: 'Headquarters of the United Nations',
+  Israel: 'Jerusalem', Gaza: 'Gaza City', Lebanon: 'Beirut', Syria: 'Damascus', Sudan: 'Khartoum', Nigeria: 'Abuja', US: 'United States Capitol',
+  China: 'Beijing', India: 'New Delhi', Turkey: 'Ankara', 'Saudi Arabia': 'Riyadh', Yemen: 'Sanaa', Somalia: 'Mogadishu', Ethiopia: 'Addis Ababa',
+  Venezuela: 'Caracas', Colombia: 'Bogotá', Mexico: 'Mexico City', Haiti: 'Port-au-Prince', Myanmar: 'Yangon', Iraq: 'Baghdad', Libya: 'Tripoli',
+  Japan: 'Tokyo', France: 'Paris', UK: 'London', Britain: 'London', Cyprus: 'Nicosia', Taiwan: 'Taipei', Philippines: 'Manila', Thailand: 'Bangkok',
+  Cameroon: 'Yaoundé', Mozambique: 'Maputo', Congo: 'Kinshasa', Kremlin: 'Moscow Kremlin', Pentagon: 'The Pentagon', NATO: 'NATO headquarters',
+  'South Korea': 'Seoul', 'North Korea': 'Pyongyang', Egypt: 'Cairo', Qatar: 'Doha', Poland: 'Warsaw', Serbia: 'Belgrade', Georgia: 'Tbilisi',
+};
+function candidates(headline, countries = []) {
   const words = headline.replace(/[‘’'"“”:;,.?!()]/g, ' ').split(/\s+/).filter(Boolean);
   const runs = [];
   let run = [];
@@ -369,7 +380,14 @@ function candidates(headline) {
     else { if (run.length) runs.push(run.join(' ')); run = []; }
   }
   if (run.length) runs.push(run.join(' '));
-  return [...new Set(runs.sort((a, b) => b.split(' ').length - a.split(' ').length))].slice(0, 4);
+  const names = [...runs.sort((a, b) => b.split(' ').length - a.split(' ').length), ...countries];
+  // A name in the place list becomes its picture; a run of words that contains one is split.
+  const out = [];
+  for (const n of names) {
+    out.push(PLACE[n] ?? n);
+    for (const word of n.split(' ')) if (PLACE[word]) out.push(PLACE[word]);
+  }
+  return [...new Set(out)].slice(0, 6);
 }
 async function wikiPhoto(title) {
   if (photoCache.has(title)) return photoCache.get(title);
@@ -395,7 +413,7 @@ async function addPhotos(byId) {
       const li = items[i++];
       const story = byId.get(li.id);
       if (!story) continue;
-      for (const name of candidates(story.headline)) {
+      for (const name of candidates(story.headline, (story.countries ?? []).map((c) => c.name))) {
         const photo = await wikiPhoto(name);
         if (!photo) continue;
         const media = li.querySelector('.story-sat, .story-block');
