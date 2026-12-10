@@ -205,3 +205,8 @@ a.wordmark-link:hover span { opacity: 1; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------- headlines: the serif of the mark, heavy, as in FT and the Economist ---------- */
+:root { --head: "Fraunces", Georgia, serif; }
+.title { font-family: var(--head) !important; font-weight: 700 !important; font-variation-settings: "opsz" 144 !important; letter-spacing: -0.035em !important; line-height: 0.92 !important; }
+.title .italic { font-style: normal; }

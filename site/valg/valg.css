@@ -100,3 +100,20 @@
   .vbar-big .vbar-seg { min-height: 70px; }
   .vbar-label { font-size: 0; } .vbar-label b { font-size: 18px; }
 }
+
+/* Serif for the names and the numbers; the year as a black band. */
+.next-sentence, .vote-country, .vote-score b, .votes-h, .tl-name { font-family: var(--head); font-variation-settings: "opsz" 144; }
+.next-sentence { font-size: clamp(30px, 3vw, 44px); letter-spacing: -0.025em; }
+.vote-kind { font-family: var(--text); font-size: 17px; letter-spacing: 0; }
+.votes-timeline { background: #0E0E0C; color: #FBFAF7; margin: 56px calc(50% - 50vw) 0; padding: 48px max(var(--gutter), calc(50vw - 590px)) 60px; }
+.votes-timeline .tl-track { border-bottom-color: #FBFAF7; }
+.votes-timeline .tl-month { color: #FBFAF7; }
+.votes-timeline .tl-month::before { border-left-color: #FBFAF7; }
+.votes-timeline .tl-name { color: #FBFAF7; }
+.votes-timeline .tl-name b { color: #FF5A47; }
+.votes-timeline .tl-today { border-left-color: #5CC98A; }
+.votes-timeline .risk-bg-high { background: #FF3B2F; } .votes-timeline .risk-bg-elevated { background: #F2916B; } .votes-timeline .risk-bg-low { background: #3DBE72; }
+.votes-h { display: inline-block; background: #E5322D; color: #FBFAF7; padding: 6px 14px 8px; font-weight: 700; font-size: clamp(24px, 2.4vw, 34px) !important; }
+.vote-score b { font-size: 52px; }
+.votes-list > li { border-top: 1px solid rgba(14, 14, 12, 0.25); }
+.votes-list > li:first-child { border-top: 3px solid var(--fg); }
