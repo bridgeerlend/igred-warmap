@@ -222,11 +222,3 @@ async function start() {
 
 start();
 
-// The menu's clock: the time in Dubrovnik, the old Ragusa.
-(() => {
-  const el = document.getElementById('nav-clock');
-  if (!el) return;
-  const fmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Zagreb', hour: '2-digit', minute: '2-digit' });
-  const tick = () => { el.textContent = 'Dubrovnik ' + fmt.format(new Date()); };
-  tick(); setInterval(tick, 20000);
-})();

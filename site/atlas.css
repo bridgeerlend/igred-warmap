@@ -146,7 +146,7 @@ a.wordmark-link:hover span { opacity: 1; }
 
 /* Every control is underlined text — never a pill, never a box. */
 .link-button {
-  font: inherit; font-size: 14px; letter-spacing: 0; text-transform: none;
+  font: inherit; font-size: 15px; letter-spacing: 0; text-transform: none;
   color: var(--fg); background: none; border: 0; border-radius: 0; padding: 2px 0; cursor: pointer;
   border-bottom: 1px solid var(--fg); text-decoration: none; line-height: 1.4;
   -webkit-appearance: none; appearance: none;
@@ -160,25 +160,23 @@ a.wordmark-link:hover span { opacity: 1; }
 
 /* Scale contrast is the signature: enormous display against very small data. */
 .title {
-  font-family: var(--display);
-  font-weight: 300;
+  font-family: var(--text);
+  font-weight: 700;
   font-size: clamp(40px, 11.5vw, 84px);
   line-height: 0.92;
   letter-spacing: -0.028em;
   margin: 0;
   text-wrap: balance;
-  font-optical-sizing: auto;
-  font-variation-settings: "opsz" 144;
-}
+  }
 .title span { display: block; }
-.title .italic { font-style: italic; }
+.title .italic { font-style: normal; }
 
 .standfirst { margin: 0; max-width: 44ch; font-size: clamp(14px, 1.15vw, 16.5px); line-height: 1.6; }
 .standfirst b { font-weight: 600; font-variant-numeric: tabular-nums; }
 
 /* Labels and metadata: smaller, never grey. */
 .meta {
-  font-size: 13px; letter-spacing: 0; text-transform: none; color: var(--fg);
+  font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--fg);
   font-variant-numeric: tabular-nums;
 }
 
@@ -187,7 +185,7 @@ a.wordmark-link:hover span { opacity: 1; }
 .banner {
   padding: 10px var(--gutter);
   border-bottom: 1px solid var(--hair);
-  font-size: 13px; line-height: 1.5;
+  font-size: 15px; line-height: 1.5;
   background: var(--bg);
 }
 .banner strong { font-weight: 600; }
@@ -197,7 +195,7 @@ a.wordmark-link:hover span { opacity: 1; }
 .colophon {
   padding: 16px var(--gutter) 28px;
   border-top: 1px solid var(--hair);
-  font-size: 12px; line-height: 1.7;
+  font-size: 15px; line-height: 1.7;
   display: flex; flex-wrap: wrap; gap: 6px 22px; align-items: baseline;
 }
 .colophon p { margin: 0; }

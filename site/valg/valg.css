@@ -4,7 +4,7 @@
 .votes .title { font-size: clamp(52px, 9vw, 104px); margin-bottom: 18px; }
 .votes .standfirst { max-width: 56ch; margin-bottom: 12px; }
 .votes-group, .votes-method { margin-top: 44px; }
-.votes-h { margin: 0 0 4px; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600; }
+.votes-h { margin: 0 0 4px; font-size: 15px; letter-spacing: 0; text-transform: none; font-weight: 600; }
 
 .votes-list { list-style: none; margin: 0; padding: 0; }
 .votes-list > li { border-top: 1px solid var(--hair); }
@@ -19,11 +19,11 @@
 .vote-row:focus-visible { outline: 2px solid var(--pick); outline-offset: 2px; }
 .vote-row:hover .vote-country { color: var(--s3); }
 .vote-row[aria-expanded="true"] .vote-country { color: var(--pick); }
-.vote-date { font-size: 13px; font-variant-numeric: tabular-nums; }
-.vote-country { font-family: var(--display); font-size: clamp(19px, 2.2vw, 23px); line-height: 1.2; }
-.vote-kind { display: block; font-size: 13px; margin-top: 2px; }
+.vote-date { font-size: 15px; font-variant-numeric: tabular-nums; }
+.vote-country { font-family: var(--text); font-size: clamp(19px, 2.2vw, 23px); line-height: 1.2;  font-weight: 700;}
+.vote-kind { display: block; font-size: 15px; margin-top: 2px; }
 .vote-score { text-align: right; white-space: nowrap; }
-.vote-score b { font-family: var(--display); font-weight: 300; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+.vote-score b { font-family: var(--text); font-weight: 700; font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
 .vote-score .meta { display: block; margin-top: 2px; }
 .risk-low { color: var(--s1); }
 .risk-elevated { color: var(--s3); }
@@ -34,12 +34,12 @@
 .vote-why { font-size: 16.5px; }
 .vote-machine { margin-top: -4px !important; }
 .vote-big { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin: 16px 0 6px; }
-.vote-big b { font-family: var(--display); font-weight: 300; font-size: 64px; line-height: 0.9; font-variant-numeric: tabular-nums; }
+.vote-big b { font-family: var(--text); font-weight: 700; font-size: 64px; line-height: 0.9; font-variant-numeric: tabular-nums; }
 .vote-links { display: flex; gap: 20px; flex-wrap: wrap; margin-top: 14px !important; }
 
-.vote-ind { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.vote-ind { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 15px; font-variant-numeric: tabular-nums; }
 .vote-ind th, .vote-ind td { text-align: left; padding: 7px 10px 7px 0; vertical-align: top; border-bottom: 1px solid var(--hair-soft); }
-.vote-ind thead th { font-weight: 400; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-2); border-bottom-color: var(--hair); }
+.vote-ind thead th { font-weight: 700; font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--fg); border-bottom-color: var(--hair); }
 .vote-ind .ind-name { font-weight: 600; padding-top: 12px; }
 .vote-ind .num { text-align: right; white-space: nowrap; }
 .vote-ind .ind-missing { color: var(--fg-2); }
@@ -57,7 +57,7 @@
 @media (max-width: 560px) {
   .vote-row { grid-template-columns: minmax(0, 1fr) auto; }
   .vote-date { grid-column: 1 / -1; }
-  .vote-ind { font-size: 12.5px; }
+  .vote-ind { font-size: 15px; }
 }
 
 /* Six items in the top menu: on a phone they sit a little closer so the row fits the width. */

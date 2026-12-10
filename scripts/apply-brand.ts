@@ -82,6 +82,7 @@ const NAV_PAGES: Record<string, NavKey | null> = {
   'site/metode/index.html': 'method',
   'www/index.html': null,
   'www/knowledge/index.html': null,
+  'www/ragusa/index.html': null,
 };
 
 function stampNav(body: string, active: NavKey | null): string {

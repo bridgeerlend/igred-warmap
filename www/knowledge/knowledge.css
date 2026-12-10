@@ -6,7 +6,7 @@
 
 .kb-shelf { display: grid; gap: 14px; }
 .kb-shelf h2 {
-  margin: 0; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600;
+  margin: 0; font-size: 15px; letter-spacing: 0; text-transform: none; font-weight: 600;
   display: flex; justify-content: space-between; align-items: baseline;
 }
 /* Covers stand side by side; each row rests on a hairline, like books on a shelf. */
@@ -24,10 +24,10 @@
 .kb-cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
 /* A work with no cover gets one set in type. */
 .kb-cover.is-typeset { border: 1px solid var(--hair); display: flex; flex-direction: column; justify-content: space-between; padding: 12px; background: var(--bg); }
-.kb-cover.is-typeset .t { font-family: var(--display); font-size: 15px; line-height: 1.15; }
-.kb-cover.is-typeset .a { font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-2); }
-.kb-book .t2 { font-family: var(--display); font-size: 14.5px; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.kb-book .meta { font-size: 9.5px; }
+.kb-cover.is-typeset .t { font-family: var(--text); font-size: 15px; line-height: 1.15;  font-weight: 700;}
+.kb-cover.is-typeset .a { font-size: 15px; letter-spacing: 0; text-transform: none; color: var(--fg);  font-weight: 700;}
+.kb-book .t2 { font-family: var(--text); font-size: 14.5px; line-height: 1.2; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;  font-weight: 700;}
+.kb-book .meta { font-size: 15px; }
 .kb-book .has-note { color: var(--pick); }
 
 /* The open book: cover beside what it argues. */
@@ -38,11 +38,11 @@
 .kb-dialog::backdrop { background: rgba(11, 11, 10, 0.72); }
 .kb-dialog .inner { display: grid; grid-template-columns: 1fr; gap: 22px; }
 @media (min-width: 640px) { .kb-dialog .inner { grid-template-columns: 200px minmax(0, 1fr); } }
-.kb-dialog h3 { margin: 0; font-family: var(--display); font-weight: 400; font-size: clamp(24px, 3vw, 34px); line-height: 1.12; }
+.kb-dialog h3 { margin: 0; font-family: var(--text); font-weight: 700; font-size: clamp(24px, 3vw, 34px); line-height: 1.12; }
 .kb-dialog p { margin: 0; line-height: 1.6; }
-.kb-dialog .kb-label { margin-top: 14px; font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase; font-weight: 600; }
+.kb-dialog .kb-label { margin-top: 14px; font-size: 15px; letter-spacing: 0; text-transform: none; font-weight: 600; }
 .kb-dialog .actions { display: flex; justify-content: space-between; align-items: baseline; margin-top: 18px; gap: 16px; flex-wrap: wrap; }
-.kb-credit { font-size: 10px; }
+.kb-credit { font-size: 15px; }
 .kb-book.is-typeset .t2 { display: none; }
 
 /* Six or seven items in the top menu: on a phone they sit closer and may take two lines. */
