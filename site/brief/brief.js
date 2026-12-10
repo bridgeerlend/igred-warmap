@@ -16,6 +16,7 @@ const STRINGS = {
   en: {
     archive: 'Earlier editions',
     onMap: (name) => `${name} on the map`,
+    line: (first, day, others) => others ? `First reported by ${first} on ${day}, then by ${others}.` : `Reported by ${first} on ${day}.`, more: (n) => ` and ${n} more`, and: ' and ',
     archive: 'Archive picture',
     searchLabel: 'Search the edition',
     searchPlaceholder: 'Search headlines, outlets, themes…',
@@ -47,6 +48,7 @@ const STRINGS = {
   nb: {
     archive: 'Tidligere utgaver',
     onMap: (name) => `${name} på kartet`,
+    line: (first, day, others) => others ? `Først meldt av ${first} ${day}, deretter av ${others}.` : `Meldt av ${first} ${day}.`, more: (n) => ` og ${n} til`, and: ' og ',
     archive: 'Arkivbilde',
     searchLabel: 'Søk i utgaven',
     searchPlaceholder: 'Søk i overskrifter, kilder, temaer …',
@@ -231,6 +233,22 @@ function crisisOf(story) {
   return state.crises.find((c) => c.fips.some((f) => fips.has(f))) ?? null;
 }
 
+/** Who reported a story, as one sentence: the first outlet, then the others by name, the rest counted. */
+function storyLine(story) {
+  const s = t();
+  const link = (a) => `<a href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(a.publisher)}</a>`;
+  const byOutlet = [...new Map(story.articles.map((a) => [a.publisher, a])).values()];
+  const first = byOutlet.find((a) => a.publisher === story.headlineFrom.publisher) ?? byOutlet[0];
+  const rest = byOutlet.filter((a) => a !== first);
+  const named = rest.slice(0, 4).map(link);
+  let others = '';
+  if (named.length) {
+    others = rest.length > 4 ? `${named.join(', ')}${s.more(rest.length - 4)}` : named.length === 1 ? named[0] : `${named.slice(0, -1).join(', ')}${s.and}${named.at(-1)}`;
+  }
+  const day = new Date(story.lastSeenAt).toLocaleDateString(state.lang === 'nb' ? 'nb-NO' : 'en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+  return s.line(link(first), escapeHtml(day), others);
+}
+
 function renderStory(story, underThemeId) {
   const summary = state.summaries.get(story.id);
   // The section heading already names the primary theme; repeating it in the meta line
@@ -265,17 +283,10 @@ function renderStory(story, underThemeId) {
     `<li class="story${pic ? ' has-pic' : ''}" id="${escapeHtml(story.id)}">` +
     picture +
     `<h3 class="story-headline"><a href="${escapeHtml(story.headlineFrom.url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(story.headline)}</a></h3>` +
-    `<p class="story-meta">` +
-    `<span class="lead">${escapeHtml(story.headlineFrom.publisher)}</span>` +
-    `<span>${escapeHtml(t().outlets(story.distinctPublishers))}</span>` +
-    `<span>${escapeHtml(story.lastSeenAt.slice(0, 10))}</span>` +
-    (themes ? `<span>${themes}</span>` : '') +
-    (crisisLink ? `<span>${crisisLink}</span>` : '') +
-    `</p>` +
+    `<p class="story-line">${storyLine(story)}${crisisLink ? ` ${crisisLink}.` : ''}</p>` +
     (summary
       ? `<div class="story-summary">${escapeHtml(summary.text)}<span class="attribution">${escapeHtml(t().drafted)}</span></div>`
       : '') +
-    `<ul class="sources">${sources}</ul>` +
     (pic ? `<p class="story-pic-credit">${escapeHtml(credit)}</p>` : '') +
     `</li>`
   );

@@ -26,12 +26,14 @@ if (nav) {
 // the links, and the name across the whole width.
 if (!document.getElementById('app') && !document.querySelector('.rr-foot')) {
   const night = new URL('img/night.jpg', import.meta.url).href;
+  const film = new URL('img/night-day.mp4', import.meta.url).href;
   const arrowUp = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 20V5M5 11l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
   const arrowRight = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4"/></svg>';
   const foot = document.createElement('footer');
   foot.className = 'rr-foot';
   foot.style.setProperty('--night', `url("${night}")`);
   foot.innerHTML = `
+  <video class="rr-foot-film" muted loop playsinline preload="none" poster="${night}" aria-hidden="true"></video>
   <div class="rr-foot-inner">
     <div class="rr-foot-top">
       <a class="rr-foot-cta" href="https://map.igred.org/"><span data-en="Open the map" data-nb="Åpne kartet">Open the map</span>${arrowRight}</a>
@@ -55,7 +57,7 @@ if (!document.getElementById('app') && !document.querySelector('.rr-foot')) {
     </div>
     <p class="rr-foot-word" aria-hidden="true">Ragusa Research</p>
     <div class="rr-foot-bottom">
-      <p><span>© ${new Date().getFullYear()} Ragusa Research</span> · <span data-en="Night lights: NASA Black Marble" data-nb="Nattlys: NASA Black Marble">Night lights: NASA Black Marble</span></p>
+      <p><span>© ${new Date().getFullYear()} Ragusa Research</span> · <span data-en="Satellite: NOAA GOES-West via NASA GIBS, the last 24 hours" data-nb="Satellitt: NOAA GOES-West via NASA GIBS, siste døgn">Satellite: NOAA GOES-West via NASA GIBS, the last 24 hours</span></p>
       <a class="rr-foot-up" href="#top"><span data-en="Back to top" data-nb="Til toppen">Back to top</span>${arrowUp}</a>
     </div>
   </div>`;
@@ -63,6 +65,14 @@ if (!document.getElementById('app') && !document.querySelector('.rr-foot')) {
   // A colophon that only repeated the name and the address gives way to the footer.
   for (const old of document.querySelectorAll('footer.colophon')) if (!old.querySelector('[id]')) old.remove();
   document.body.appendChild(foot);
+  // The film loads only when the footer comes into view, and not at all for readers who ask for less motion.
+  const video = foot.querySelector('.rr-foot-film');
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    new IntersectionObserver((entries, obs) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      video.src = film; video.play().catch(() => {}); obs.disconnect();
+    }, { rootMargin: '300px' }).observe(foot);
+  }
   const nb = () => document.documentElement.lang === 'nb';
   const labelFoot = () => { for (const el of foot.querySelectorAll('[data-en][data-nb]')) el.textContent = nb() ? el.dataset.nb : el.dataset.en; };
   new MutationObserver(labelFoot).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });

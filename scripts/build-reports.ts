@@ -632,20 +632,20 @@ ${footer('../../')}
 }
 
 function listPage(reports: Report[]): string {
-  const entry = (r: Report, big: boolean) => `<li class="${big ? 'r-entry r-entry-big' : 'r-entry'}"><a href="${r.slug}/">`
-    + L((w, l) => `${r.type === 'halvar' ? w.halvar : w.analyse}${r.period ? ` · ${r.period}` : ''} · ${day(r.date, l)}`, 'p', ' class="meta"')
-    + `<h2 class="${big ? 'r-entry-title-big' : 'r-entry-title'}" lang="${r.lang}">${esc(r.title)}</h2>`
+  // A front page: the newest report leads, the rest follow in columns. Each has a cover set in type.
+  const sorted = [...reports].sort((a, b) => b.date.localeCompare(a.date));
+  const entry = (r: Report, i: number) => `<li class="${i === 0 ? 'r-entry r-entry-lead' : 'r-entry'}"><a href="${r.slug}/">`
+    + `<div class="r-cover r-cover-${i % 3}" aria-hidden="true">`
+    + L((w) => (r.type === 'halvar' ? w.halvar : w.analyse), 'span', ' class="r-cover-kind"')
+    + L((_w, l) => new Date(`${r.date}T00:00:00Z`).toLocaleDateString(l === 'nb' ? 'nb-NO' : 'en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' }), 'span', ' class="r-cover-title"')
+    + `<span class="r-cover-mark">Ragusa Research</span></div>`
+    + `<div class="r-entry-text"><h2 class="r-entry-title" lang="${r.lang}">${esc(r.title)}</h2>`
     + `<p class="r-entry-ingress" lang="${r.lang}">${esc(r.ingress)}</p>`
-    + L((w) => listJoin(r.authors, w), 'p', ' class="r-entry-by"') + '</a></li>';
-  const halvar = reports.filter((r) => r.type === 'halvar');
-  const analyser = reports.filter((r) => r.type === 'analyse');
-  // A kind with no reports is left out; with none at all, one quiet line and nothing else.
-  const group = (title: Both, list: Report[], big: boolean) => (list.length
-    ? `<section class="r-group">${L(title, 'h2', ' class="meta"')}<ul class="r-entries">${list.map((r) => entry(r, big)).join('')}</ul></section>` : '');
+    + L((w, l) => `${r.type === 'halvar' ? w.halvar : w.analyse}${r.period ? `, ${r.period}` : ''}. ${listJoin(r.authors, w)}, ${day(r.date, l)}.`, 'p', ' class="r-entry-by"')
+    + '</div></a></li>';
   const body = reports.length
     ? `  ${L((w) => w.list, 'p', ' class="standfirst"')}
-  ${group((w) => w.halvarPlural, halvar, true)}
-  ${group((w) => w.analysePlural, analyser, false)}`
+  <ul class="r-entries r-front">${sorted.map(entry).join('')}</ul>`
     : `  ${L((w) => w.soon, 'p', ' class="standfirst r-soon"')}`;
   return `${head(BRAND.products.reports, T.nb.list, `${SITE}/reports/`, '../')}
 <body class="r-page r-list-page">

@@ -217,3 +217,34 @@
 
 .r-entry a:hover { color: inherit; }
 .r-entry a:hover .r-entry-title, .r-entry a:hover .r-entry-title-big { color: var(--s4); }
+
+/* ---------- the list as a front page ---------- */
+.r-list-page .r-list { max-width: 1320px; margin-inline: auto; }
+.r-list-page .r-list > .title { font-size: clamp(56px, 9vw, 128px); border-bottom: 4px solid var(--fg); padding-bottom: 14px; margin-bottom: 14px; }
+.r-list-page .standfirst { font-size: 18px; max-width: 60ch; margin-bottom: 36px; }
+.r-front { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+.r-front .r-entry { border-left: 1px solid var(--hair); padding: 0 24px 40px; border-top: 0; margin: 0; }
+.r-front .r-entry:nth-child(3n + 2) { border-left: 0; padding-left: 0; }
+.r-front .r-entry a { display: block; color: inherit; text-decoration: none; }
+.r-front .r-entry-lead { grid-column: 1 / -1; border-left: 0; padding: 0 0 44px; margin-bottom: 36px; border-bottom: 2px solid var(--fg); }
+.r-front .r-entry-lead a { display: grid; grid-template-columns: minmax(220px, 360px) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+.r-cover { aspect-ratio: 210 / 297; display: flex; flex-direction: column; justify-content: space-between; padding: 22px; color: #FBFAF7; margin-bottom: 18px; transition: transform 200ms ease, box-shadow 200ms ease; }
+.r-entry-lead .r-cover { margin-bottom: 0; }
+.r-cover-0 { background: #0E0E0C; } .r-cover-1 { background: #1F8A4C; } .r-cover-2 { background: #E5322D; }
+.r-cover-kind { font-size: 16px; font-weight: 700; }
+.r-cover-title { text-transform: capitalize; font-size: clamp(30px, 3vw, 46px); font-weight: 700; line-height: 1.05; letter-spacing: -0.02em; }
+.r-entry-lead .r-cover-title { font-size: clamp(40px, 4vw, 60px); }
+.r-cover-mark { font-family: var(--display); font-weight: 700; font-size: 18px; }
+.r-entry a:hover .r-cover { transform: translateY(-6px) rotate(-1deg); box-shadow: 0 12px 0 -4px var(--fg); }
+.r-front .r-entry-title { font-size: clamp(22px, 2vw, 28px); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 10px; font-weight: 700; }
+.r-front .r-entry-lead .r-entry-title { font-size: clamp(36px, 4.6vw, 68px); line-height: 1; letter-spacing: -0.035em; }
+.r-front .r-entry-ingress { font-size: 17px; line-height: 1.5; margin: 0 0 12px; color: var(--fg); }
+.r-front .r-entry-lead .r-entry-ingress { font-size: 20px; max-width: 46ch; }
+.r-front .r-entry-by { font-size: 16px; font-weight: 700; margin: 0; }
+.r-front .r-entry a:hover .r-entry-title { color: #E5322D; }
+@media (max-width: 860px) {
+  .r-front { grid-template-columns: 1fr; }
+  .r-front .r-entry { border-left: 0; padding: 0 0 32px; }
+  .r-front .r-entry-lead a { grid-template-columns: 1fr; }
+  .r-cover { max-width: 280px; }
+}

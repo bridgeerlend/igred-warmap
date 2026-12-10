@@ -5,17 +5,11 @@
 .votes .standfirst { max-width: 52ch; margin-bottom: 12px; font-size: 17px; }
 .votes-head { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(300px, 1fr); gap: clamp(28px, 5vw, 64px); align-items: end; }
 
-/* The next election, large. */
-.next-up { background: #0E0E0C; color: #FBFAF7; padding: 26px 28px 28px; }
-.next-up a { color: #FBFAF7; text-decoration: none; }
-.next-label { margin: 0 0 8px; font-size: 16px; font-weight: 700; color: #5CC98A; }
-.next-country { display: block; font-size: clamp(36px, 4.4vw, 56px); font-weight: 700; line-height: 1; letter-spacing: -0.03em; }
-.next-country:hover { color: #FF5A47; }
-.next-kind { margin: 8px 0 18px; font-size: 16px; }
-.next-score { display: flex; align-items: baseline; gap: 14px; margin: 0 0 16px; }
-.next-score b { font-size: 72px; line-height: 0.85; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
-.next-score span { font-size: 18px; font-weight: 700; }
-.next-up .risk-low { color: #5CC98A; } .next-up .risk-elevated { color: #FF8A6A; } .next-up .risk-high { color: #FF4A3A; }
+/* The next election, as a sentence. */
+.next-up { align-self: end; }
+.next-sentence { margin: 0; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; }
+.next-sentence a { color: inherit; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; }
+.next-sentence a:hover { color: #E5322D; }
 
 /* The bar: six indicators, width by weight, colour by risk. */
 .vbar { display: flex; gap: 2px; height: 8px; margin-top: 10px; max-width: 360px; }
@@ -36,8 +30,8 @@
 .tl-mark { position: absolute; bottom: 0; width: 10px; margin-left: -5px; height: var(--h); text-decoration: none; transition: transform 160ms ease; transform-origin: bottom; }
 .tl-mark.is-held { opacity: 0.45; }
 .tl-mark:hover { transform: scaleX(1.6); }
-.tl-name { position: absolute; bottom: calc(100% + 6px); left: 0; white-space: nowrap; font-size: 14px; font-weight: 700; color: var(--fg); line-height: 1.1; }
-.tl-name b { display: block; font-size: 20px; }
+.tl-name { position: absolute; bottom: calc(100% + 6px); left: 0; white-space: nowrap; font-size: 16px; font-weight: 700; color: var(--fg); line-height: 1.1; }
+.tl-name b { color: #E5322D; }
 .risk-bg-low { background: #1F8A4C; } .risk-bg-elevated { background: #F07A5C; } .risk-bg-high { background: #E5322D; } .risk-bg-none { background: var(--hair); }
 
 .votes-group, .votes-method { margin-top: 64px; }
@@ -49,18 +43,18 @@
 
 .vote-row {
   all: unset; box-sizing: border-box; cursor: pointer; width: 100%;
-  display: grid; grid-template-columns: 8em minmax(0, 1fr) auto; gap: 4px 28px; align-items: center;
+  display: grid; grid-template-columns: 6em minmax(0, 1fr) auto; gap: 4px 28px; align-items: center;
   padding: 18px 0; transition: background 160ms ease;
 }
 .vote-row:hover { background: color-mix(in srgb, var(--fg) 4%, transparent); }
 .vote-row:focus-visible { outline: 2px solid var(--pick); outline-offset: 2px; }
 .vote-row:hover .vote-country { color: #E5322D; }
 .vote-row[aria-expanded="true"] .vote-country { color: var(--pick); }
-.vote-date { display: grid; font-variant-numeric: tabular-nums; font-size: 15px; font-weight: 600; text-transform: capitalize; }
+.vote-date { font-variant-numeric: tabular-nums; font-size: 20px; font-weight: 700; }
 .vote-date b { font-size: 40px; line-height: 0.9; letter-spacing: -0.03em; }
 .vote-when { font-weight: 700; color: var(--pick); text-transform: none; }
 .vote-country { display: block; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.1; font-weight: 700; letter-spacing: -0.02em; }
-.vote-kind { display: block; font-size: 16px; margin-top: 4px; }
+.vote-kind { font-weight: 400; letter-spacing: 0; }
 .vote-score { text-align: right; white-space: nowrap; display: grid; justify-items: end; gap: 6px; }
 .vote-score b { font-weight: 700; font-size: 44px; line-height: 0.9; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .level-pill { color: #FBFAF7; font-size: 14px; font-weight: 700; padding: 3px 9px; }
@@ -68,7 +62,7 @@
 .risk-elevated { color: #E8452F; }
 .risk-high { color: #CC2222; }
 
-.vote-detail { padding: 4px 0 30px 0; margin-left: calc(8em + 28px); }
+.vote-detail { padding: 4px 0 30px 0; margin-left: calc(6em + 28px); }
 .vote-detail p { margin: 0 0 10px; line-height: 1.6; max-width: 66ch; }
 .vote-why { font-size: 18px; }
 .vote-machine { margin-top: -4px !important; }

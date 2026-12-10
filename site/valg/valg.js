@@ -132,12 +132,17 @@ function nextUp() {
   const nb = prefs.lang === 'nb';
   const e = data.elections.filter((x) => x.status === 'upcoming' && daysTo(x) >= 0).sort((a, b) => a.date.localeCompare(b.date))[0];
   if (!e) return [];
+  const name = nb ? e.country.nb : e.country.en;
+  const kind = electionKind(e).toLowerCase();
+  const n = daysTo(e);
+  const level = e.score === null ? '' : (nb ? { low: 'lav', elevated: 'forhøyet', high: 'høy' } : { low: 'low', elevated: 'elevated', high: 'high' })[e.level];
   return [
-    h('p.next-label', null, `${s.next} · ${when(e)}`),
-    h('a.next-country', { href: `#${e.id}` }, nb ? e.country.nb : e.country.en),
-    h('p.next-kind', null, `${electionKind(e)} · ${fmtDay(`${e.date}T00:00:00Z`)}`),
-    e.score === null ? h('p', null, s.noScore) : h('p.next-score', null, h('b', { class: `risk-${e.level}` }, String(e.score)), h('span', null, s.levelLong[e.level])),
-    e.score === null ? null : bar(e, true),
+    h('p.next-sentence', null,
+      nb ? 'Neste valg er i ' : 'The next election is in ', h('a', { href: `#${e.id}` }, name), ', ',
+      nb ? `${kind} ${s.inDays(n)}. ` : `a ${kind} ${s.inDays(n)}. `,
+      e.score === null ? '' : (nb ? 'Risikoen er ' : 'The risk is '),
+      e.score === null ? '' : h('b', { class: `risk-${e.level}` }, `${e.score} ${nb ? 'av' : 'of'} 100`),
+      e.score === null ? '' : (nb ? `, ${level}.` : `, ${level}.`)),
   ].filter(Boolean);
 }
 
@@ -162,7 +167,7 @@ function timeline() {
   const marks = shown.map((e) => {
     const ms = Date.parse(`${e.date}T00:00:00Z`);
     return h('a.tl-mark', { href: `#${e.id}`, class: `tl-mark risk-bg-${e.level ?? 'none'}${e.status === 'held' ? ' is-held' : ''}`, style: `left:${pos(ms)};--h:${Math.max(10, e.score ?? 10)}%`, title: `${nb ? e.country.nb : e.country.en} · ${fmtDay(`${e.date}T00:00:00Z`)} · ${e.score ?? '–'}` },
-      named.has(e.id) ? h('span.tl-name', null, h('b', null, String(e.score)), nb ? e.country.nb : e.country.en) : null);
+      named.has(e.id) ? h('span.tl-name', null, nb ? e.country.nb : e.country.en, ' ', h('b', null, String(e.score))) : null);
   });
   return [h('div.tl-track', null, h('span.tl-today', { style: `left:${pos(today())}` }), ...months, ...marks)];
 }
@@ -172,11 +177,11 @@ function row(e) {
   const nb = prefs.lang === 'nb';
   const isOpen = open.has(e.id);
   const button = h('button.vote-row', { type: 'button', 'aria-expanded': String(isOpen), 'aria-controls': `d-${e.id}`, onclick: () => toggle(e.id) },
-    h('span.vote-date', null, h('b', null, String(Number(e.date.slice(8, 10)))), h('span', null, new Date(`${e.date}T00:00:00Z`).toLocaleDateString(nb ? 'nb-NO' : 'en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' }).replace('.', '')), h('span.vote-when', null, when(e))),
-    h('span.vote-mid', null, h('span.vote-country', null, nb ? e.country.nb : e.country.en), h('span.vote-kind', null, electionKind(e)), e.score === null ? null : bar(e)),
+    h('span.vote-date', null, new Date(`${e.date}T00:00:00Z`).toLocaleDateString(nb ? 'nb-NO' : 'en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }).replace('.', '')),
+    h('span.vote-mid', null, h('span.vote-country', null, nb ? e.country.nb : e.country.en, ' ', h('span.vote-kind', null, electionKind(e).toLowerCase())), e.score === null ? null : bar(e)),
     e.score === null
       ? h('span.vote-score', null, h('span.meta', null, s.noScore))
-      : h('span.vote-score', null, h('b', { class: `risk-${e.level}` }, String(e.score)), h('span', { class: `level-pill risk-bg-${e.level}` }, prefs.t.riskLevel[e.level])));
+      : h('span.vote-score', null, h('b', { class: `risk-${e.level}` }, String(e.score))));
   return h('li', { id: e.id }, button, isOpen ? detail(e) : null);
 }
 
