@@ -54,7 +54,7 @@ body.home { --page-fg: var(--fg); --page-s3: var(--s3); --page-pick: var(--pick)
   padding: 6px; line-height: 0;
 }
 .hero-down:hover { color: #1F8A4C; }
-.hero-down svg { width: clamp(52px, 6vw, 96px); height: auto; }
+.hero-down svg { width: clamp(90px, 10vw, 170px); height: auto; }
 .hero-down svg path { stroke-width: 2; }
 @keyframes hero-nudge { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
 .hero-down { animation: hero-nudge 2.4s ease-in-out infinite; }
@@ -211,4 +211,48 @@ a.entry:hover .link-button { color: var(--pick); border-bottom-color: var(--pick
 .cover-foot { display: flex; justify-content: space-between; align-items: baseline; font-size: 10.5px; letter-spacing: 0.2em; text-transform: uppercase; border-top: 1px solid var(--hair); padding-top: 10px; }
 
 @media (prefers-reduced-motion: reduce) { .hero-video { display: none; } .hero { background: #0E0E0C url(film/ragusa-poster.jpg) center / cover no-repeat; } }
-.hero-wm { position: absolute; left: var(--gutter); bottom: clamp(20px, 4vw, 38px); z-index: 3; width: clamp(120px, 15vw, 240px); height: clamp(120px, 15vw, 240px); color: #FBFAF7; opacity: 0.5; pointer-events: none; }
+.hero-wm { position: absolute; left: var(--gutter); bottom: clamp(20px, 4vw, 38px); z-index: 3; width: clamp(200px, 26vw, 460px); height: clamp(200px, 26vw, 460px); color: #FBFAF7; opacity: 0.5; pointer-events: none; }
+
+/* ---------- the menu: two bars that turn into a cross, and a full page of links ---------- */
+body.home .site-nav .nav-toggle {
+  display: inline-flex; flex-direction: column; justify-content: center; align-items: flex-end; gap: 12px;
+  width: 64px; height: 52px; padding: 0; margin: 0; background: none; border: 0; cursor: pointer;
+  color: inherit; position: relative; z-index: 70;
+}
+body.home .site-nav .nav-toggle span {
+  display: block; width: 56px; height: 6px; background: currentColor;
+  transition: transform 520ms cubic-bezier(.7, 0, .2, 1), width 260ms ease;
+}
+body.home .site-nav .nav-toggle:hover span:last-child { width: 38px; }
+body.home .nav-open .site-nav .nav-toggle { color: #FBFAF7; }
+body.home .nav-open .site-nav .nav-toggle span { width: 56px; }
+body.home .nav-open .site-nav .nav-toggle span:first-child { transform: translateY(9px) rotate(45deg); }
+body.home .nav-open .site-nav .nav-toggle span:last-child { transform: translateY(-9px) rotate(-45deg); }
+body.home .site-nav .nav-items {
+  display: flex; position: fixed; inset: 0; z-index: 50; min-width: 0;
+  flex-direction: column; justify-content: center; align-items: flex-start; gap: 0;
+  padding: 110px var(--gutter) 40px; background: #0E0E0C; border: 0; overflow-y: auto;
+  clip-path: circle(0% at calc(100% - var(--gutter) - 32px) 42px); visibility: hidden;
+  transition: clip-path 760ms cubic-bezier(.7, 0, .2, 1), visibility 0s linear 760ms;
+}
+body.home .nav-open .site-nav .nav-items {
+  clip-path: circle(150% at calc(100% - var(--gutter) - 32px) 42px); visibility: visible;
+  transition: clip-path 760ms cubic-bezier(.7, 0, .2, 1), visibility 0s;
+}
+body.home .site-nav .nav-items .link-button {
+  font-family: Inter, system-ui, sans-serif; font-weight: 800; letter-spacing: -0.035em; line-height: 1.02;
+  font-size: clamp(46px, min(8.6vw, 10.5vh), 124px); color: #FBFAF7; border: 0; background: none; padding: 0; text-decoration: none;
+  opacity: 0; transform: translateY(70px) skewY(4deg);
+  transition: transform 300ms ease, opacity 200ms ease, color 180ms ease;
+}
+body.home .nav-open .site-nav .nav-items .link-button {
+  opacity: 1; transform: none;
+  transition: transform 800ms cubic-bezier(.2, .8, .2, 1) calc(220ms + var(--i) * 60ms), opacity 500ms ease calc(220ms + var(--i) * 60ms), color 180ms ease;
+}
+body.home .nav-open .site-nav .nav-items .link-button:hover { color: #E23B2E; transform: translateX(22px); transition: transform 260ms cubic-bezier(.2, .8, .2, 1), color 120ms ease; }
+body.home .site-nav .nav-items button.link-button { font-size: clamp(24px, 2.4vw, 34px); font-weight: 700; margin-top: 18px; }
+body.home .site-nav .nav-items button#lang { margin-top: 44px; }
+body.home:has(.nav-open) { overflow: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  body.home .site-nav .nav-items, body.home .site-nav .nav-items .link-button, body.home .site-nav .nav-toggle span { transition: none !important; }
+}
