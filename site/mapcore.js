@@ -12,6 +12,8 @@ const maplibregl = window.maplibregl;
 const topojson = window.topojson;
 
 export const WORLD = [[-160, -50], [178, 72]];
+/** Where the map opens: the belt where nearly all reported fighting is, not the whole globe. */
+export const ACTIVE = [[-92, -12], [128, 50]];
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 function css(name) {
@@ -39,6 +41,38 @@ function stippleImage(p) {
   g.globalAlpha = p.stipple * 0.9;
   g.beginPath(); g.arc(4 * ratio, 4 * ratio, 0.42 * ratio, 0, Math.PI * 2); g.fill();
   return { image: g.getImageData(0, 0, size, size), ratio };
+}
+
+const HEX_MAX = 6;
+const hexColor = (p) => ['interpolate', ['linear'], ['get', 'n'], 1, p.s[0], 4, p.s[2], 12, p.s[4]];
+const toMerc = ([lon, lat]) => [(lon + 180) / 360, (1 - Math.log(Math.tan(Math.PI / 4 + (Math.max(-85, Math.min(85, lat)) * Math.PI) / 360)) / Math.PI) / 2];
+const fromMerc = ([x, y]) => [x * 360 - 180, (360 / Math.PI) * Math.atan(Math.exp(Math.PI * (1 - 2 * y))) - 90];
+/** Pointy-top hexagons in Web Mercator, about `px` pixels across at zoom `z`. */
+function hexbin(features, z, px = 26) {
+  const size = px / 2 / (512 * 2 ** z);
+  const cells = new Map();
+  for (const f of features) {
+    const [x, y] = toMerc(f.geometry.coordinates);
+    const q = ((Math.sqrt(3) / 3) * x - y / 3) / size, r = ((2 / 3) * y) / size;
+    let rx = Math.round(q), rz = Math.round(r), ry = Math.round(-q - r);
+    const dx = Math.abs(rx - q), dz = Math.abs(rz - r), dy = Math.abs(ry + q + r);
+    if (dx > dy && dx > dz) rx = -ry - rz; else if (dy <= dz) rz = -rx - ry;
+    const key = rx + ',' + rz;
+    let c = cells.get(key);
+    if (!c) { c = { q: rx, r: rz, n: 0, crises: new Map() }; cells.set(key, c); }
+    c.n += 1;
+    const cid = f.properties.c ?? '';
+    c.crises.set(cid, (c.crises.get(cid) ?? 0) + 1);
+  }
+  const out = [];
+  for (const c of cells.values()) {
+    const cx = size * Math.sqrt(3) * (c.q + c.r / 2), cy = size * 1.5 * c.r;
+    const ring = [];
+    for (let i = 0; i < 7; i++) { const a = (Math.PI / 180) * (60 * (i % 6) - 30); ring.push(fromMerc([cx + size * 0.94 * Math.cos(a), cy + size * 0.94 * Math.sin(a)])); }
+    const top = [...c.crises.entries()].sort((a, b) => b[1] - a[1])[0][0];
+    out.push({ type: 'Feature', geometry: { type: 'Polygon', coordinates: [ring] }, properties: { n: c.n, c: top, cx: fromMerc([cx, cy])[0], cy: fromMerc([cx, cy])[1] } });
+  }
+  return out;
 }
 
 const ember = (p) => ['match', ['get', 'k'], 1, p.s[0], 2, p.s[1], 3, p.s[2], 4, p.s[3], p.s[4]];
@@ -88,6 +122,7 @@ export async function createMap(container, options = {}) {
       sources: {
         countries: { type: 'geojson', data: world },
         events: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
+        hex: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
         pulse: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
         economy: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
         elections: { type: 'geojson', data: { type: 'FeatureCollection', features: [] } },
@@ -99,18 +134,22 @@ export async function createMap(container, options = {}) {
         { id: 'coast', type: 'line', source: 'countries', paint: { 'line-color': p.coast, 'line-width': ['interpolate', ['linear'], ['zoom'], 1, 0.35, 6, 0.9] } },
         { id: 'crisis-line', type: 'line', source: 'countries', filter: ['in', ['get', 'fips'], ['literal', ['-']]], paint: { 'line-color': p.pick, 'line-opacity': 0.45, 'line-width': 0.8 } },
         { id: 'pick-line', type: 'line', source: 'countries', filter: ['==', ['get', 'fips'], '-'], paint: { 'line-color': p.pick, 'line-width': 1.2 } },
+        // Hexagons: incidents counted per cell, so dense places read as places and not as a pile of
+        // dots. Single incidents take over once the reader has zoomed in far enough to tell them apart.
+        { id: 'hex-fill', type: 'fill', source: 'hex', maxzoom: HEX_MAX,
+          paint: { 'fill-color': hexColor(p), 'fill-opacity': 0.82, 'fill-outline-color': p.bg } },
         {
-          id: 'ev-hollow', type: 'circle', source: 'events', filter: ['all', ['==', ['get', 'o'], 0], ['==', ['get', 'v'], 0]],
+          id: 'ev-hollow', type: 'circle', source: 'events', minzoom: HEX_MAX - 0.5, filter: ['all', ['==', ['get', 'o'], 0], ['==', ['get', 'v'], 0]],
           layout: { 'circle-sort-key': ['get', 'k'] },
           paint: { 'circle-radius': radius(1.1), 'circle-color': p.bg, 'circle-opacity': 0, 'circle-stroke-color': ember(p), 'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 1, 0.8, 6, 1.2], 'circle-stroke-opacity': 0.72 },
         },
         {
-          id: 'ev-filled', type: 'circle', source: 'events', filter: ['all', ['==', ['get', 'o'], 1], ['==', ['get', 'v'], 0]],
+          id: 'ev-filled', type: 'circle', source: 'events', minzoom: HEX_MAX - 0.5, filter: ['all', ['==', ['get', 'o'], 1], ['==', ['get', 'v'], 0]],
           layout: { 'circle-sort-key': ['get', 'k'] },
           paint: { 'circle-radius': radius(1.3), 'circle-color': ember(p), 'circle-opacity': 0.95, 'circle-stroke-color': p.bg, 'circle-stroke-width': 0.6 },
         },
         {
-          id: 'ev-verified', type: 'circle', source: 'events', filter: ['==', ['get', 'v'], 1],
+          id: 'ev-verified', type: 'circle', source: 'events', minzoom: HEX_MAX - 0.5, filter: ['==', ['get', 'v'], 1],
           paint: { 'circle-radius': radius(1.8), 'circle-color': p.verified, 'circle-stroke-color': p.verified, 'circle-stroke-width': 1, 'circle-stroke-opacity': 0.5 },
         },
         // Trade and energy: thin rings in the reader's blue, never mistaken for an incident.
@@ -135,7 +174,7 @@ export async function createMap(container, options = {}) {
         { id: 'pulse', type: 'circle', source: 'pulse', paint: { 'circle-radius': 4, 'circle-color': 'rgba(0,0,0,0)', 'circle-stroke-color': p.s[2], 'circle-stroke-width': 1, 'circle-stroke-opacity': 0 } },
       ],
     },
-    bounds: options.bounds ?? WORLD,
+    bounds: options.bounds ?? ACTIVE,
     fitBoundsOptions: { padding: options.padding ?? 16 },
     minZoom: 0,
     maxZoom: 10,
@@ -156,11 +195,12 @@ export async function createMap(container, options = {}) {
     }
   });
   await new Promise((resolve) => map.on('load', resolve));
-  if (!options.bounds) map.fitBounds(WORLD, { padding: options.padding ?? 16, duration: 0 });
+  if (!options.bounds) map.fitBounds(ACTIVE, { padding: options.padding ?? 16, duration: 0 });
 
   const EVENT_LAYERS = ['ev-verified', 'ev-filled', 'ev-hollow'];
   const markers = new Map();
   let openCrisis = null;
+  let lastEvents = [], binnedAt = -1, binnedFrom = null;
 
   const api = {
     map, names, boxes, world,
@@ -182,6 +222,8 @@ export async function createMap(container, options = {}) {
       map.setPaintProperty('elec', 'circle-stroke-color', q.fg);
       map.setPaintProperty('elec-dot', 'circle-color', q.fg);
       map.setPaintProperty('land', 'fill-color', q.landFill);
+      map.setPaintProperty('hex-fill', 'fill-color', hexColor(q));
+      map.setPaintProperty('hex-fill', 'fill-outline-color', q.bg);
       map.setPaintProperty('coast', 'line-color', q.coast);
     },
 
@@ -200,7 +242,16 @@ export async function createMap(container, options = {}) {
     },
 
     setEvents(features) {
+      lastEvents = features;
       map.getSource('events').setData({ type: 'FeatureCollection', features });
+      api.rebin();
+    },
+
+    rebin() {
+      const z = Math.max(0, Math.floor(map.getZoom() * 2) / 2);
+      if (z === binnedAt && lastEvents === binnedFrom) return;
+      binnedAt = z; binnedFrom = lastEvents;
+      map.getSource('hex').setData({ type: 'FeatureCollection', features: hexbin(lastEvents, z, map.getContainer().clientWidth < 700 ? 15 : 24) });
     },
 
     /** Others fade back while a crisis is open, so its own incidents read first. */
@@ -211,6 +262,7 @@ export async function createMap(container, options = {}) {
       map.setPaintProperty('ev-filled', 'circle-opacity', id === null ? 0.95 : ['case', ['==', ['get', 'c'], id], 0.95, 0.2]);
       map.setPaintProperty('ev-hollow', 'circle-stroke-opacity', id === null ? 0.72 : ['case', ['==', ['get', 'c'], id], 0.8, 0.16]);
       map.setPaintProperty('ev-verified', 'circle-opacity', dim);
+      map.setPaintProperty('hex-fill', 'fill-opacity', id === null ? 0.82 : ['case', ['==', ['get', 'c'], id], 0.9, 0.15]);
       for (const m of markers.values()) m.el.classList.toggle('is-open', m.id === id);
     },
 
@@ -304,6 +356,8 @@ export async function createMap(container, options = {}) {
         const election = map.getLayer('elec') && map.getLayoutProperty('elec', 'visibility') === 'visible'
           ? map.queryRenderedFeatures(box, { layers: ['elec'] })[0] : null;
         if (election) { handler({ kind: 'election', feature: election }); return; }
+        const cell = map.getZoom() < HEX_MAX ? map.queryRenderedFeatures(ev.point, { layers: ['hex-fill'] })[0] : null;
+        if (cell) { map.flyTo({ center: [cell.properties.cx, cell.properties.cy], zoom: Math.min(HEX_MAX + 0.5, map.getZoom() + 2), duration: reduced() ? 0 : 800 }); return; }
         const hits = map.queryRenderedFeatures([[ev.point.x - pad, ev.point.y - pad], [ev.point.x + pad, ev.point.y + pad]], { layers: EVENT_LAYERS });
         if (hits.length) {
           // The brightest incident under the pointer, not merely the topmost.
@@ -314,7 +368,7 @@ export async function createMap(container, options = {}) {
         const land = map.queryRenderedFeatures(ev.point, { layers: ['land-hit'] })[0];
         if (land) handler({ kind: 'country', fips: land.properties.fips, name: land.properties.name });
       });
-      for (const id of [...EVENT_LAYERS, 'econ', 'elec']) {
+      for (const id of [...EVENT_LAYERS, 'hex-fill', 'econ', 'elec']) {
         map.on('mouseenter', id, () => { map.getCanvas().style.cursor = 'pointer'; });
         map.on('mouseleave', id, () => { map.getCanvas().style.cursor = ''; });
       }
@@ -322,6 +376,7 @@ export async function createMap(container, options = {}) {
   };
 
   map.on('move', () => api.layoutMarkers());
+  map.on('zoomend', () => api.rebin());
   return api;
 }
 

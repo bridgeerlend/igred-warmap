@@ -375,3 +375,14 @@ body.mapapp { display: flex; flex-direction: column; min-height: 100svh; }
   .masthead .controls { gap: 11px; }
   .masthead .controls .link-button { letter-spacing: 0.12em; }
 }
+
+/* ---------- hexagons, the key behind the filter, a wide crisis panel ---------- */
+.sw.hexramp { width: 34px; height: 11px; border-radius: 0; background: linear-gradient(90deg, var(--s1), var(--s3), var(--s5)); clip-path: polygon(6% 0, 94% 0, 100% 50%, 94% 100%, 6% 100%, 0 50%); }
+.legend { display: none; }
+body.show-key .legend { display: flex; }
+.mapfilter-toggle::after { content: ""; }
+@media (min-width: 900px) {
+  body.has-detail .app { grid-template-columns: minmax(520px, 46vw) minmax(0, 1fr); }
+  body.has-detail .rail .bars svg { height: 96px; }
+  body.has-detail .cv-pane { max-width: 760px; }
+}

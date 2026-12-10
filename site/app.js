@@ -13,7 +13,7 @@ import {
   getJson, Incidents, scoreOf, changeOf, hoursOld, CATEGORY, DAY, downloadData, electionKind, ELECTIONS_URL, BRAND,
 } from './common.js';
 import { renderCrisis, renderCountry } from './view.js';
-import { createMap, WORLD } from './mapcore.js';
+import { createMap, ACTIVE as WORLD } from './mapcore.js';
 import { repoUrl } from './config.js';
 
 const state = {
@@ -549,6 +549,7 @@ function setupFilter() {
   const toggle = $('mapfilter-toggle');
   setFilterOpen = (open) => {
     $('mapfilter').classList.toggle('is-open', open);
+    document.body.classList.toggle('show-key', open);
     toggle.setAttribute('aria-expanded', String(open));
   };
   // Folded behind its button, so it never covers the map or the crisis names.
@@ -559,7 +560,8 @@ function setupFilter() {
 function renderLegend() {
   const t = prefs.t;
   $('legend').innerHTML =
-    `<span class="key"><i class="sw e1"></i><i class="sw e3"></i><i class="sw e5"></i>${esc(t.keyEmber)}</span>` +
+    `<span class="key"><i class="sw hexramp"></i>${esc(t.keyHex)}</span>` +
+    `<span class="key">${esc(t.keyZoom)}</span>` +
     `<span class="key"><i class="sw hollow"></i>${esc(t.keyHollow)}</span>` +
     `<span class="key"><i class="sw filled"></i>${esc(t.keyFilled)}</span>` +
     `<span class="key"><i class="sw verified"></i>${esc(t.keyVerified)}</span>`;
