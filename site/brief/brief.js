@@ -354,7 +354,7 @@ function renderStory(story, underThemeId, index = 0) {
 
 /*
  * More photographs: for a story with no archive picture, the lead image of the Wikipedia article
- * on a name in its headline (a city, a person, an institution). Only files on Wikimedia Commons
+ * on a place or institution named in its headline. Only files on Wikimedia Commons
  * are used, so only freely licensed pictures, and never maps, flags, logos or drawings. The
  * picture replaces the satellite picture or the block of colour; the week's number stays.
  */
@@ -383,8 +383,9 @@ function candidates(headline, countries = []) {
   const names = [...runs.sort((a, b) => b.split(' ').length - a.split(' ').length), ...countries];
   // A name in the place list becomes its picture; a run of words that contains one is split.
   const out = [];
+  // Places and institutions only, never people: a name becomes a picture only through the list.
   for (const n of names) {
-    out.push(PLACE[n] ?? n);
+    if (PLACE[n]) out.push(PLACE[n]);
     for (const word of n.split(' ')) if (PLACE[word]) out.push(PLACE[word]);
   }
   return [...new Set(out)].slice(0, 6);
