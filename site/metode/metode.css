@@ -22,3 +22,16 @@
   .masthead .controls { gap: 11px; }
   .masthead .controls .link-button { letter-spacing: 0.12em; }
 }
+
+/* A wide page: each section's title on the left, its text on the right. */
+.method { max-width: 1320px !important; }
+.method .title { font-size: clamp(56px, 8vw, 120px); }
+.method .standfirst { font-size: 19px; max-width: 56ch; }
+.method section { display: grid; grid-template-columns: minmax(200px, 0.8fr) minmax(0, 2fr); gap: 12px clamp(28px, 5vw, 80px); padding-top: 22px; margin-top: 34px; border-top: 2px solid var(--fg); }
+.method section > * { grid-column: 2; max-width: 70ch; }
+.method section > h2 { grid-column: 1; grid-row: 1 / span 20; font-size: clamp(24px, 2.4vw, 34px); line-height: 1.1; letter-spacing: -0.02em; font-weight: 700; margin: 0; align-self: start; position: sticky; top: 110px; }
+.method p, .method li, .method dd { font-size: 17px; }
+@media (max-width: 860px) {
+  .method section { grid-template-columns: 1fr; }
+  .method section > *, .method section > h2 { grid-column: 1; grid-row: auto; position: static; }
+}

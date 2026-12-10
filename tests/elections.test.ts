@@ -147,6 +147,6 @@ describe('the election page and its data', () => {
     expect(app.indexOf('t.tradeLayer')).toBeLessThan(app.indexOf('t.electionsLayer'));
     expect(read('site/mapcore.js')).toMatch(/id: 'elec', type: 'circle', source: 'elections', layout: \{ visibility: 'none' \}/);
     expect(read('site/view.js')).toMatch(/section\(t\.upcomingElections/);
-    expect(read('site/valg/index.html')).toMatch(/<script type="module" src="valg\.js"><\/script>/);
+    expect(read('site/valg/index.html')).toMatch(/<script type="module" src="valg\.js(\?v=\w+)?"><\/script>/);
   });
 });
