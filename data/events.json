@@ -1,10 +1,55 @@
 {
   "artifactVersion": 1,
-  "generatedAt": "2026-12-18T19:05:55.708Z",
+  "generatedAt": "2026-12-18T22:56:00.559Z",
   "windowDays": 30,
   "earliestEvent": "2026-11-19T00:00:00.000Z",
-  "latestEvent": "2026-12-18T17:30:00.000Z",
+  "latestEvent": "2026-12-18T22:00:00.000Z",
   "events": [
+    {
+      "id": "evt_fc8192394c5e0c4a",
+      "occurredAt": "2026-12-18T22:00:00.000Z",
+      "dateBasis": "report_date",
+      "ingestedAt": "2026-12-18T22:00:00.000Z",
+      "category": "aerial_strike",
+      "label": "Aerial or missile strike — Kyiv, Kyyiv, Misto, Ukraine",
+      "cameoCode": "195",
+      "location": {
+        "lat": 50.4333,
+        "lon": 30.5167,
+        "name": "Kyiv, Kyyiv, Misto, Ukraine",
+        "countryFips": "UP",
+        "adm1": "UP12",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "PRESIDENT",
+          "role": "initiator",
+          "code": "GOV"
+        },
+        {
+          "name": "CIVILIAN",
+          "role": "target",
+          "code": "CVL"
+        }
+      ],
+      "confidence": "reported",
+      "severity": 5,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.arabnews.com/world/colombia-seeks-ukraines-help-to-build-anti-drone-shield-3017024",
+          "publisher": "Arab News",
+          "publishedAt": "2026-12-18T22:00:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
+        }
+      ]
+    },
     {
       "id": "evt_d5e5f41734e21c17",
       "occurredAt": "2026-12-18T17:30:00.000Z",
@@ -172,7 +217,7 @@
       "id": "evt_244886fcea1b2844",
       "occurredAt": "2026-12-18T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-18T17:30:00.000Z",
+      "ingestedAt": "2026-12-18T22:30:00.000Z",
       "category": "armed_clash",
       "label": "Armed clash — Tehran, Tehran, Iran",
       "cameoCode": "190",
@@ -186,21 +231,41 @@
       },
       "actors": [
         {
+          "name": "ISRAEL",
+          "role": "initiator",
+          "code": "ISR"
+        },
+        {
+          "name": "IRAN",
+          "role": "target",
+          "code": "IRN"
+        },
+        {
           "name": "IRAN",
           "role": "initiator",
           "code": "IRN"
         },
         {
-          "name": "OIL TANKER",
+          "name": "CUBA",
           "role": "target",
-          "code": "BUS"
+          "code": "CUB"
+        },
+        {
+          "name": "IRANIAN",
+          "role": "initiator",
+          "code": "IRN"
+        },
+        {
+          "name": "KUWAIT",
+          "role": "target",
+          "code": "KWTMIL"
         }
       ],
       "confidence": "reported",
       "severity": 4,
-      "intensity": 2,
-      "reportCount": 2,
-      "distinctPublishers": 2,
+      "intensity": 3,
+      "reportCount": 4,
+      "distinctPublishers": 4,
       "provenance": [
         {
           "sourceId": "gdelt",
@@ -237,6 +302,42 @@
           "publisher": "news.az",
           "publishedAt": "2026-12-18T17:30:00.000Z",
           "retrievedAt": "2026-12-18T19:05:55.708Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.algemeiner.com/2026/12/18/iraqi-leader-visits-militia-stronghold-ordering-fighters-disarm/",
+          "publisher": "algemeiner.com",
+          "publishedAt": "2026-12-18T21:45:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.newsweek.com/cuba-prepares-for-war-as-us-military-to-send-hundreds-of-troops-12840521",
+          "publisher": "newsweek.com",
+          "publishedAt": "2026-12-18T22:00:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://warontherocks.com/2026-closes-with-summits-ceasefires-and-risks/",
+          "publisher": "warontherocks.com",
+          "publishedAt": "2026-12-18T22:30:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.foxnews.com/politics/potential-2028-dem-compares-ice-involved-shootings-iran-regime-slaughter-protesters",
+          "publisher": "foxnews.com",
+          "publishedAt": "2026-12-18T22:30:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
         }
       ]
     },
@@ -244,38 +345,33 @@
       "id": "evt_973dd98937f89d49",
       "occurredAt": "2026-12-18T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-18T19:15:00.000Z",
+      "ingestedAt": "2026-12-18T22:45:00.000Z",
       "category": "armed_clash",
       "label": "Armed clash — Gaza, Israel (general), Israel",
-      "cameoCode": "193",
+      "cameoCode": "190",
       "location": {
         "lat": 31.4167,
         "lon": 34.3333,
-        "name": "Gaza, Israel (general), Israel",
+        "name": "Gaza City, Israel (general), Israel",
         "countryFips": "IS",
         "adm1": "IS00",
         "precision": "city"
       },
       "actors": [
         {
-          "name": "GERMAN",
-          "role": "initiator",
-          "code": "DEU"
-        },
-        {
-          "name": "ISRAELI",
-          "role": "target",
-          "code": "ISR"
-        },
-        {
-          "name": "ISRAELI",
+          "name": "ISRAEL",
           "role": "initiator",
           "code": "ISR"
         },
         {
-          "name": "NEIGHBOURHOOD",
+          "name": "ISRAEL",
           "role": "target",
-          "code": "CVL"
+          "code": "ISRUAF"
+        },
+        {
+          "name": "PALESTINIAN",
+          "role": "target",
+          "code": "PSEUAF"
         },
         {
           "name": "EGYPT",
@@ -283,7 +379,12 @@
           "code": "EGY"
         },
         {
-          "name": "ISRAEL",
+          "name": "MILITIA",
+          "role": "target",
+          "code": "UAF"
+        },
+        {
+          "name": "ISRAELI",
           "role": "initiator",
           "code": "ISR"
         }
@@ -500,6 +601,24 @@
           "publisher": "jowhar.com",
           "publishedAt": "2026-12-18T19:15:00.000Z",
           "retrievedAt": "2026-12-18T19:05:55.708Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.jpost.com/middle-east/article-918666",
+          "publisher": "The Jerusalem Post",
+          "publishedAt": "2026-12-18T22:30:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://globemagazine.com/conservative-dennis-prager-declares-israel-is-not-committing-genocide-during-turning-point-usa-americafest/",
+          "publisher": "globemagazine.com",
+          "publishedAt": "2026-12-18T21:45:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
         }
       ]
     },
@@ -576,7 +695,7 @@
       "id": "evt_4b3ec2190740e83c",
       "occurredAt": "2026-12-18T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-18T18:15:00.000Z",
+      "ingestedAt": "2026-12-18T21:30:00.000Z",
       "category": "armed_clash",
       "label": "Armed clash — Moscow, Moskva, Russia",
       "cameoCode": "190",
@@ -595,12 +714,12 @@
           "code": "RUS"
         },
         {
-          "name": "THE US",
+          "name": "UNITED STATES",
           "role": "target",
           "code": "USA"
         },
         {
-          "name": "THE US",
+          "name": "AMERICAN",
           "role": "initiator",
           "code": "USA"
         },
@@ -610,14 +729,9 @@
           "code": "RUS"
         },
         {
-          "name": "EUROPE",
-          "role": "target",
-          "code": "EUR"
-        },
-        {
-          "name": "NATO",
+          "name": "UKRAINE",
           "role": "initiator",
-          "code": "IGOWSTNAT"
+          "code": "UKR"
         }
       ],
       "confidence": "reported",
@@ -751,6 +865,24 @@
           "publisher": "independent.co.uk",
           "publishedAt": "2026-12-18T18:15:00.000Z",
           "retrievedAt": "2026-12-18T19:05:55.708Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.dailydemocrat.com/2026/12/18/matt-rexroad-putin-may-be-trumps-friend-he-is-no-friend-of-freedom/",
+          "publisher": "dailydemocrat.com",
+          "publishedAt": "2026-12-18T21:15:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.columbian.com/news/2026/dec/18/secretive-russia-intelligence-unit-targets-europe/",
+          "publisher": "columbian.com",
+          "publishedAt": "2026-12-18T21:30:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
         }
       ]
     },
@@ -758,7 +890,7 @@
       "id": "evt_bce5952e0a6ee304",
       "occurredAt": "2026-12-18T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-18T18:45:00.000Z",
+      "ingestedAt": "2026-12-18T22:30:00.000Z",
       "category": "armed_assault",
       "label": "Armed assault — Moscow, Moskva, Russia",
       "cameoCode": "180",
@@ -772,14 +904,9 @@
       },
       "actors": [
         {
-          "name": "MOSCOW",
+          "name": "UNITED STATES",
           "role": "initiator",
-          "code": "RUS"
-        },
-        {
-          "name": "KYIV",
-          "role": "target",
-          "code": "UKR"
+          "code": "USA"
         }
       ],
       "confidence": "reported",
@@ -841,6 +968,15 @@
           "publisher": "newsweek.com",
           "publishedAt": "2026-12-18T18:45:00.000Z",
           "retrievedAt": "2026-12-18T19:05:55.708Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.voanews.com/a/russian-hacker-sentenced-to-100-months-in-prison-in-the-us/8237669.html",
+          "publisher": "Voice of America",
+          "publishedAt": "2026-12-18T22:30:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
         }
       ]
     },
@@ -929,10 +1065,10 @@
       "id": "evt_d606e26d69ce3026",
       "occurredAt": "2026-12-18T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-18T07:00:00.000Z",
+      "ingestedAt": "2026-12-18T22:30:00.000Z",
       "category": "armed_assault",
       "label": "Armed assault — Tehran, Tehran, Iran",
-      "cameoCode": "181",
+      "cameoCode": "180",
       "location": {
         "lat": 35.75,
         "lon": 51.5148,
@@ -943,12 +1079,22 @@
       },
       "actors": [
         {
-          "name": "IRAN",
+          "name": "SYDNEY",
+          "role": "target",
+          "code": "AUS"
+        },
+        {
+          "name": "SYDNEY",
           "role": "initiator",
-          "code": "IRN"
+          "code": "AUS"
+        },
+        {
+          "name": "BUSINESS",
+          "role": "target",
+          "code": "BUS"
         }
       ],
-      "confidence": "unconfirmed",
+      "confidence": "reported",
       "severity": 4,
       "intensity": 2,
       "reportCount": 1,
@@ -971,6 +1117,15 @@
           "publisher": "intereconomics.eu",
           "publishedAt": "2026-12-18T07:00:00.000Z",
           "retrievedAt": "2026-12-18T06:52:00.226Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.jpost.com/diaspora/antisemitism/article-918668",
+          "publisher": "The Jerusalem Post",
+          "publishedAt": "2026-12-18T22:30:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
         }
       ]
     },
@@ -1095,10 +1250,10 @@
       "id": "evt_5888ea9684f9355c",
       "occurredAt": "2026-12-18T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-18T00:15:00.000Z",
+      "ingestedAt": "2026-12-18T21:45:00.000Z",
       "category": "armed_clash",
       "label": "Armed clash — Mohali, Madhya Pradesh, India",
-      "cameoCode": "193",
+      "cameoCode": "190",
       "location": {
         "lat": 24.1492,
         "lon": 78.9817,
@@ -1109,27 +1264,12 @@
       },
       "actors": [
         {
-          "name": "ASSAILANT",
+          "name": "ACTOR",
           "role": "initiator",
-          "code": "CRM"
-        },
-        {
-          "name": "CONGRESS",
-          "role": "target",
-          "code": "LEG"
-        },
-        {
-          "name": "CHANDIGARH",
-          "role": "initiator",
-          "code": "INDLEG"
-        },
-        {
-          "name": "CHANDIGARH",
-          "role": "target",
-          "code": "IND"
+          "code": "ELI"
         }
       ],
-      "confidence": "unconfirmed",
+      "confidence": "reported",
       "severity": 4,
       "intensity": 2,
       "reportCount": 1,
@@ -1143,6 +1283,15 @@
           "publisher": "news.webindia123.com",
           "publishedAt": "2026-12-18T00:15:00.000Z",
           "retrievedAt": "2026-12-18T00:50:51.623Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.thehindu.com/news/national/news-analysis-spacexs-starmind-exposes-hidden-costs-of-renting-orbital-resilience/article71831600.ece",
+          "publisher": "The Hindu",
+          "publishedAt": "2026-12-18T21:45:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
         }
       ]
     },
@@ -1304,10 +1453,10 @@
       "id": "evt_d3e6f58e6263d14e",
       "occurredAt": "2026-12-18T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-18T18:30:00.000Z",
+      "ingestedAt": "2026-12-18T21:45:00.000Z",
       "category": "armed_clash",
       "label": "Armed clash — Jerusalem, Israel (general), Israel",
-      "cameoCode": "193",
+      "cameoCode": "190",
       "location": {
         "lat": 31.7667,
         "lon": 35.2333,
@@ -1323,29 +1472,9 @@
           "code": "ISR"
         },
         {
-          "name": "LEBANON",
+          "name": "UNITED STATES",
           "role": "target",
-          "code": "LBN"
-        },
-        {
-          "name": "ISRAELI",
-          "role": "initiator",
-          "code": "ISR"
-        },
-        {
-          "name": "DEMONSTRATOR",
-          "role": "target",
-          "code": "OPP"
-        },
-        {
-          "name": "COLONIST",
-          "role": "initiator",
-          "code": "CVL"
-        },
-        {
-          "name": "ISRAEL",
-          "role": "target",
-          "code": "ISR"
+          "code": "USA"
         }
       ],
       "confidence": "reported",
@@ -1452,6 +1581,15 @@
           "publisher": "english.wafa.ps",
           "publishedAt": "2026-12-18T18:30:00.000Z",
           "retrievedAt": "2026-12-18T19:05:55.708Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.algemeiner.com/2026/12/18/i-am-proud-jew-supporter-israel-conservative-i-dont-have-choose/",
+          "publisher": "algemeiner.com",
+          "publishedAt": "2026-12-18T21:45:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
         }
       ]
     },
@@ -1586,7 +1724,7 @@
       "id": "evt_4a9f84ffc11be88b",
       "occurredAt": "2026-12-18T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-18T12:45:00.000Z",
+      "ingestedAt": "2026-12-18T22:45:00.000Z",
       "category": "armed_clash",
       "label": "Armed clash — Port-Au-Prince, Ouest, Haiti",
       "cameoCode": "190",
@@ -1600,19 +1738,9 @@
       },
       "actors": [
         {
-          "name": "GANG",
+          "name": "SECURITY FORCE",
           "role": "initiator",
-          "code": "CRM"
-        },
-        {
-          "name": "HAITI",
-          "role": "target",
-          "code": "HTICOP"
-        },
-        {
-          "name": "HAITI",
-          "role": "initiator",
-          "code": "HTICOP"
+          "code": "COP"
         },
         {
           "name": "GANG",
@@ -1620,9 +1748,14 @@
           "code": "CRM"
         },
         {
-          "name": "UNITED NATIONS",
+          "name": "GANG",
           "role": "initiator",
-          "code": "IGOUNO"
+          "code": "CRM"
+        },
+        {
+          "name": "SECURITY FORCE",
+          "role": "target",
+          "code": "COP"
         }
       ],
       "confidence": "unconfirmed",
@@ -1648,6 +1781,15 @@
           "publisher": "africanews.com",
           "publishedAt": "2026-12-18T12:45:00.000Z",
           "retrievedAt": "2026-12-18T14:10:09.386Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.latintimes.com/deported-haitians-face-extortion-hunger-homelessness-602984",
+          "publisher": "latintimes.com",
+          "publishedAt": "2026-12-18T22:45:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
         }
       ]
     },
@@ -2290,10 +2432,10 @@
       "id": "evt_d20c8dd00430d858",
       "occurredAt": "2026-12-18T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-18T18:45:00.000Z",
+      "ingestedAt": "2026-12-18T23:00:00.000Z",
       "category": "armed_assault",
       "label": "Armed assault — Jerusalem, Israel (general), Israel",
-      "cameoCode": "182",
+      "cameoCode": "180",
       "location": {
         "lat": 31.7667,
         "lon": 35.2333,
@@ -2304,22 +2446,12 @@
       },
       "actors": [
         {
-          "name": "POLICE",
-          "role": "initiator",
-          "code": "COP"
-        },
-        {
-          "name": "ISRAEL",
-          "role": "target",
-          "code": "ISR"
-        },
-        {
           "name": "ISRAEL",
           "role": "initiator",
-          "code": "ISRUAF"
+          "code": "ISRJUD"
         }
       ],
-      "confidence": "unconfirmed",
+      "confidence": "reported",
       "severity": 4,
       "intensity": 2,
       "reportCount": 2,
@@ -2369,6 +2501,15 @@
           "publisher": "heritagefl.com",
           "publishedAt": "2026-12-18T18:45:00.000Z",
           "retrievedAt": "2026-12-18T19:05:55.708Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "http://www.jpost.com/israel-news/article-918670",
+          "publisher": "The Jerusalem Post",
+          "publishedAt": "2026-12-18T23:00:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
         }
       ]
     },
@@ -3139,10 +3280,10 @@
       "id": "evt_ff77e02fd4dbc1fc",
       "occurredAt": "2026-12-18T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-18T13:15:00.000Z",
+      "ingestedAt": "2026-12-18T22:15:00.000Z",
       "category": "armed_clash",
       "label": "Armed clash — Baghdad, Baghdad, Iraq",
-      "cameoCode": "190",
+      "cameoCode": "192",
       "location": {
         "lat": 33.3386,
         "lon": 44.3939,
@@ -3153,14 +3294,19 @@
       },
       "actors": [
         {
-          "name": "ISRAELI",
+          "name": "SECURITY FORCE",
           "role": "initiator",
-          "code": "ISR"
+          "code": "COP"
         },
         {
-          "name": "IRAN",
+          "name": "IRAQI",
+          "role": "initiator",
+          "code": "IRQ"
+        },
+        {
+          "name": "ISLAMIC",
           "role": "target",
-          "code": "IRN"
+          "code": "MOS"
         }
       ],
       "confidence": "reported",
@@ -3186,6 +3332,15 @@
           "publisher": "internazionale.it",
           "publishedAt": "2026-12-18T13:15:00.000Z",
           "retrievedAt": "2026-12-18T14:10:09.386Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://middle-east-online.com/en/kataib-hezbollah-warns-iraq-over-weapons-seizure-jurf-al-sakhar",
+          "publisher": "middle-east-online.com",
+          "publishedAt": "2026-12-18T22:15:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
         }
       ]
     },
@@ -4214,7 +4369,7 @@
       "id": "evt_f4aa2c8ab303c807",
       "occurredAt": "2026-12-18T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-18T18:15:00.000Z",
+      "ingestedAt": "2026-12-18T22:30:00.000Z",
       "category": "armed_clash",
       "label": "Armed clash — Tel Aviv, Tel Aviv, Israel",
       "cameoCode": "190",
@@ -4228,14 +4383,24 @@
       },
       "actors": [
         {
-          "name": "GOVERNMENT",
+          "name": "PALESTINIAN",
           "role": "initiator",
-          "code": "GOV"
+          "code": "PSE"
         },
         {
-          "name": "ISRAELI",
+          "name": "ISRAEL",
           "role": "target",
           "code": "ISR"
+        },
+        {
+          "name": "MILITIA",
+          "role": "initiator",
+          "code": "UAF"
+        },
+        {
+          "name": "PALESTINIAN",
+          "role": "target",
+          "code": "PSE"
         }
       ],
       "confidence": "reported",
@@ -4270,6 +4435,15 @@
           "publisher": "independent.co.uk",
           "publishedAt": "2026-12-18T18:15:00.000Z",
           "retrievedAt": "2026-12-18T19:05:55.708Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.jpost.com/middle-east/article-918666",
+          "publisher": "The Jerusalem Post",
+          "publishedAt": "2026-12-18T22:30:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
         }
       ]
     },
@@ -5583,10 +5757,10 @@
       "id": "evt_c52e41eecaaa8ce1",
       "occurredAt": "2026-12-18T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-18T18:15:00.000Z",
+      "ingestedAt": "2026-12-18T22:00:00.000Z",
       "category": "armed_clash",
       "label": "Armed clash — Abuja, Abuja Federal Capital Territory, Nigeria",
-      "cameoCode": "193",
+      "cameoCode": "190",
       "location": {
         "lat": 9.08333,
         "lon": 7.53333,
@@ -5597,12 +5771,17 @@
       },
       "actors": [
         {
-          "name": "IGBO",
+          "name": "HIGH COURT",
+          "role": "target",
+          "code": "JUD"
+        },
+        {
+          "name": "HIGH COURT",
           "role": "initiator",
-          "code": "ibo"
+          "code": "JUD"
         }
       ],
-      "confidence": "unconfirmed",
+      "confidence": "reported",
       "severity": 4,
       "intensity": 2,
       "reportCount": 1,
@@ -5625,6 +5804,15 @@
           "publisher": "thisdaylive.com",
           "publishedAt": "2026-12-18T18:15:00.000Z",
           "retrievedAt": "2026-12-18T19:05:55.708Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://punchng.com/2027-ok-movement-hails-supreme-court-over-ndc-registration-victory/",
+          "publisher": "The Punch",
+          "publishedAt": "2026-12-18T22:00:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
         }
       ]
     },
@@ -8178,10 +8366,10 @@
       "id": "evt_9af3245935c6d2f3",
       "occurredAt": "2026-12-18T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-18T13:45:00.000Z",
+      "ingestedAt": "2026-12-18T21:15:00.000Z",
       "category": "armed_clash",
       "label": "Armed clash — Dhaba, Rajasthan, India",
-      "cameoCode": "193",
+      "cameoCode": "190",
       "location": {
         "lat": 29.0156,
         "lon": 73.3033,
@@ -8192,14 +8380,14 @@
       },
       "actors": [
         {
-          "name": "MILAN",
+          "name": "AZERBAIJAN",
           "role": "initiator",
-          "code": "ITA"
+          "code": "AZE"
         },
         {
-          "name": "HARYANA",
+          "name": "GANG",
           "role": "target",
-          "code": "IND"
+          "code": "CRM"
         }
       ],
       "confidence": "unconfirmed",
@@ -8216,6 +8404,15 @@
           "publisher": "prokerala.com",
           "publishedAt": "2026-12-18T13:45:00.000Z",
           "retrievedAt": "2026-12-18T14:10:09.386Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.deccanchronicle.com/nation/india-brings-back-314-fugitives-from-43-countries-mha-2015388",
+          "publisher": "deccanchronicle.com",
+          "publishedAt": "2026-12-18T21:15:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
         }
       ]
     },
@@ -9072,10 +9269,10 @@
       "id": "evt_3e43dadfa110255a",
       "occurredAt": "2026-12-18T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-18T14:00:00.000Z",
+      "ingestedAt": "2026-12-18T23:00:00.000Z",
       "category": "armed_clash",
       "label": "Armed clash — Baidoa, Bay, Somalia",
-      "cameoCode": "192",
+      "cameoCode": "190",
       "location": {
         "lat": 3.11383,
         "lon": 43.6498,
@@ -9086,9 +9283,19 @@
       },
       "actors": [
         {
-          "name": "SOMALIA",
+          "name": "LAWMAKER",
           "role": "initiator",
-          "code": "SOM"
+          "code": "LEG"
+        },
+        {
+          "name": "ETHIOPIA",
+          "role": "target",
+          "code": "ETH"
+        },
+        {
+          "name": "KENYA",
+          "role": "target",
+          "code": "KEN"
         }
       ],
       "confidence": "unconfirmed",
@@ -9105,6 +9312,15 @@
           "publisher": "allafrica.com",
           "publishedAt": "2026-12-18T14:00:00.000Z",
           "retrievedAt": "2026-12-18T14:10:09.386Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.garoweonline.com/en/news/somalia/politics/kenyas-duale-slams-somalia-speakers-remarks",
+          "publisher": "garoweonline.com",
+          "publishedAt": "2026-12-18T23:00:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
         }
       ]
     },
@@ -9436,7 +9652,7 @@
       "id": "evt_a92ed26a32de6a92",
       "occurredAt": "2026-12-18T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-18T14:15:00.000Z",
+      "ingestedAt": "2026-12-18T22:00:00.000Z",
       "category": "armed_clash",
       "label": "Armed clash — La Espriella, NariñO, Colombia",
       "cameoCode": "190",
@@ -9455,12 +9671,22 @@
           "code": "GOV"
         },
         {
-          "name": "GANG",
+          "name": "PASTO",
           "role": "target",
-          "code": "CRM"
+          "code": "COL"
+        },
+        {
+          "name": "COLOMBIA",
+          "role": "initiator",
+          "code": "COL"
+        },
+        {
+          "name": "SECURITY FORCE",
+          "role": "target",
+          "code": "COP"
         }
       ],
-      "confidence": "unconfirmed",
+      "confidence": "reported",
       "severity": 4,
       "intensity": 2,
       "reportCount": 1,
@@ -9474,6 +9700,15 @@
           "publisher": "foreignpolicy.com",
           "publishedAt": "2026-12-18T14:15:00.000Z",
           "retrievedAt": "2026-12-18T14:10:09.386Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.arabnews.com/world/colombia-seeks-ukraines-help-to-build-anti-drone-shield-3017024",
+          "publisher": "Arab News",
+          "publishedAt": "2026-12-18T22:00:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
         }
       ]
     },
@@ -11136,10 +11371,10 @@
       "id": "evt_52ce947f28df8a5c",
       "occurredAt": "2026-12-18T00:00:00.000Z",
       "dateBasis": "event_date",
-      "ingestedAt": "2026-12-18T18:15:00.000Z",
+      "ingestedAt": "2026-12-18T21:30:00.000Z",
       "category": "armed_clash",
       "label": "Armed clash — Uduere, Delta, Nigeria",
-      "cameoCode": "190",
+      "cameoCode": "193",
       "location": {
         "lat": 5.50591,
         "lon": 6.0381,
@@ -11150,9 +11385,9 @@
       },
       "actors": [
         {
-          "name": "NIGERIA",
+          "name": "GUNMEN",
           "role": "initiator",
-          "code": "NGACVL"
+          "code": "UAF"
         },
         {
           "name": "NIGERIA",
@@ -11174,6 +11409,15 @@
           "publisher": "theeagleonline.com.ng",
           "publishedAt": "2026-12-18T18:15:00.000Z",
           "retrievedAt": "2026-12-18T19:05:55.708Z"
+        },
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "http://www.sierraleonetimes.com/news/279512228/nigeria-prevent-election-violence-protect-rights",
+          "publisher": "sierraleonetimes.com",
+          "publishedAt": "2026-12-18T21:30:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
         }
       ]
     },
@@ -12918,6 +13162,901 @@
           "publisher": "orissapost.com",
           "publishedAt": "2026-12-18T17:45:00.000Z",
           "retrievedAt": "2026-12-18T19:05:55.708Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_72e33611cb59e36f",
+      "occurredAt": "2026-12-18T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-18T21:15:00.000Z",
+      "category": "armed_clash",
+      "label": "Armed clash — Rohtak, Haryana, India",
+      "cameoCode": "190",
+      "location": {
+        "lat": 28.9,
+        "lon": 76.5667,
+        "name": "Rohtak, Haryana, India",
+        "countryFips": "IN",
+        "adm1": "IN10",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "AZERBAIJAN",
+          "role": "initiator",
+          "code": "AZE"
+        },
+        {
+          "name": "GANG",
+          "role": "target",
+          "code": "CRM"
+        },
+        {
+          "name": "OPERATIVE",
+          "role": "initiator",
+          "code": "SPY"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.deccanchronicle.com/nation/india-brings-back-314-fugitives-from-43-countries-mha-2015388",
+          "publisher": "deccanchronicle.com",
+          "publishedAt": "2026-12-18T21:15:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_ff65bf2bc17253f0",
+      "occurredAt": "2026-12-18T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-18T21:15:00.000Z",
+      "category": "armed_clash",
+      "label": "Armed clash — Lagos, Lagos, Nigeria",
+      "cameoCode": "190",
+      "location": {
+        "lat": 6.45306,
+        "lon": 3.39583,
+        "name": "Lagos, Lagos, Nigeria",
+        "countryFips": "NI",
+        "adm1": "NI05",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "WORKER",
+          "role": "initiator",
+          "code": "LAB"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.popsci.com/environment/army-ants-perform-first-aid/",
+          "publisher": "popsci.com",
+          "publishedAt": "2026-12-18T21:15:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_07094acfe6ad9aea",
+      "occurredAt": "2026-12-18T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-18T21:30:00.000Z",
+      "category": "armed_clash",
+      "label": "Armed clash — Reko Diq, Balochistan, Pakistan",
+      "cameoCode": "190",
+      "location": {
+        "lat": 28.9764,
+        "lon": 62.4345,
+        "name": "Reko Diq, Balochistan, Pakistan",
+        "countryFips": "PK",
+        "adm1": "PK02",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "PAKISTAN",
+          "role": "initiator",
+          "code": "PAK"
+        },
+        {
+          "name": "FOREIGN NATIONAL",
+          "role": "target",
+          "code": "INT"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://pakobserver.net/pakistan-urges-global-action-against-afghan-based-terrorism/",
+          "publisher": "pakobserver.net",
+          "publishedAt": "2026-12-18T21:30:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_a9cc72003363f685",
+      "occurredAt": "2026-12-18T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-18T21:45:00.000Z",
+      "category": "armed_assault",
+      "label": "Armed assault — Kampala, Kampala, Uganda",
+      "cameoCode": "180",
+      "location": {
+        "lat": 0.315556,
+        "lon": 32.5656,
+        "name": "Kampala, Kampala, Uganda",
+        "countryFips": "UG",
+        "adm1": "UG37",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "UGANDAN",
+          "role": "initiator",
+          "code": "UGAGOV"
+        },
+        {
+          "name": "UGANDA",
+          "role": "target",
+          "code": "UGA"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.hrw.org/news/2026/12/18/ugandas-military-detains-another-opposition-leader",
+          "publisher": "hrw.org",
+          "publishedAt": "2026-12-18T21:45:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_82e1e9d8f5ac3bde",
+      "occurredAt": "2026-12-18T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-18T22:00:00.000Z",
+      "category": "armed_clash",
+      "label": "Armed clash — Kogi State, Kogi, Nigeria",
+      "cameoCode": "190",
+      "location": {
+        "lat": 7.75,
+        "lon": 6.75,
+        "name": "Kogi State, Kogi, Nigeria",
+        "countryFips": "NI",
+        "adm1": "NI41",
+        "precision": "adm1"
+      },
+      "actors": [
+        {
+          "name": "HIGH COURT",
+          "role": "target",
+          "code": "JUD"
+        },
+        {
+          "name": "HIGH COURT",
+          "role": "initiator",
+          "code": "JUD"
+        }
+      ],
+      "confidence": "reported",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://punchng.com/2027-ok-movement-hails-supreme-court-over-ndc-registration-victory/",
+          "publisher": "The Punch",
+          "publishedAt": "2026-12-18T22:00:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_110c6f1d2846eba7",
+      "occurredAt": "2026-12-18T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-18T22:00:00.000Z",
+      "category": "armed_assault",
+      "label": "Armed assault — Jammu, Jammu and Kashmir, India",
+      "cameoCode": "180",
+      "location": {
+        "lat": 32.7333,
+        "lon": 74.8667,
+        "name": "Jammu, Jammu and Kashmir, India",
+        "countryFips": "IN",
+        "adm1": "IN12",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "CONGRESS",
+          "role": "initiator",
+          "code": "LEG"
+        }
+      ],
+      "confidence": "reported",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.thehindu.com/news/national/jammu-and-kashmir/jk-l-gs-nominations-veiled-attempt-to-place-more-bjp-members-in-assembly-congress-mp-syed-naseer-hussain/article71832181.ece",
+          "publisher": "The Hindu",
+          "publishedAt": "2026-12-18T22:00:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_1e23afcfdada69d1",
+      "occurredAt": "2026-12-18T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-18T22:00:00.000Z",
+      "category": "armed_assault",
+      "label": "Armed assault — Kashmir, Jammu and Kashmir, India",
+      "cameoCode": "180",
+      "location": {
+        "lat": 33.9167,
+        "lon": 76.6667,
+        "name": "Kashmir, Jammu and Kashmir, India",
+        "countryFips": "IN",
+        "adm1": "IN12",
+        "precision": "adm1"
+      },
+      "actors": [
+        {
+          "name": "CONGRESS",
+          "role": "initiator",
+          "code": "LEG"
+        }
+      ],
+      "confidence": "reported",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.thehindu.com/news/national/jammu-and-kashmir/jk-l-gs-nominations-veiled-attempt-to-place-more-bjp-members-in-assembly-congress-mp-syed-naseer-hussain/article71832181.ece",
+          "publisher": "The Hindu",
+          "publishedAt": "2026-12-18T22:00:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_d994107cd4aa71dc",
+      "occurredAt": "2026-12-18T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-18T22:00:00.000Z",
+      "category": "armed_assault",
+      "label": "Armed assault — Kaduna State, Kaduna, Nigeria",
+      "cameoCode": "181",
+      "location": {
+        "lat": 10.3333,
+        "lon": 7.75,
+        "name": "Kaduna State, Kaduna, Nigeria",
+        "countryFips": "NI",
+        "adm1": "NI23",
+        "precision": "adm1"
+      },
+      "actors": [
+        {
+          "name": "NIGERIA",
+          "role": "initiator",
+          "code": "NGAMIL"
+        },
+        {
+          "name": "BANDIT",
+          "role": "target",
+          "code": "CRM"
+        }
+      ],
+      "confidence": "reported",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://punchng.com/soldiers-rescue-apc-chairmans-son-in-kaduna-recover-arms/",
+          "publisher": "The Punch",
+          "publishedAt": "2026-12-18T22:00:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_16472d748ac55e4c",
+      "occurredAt": "2026-12-18T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-18T22:15:00.000Z",
+      "category": "armed_clash",
+      "label": "Armed clash — Muzaffarpur, Bihar, India",
+      "cameoCode": "193",
+      "location": {
+        "lat": 26.1167,
+        "lon": 85.4,
+        "name": "Muzaffarpur, Bihar, India",
+        "countryFips": "IN",
+        "adm1": "IN34",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "ASSAILANT",
+          "role": "target",
+          "code": "CRM"
+        },
+        {
+          "name": "PRINCE",
+          "role": "target",
+          "code": "GOV"
+        },
+        {
+          "name": "POLICE",
+          "role": "initiator",
+          "code": "COP"
+        },
+        {
+          "name": "ASSAILANT",
+          "role": "initiator",
+          "code": "CRM"
+        },
+        {
+          "name": "VILLAGE",
+          "role": "target",
+          "code": "CVL"
+        },
+        {
+          "name": "BIHAR",
+          "role": "target",
+          "code": "IND"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.rediff.com/news/report/uncle-nephew-among-three-shot-dead-in-bihars-vaishali/20261219.htm",
+          "publisher": "rediff.com",
+          "publishedAt": "2026-12-18T22:15:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_df41c123cf42c7cb",
+      "occurredAt": "2026-12-18T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-18T22:15:00.000Z",
+      "category": "armed_clash",
+      "label": "Armed clash — Sierra Tarahumara, Mexico (general), Mexico",
+      "cameoCode": "190",
+      "location": {
+        "lat": 27,
+        "lon": -107.25,
+        "name": "Sierra Tarahumara, Mexico (general), Mexico",
+        "countryFips": "MX",
+        "adm1": "MX00",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "BOSS",
+          "role": "initiator",
+          "code": "BUS"
+        },
+        {
+          "name": "JESUITS",
+          "role": "target",
+          "code": "CHRCTH454"
+        },
+        {
+          "name": "MEXICO",
+          "role": "target",
+          "code": "MEX"
+        },
+        {
+          "name": "MEXICO",
+          "role": "initiator",
+          "code": "MEX"
+        },
+        {
+          "name": "PRIEST",
+          "role": "target",
+          "code": "REL"
+        },
+        {
+          "name": "PRIEST",
+          "role": "initiator",
+          "code": "REL"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.americamagazine.org/politics-society/dispatches/2026/12/15/mexico-war-on-drugs-20-years-calderon-sheinbaum-cartels/",
+          "publisher": "americamagazine.org",
+          "publishedAt": "2026-12-18T22:15:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_453873dc8e26af56",
+      "occurredAt": "2026-12-18T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-18T22:15:00.000Z",
+      "category": "armed_clash",
+      "label": "Armed clash — Chagai, Balochistan, Pakistan",
+      "cameoCode": "190",
+      "location": {
+        "lat": 26.4681,
+        "lon": 65.785,
+        "name": "Chagai, Balochistan, Pakistan",
+        "countryFips": "PK",
+        "adm1": "PK02",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "GOVERNMENT",
+          "role": "initiator",
+          "code": "GOV"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.pakistantoday.com.pk/2026/12/18/fo-urges-world-to-move-beyond-concern-over-terrorism-from-afghanistan",
+          "publisher": "pakistantoday.com.pk",
+          "publishedAt": "2026-12-18T22:15:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_d4c4a888f8e1e45d",
+      "occurredAt": "2026-12-18T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-18T22:15:00.000Z",
+      "category": "armed_clash",
+      "label": "Armed clash — Aung Hlaing, Ayeyarwady, Myanmar",
+      "cameoCode": "190",
+      "location": {
+        "lat": 15.7667,
+        "lon": 94.9833,
+        "name": "Aung Hlaing, Ayeyarwady, Myanmar",
+        "countryFips": "BM",
+        "adm1": "BM03",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "BURMA",
+          "role": "initiator",
+          "code": "MMR"
+        },
+        {
+          "name": "SAINT",
+          "role": "target",
+          "code": "REL"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.indcatholicnews.com/news/56546",
+          "publisher": "indcatholicnews.com",
+          "publishedAt": "2026-12-18T22:15:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_2008ecdfd6742505",
+      "occurredAt": "2026-12-18T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-18T22:15:00.000Z",
+      "category": "armed_clash",
+      "label": "Armed clash — Karen State, Kayin State, Myanmar",
+      "cameoCode": "190",
+      "location": {
+        "lat": 17.5,
+        "lon": 97.75,
+        "name": "Karen State, Kayin State, Myanmar",
+        "countryFips": "BM",
+        "adm1": "BM05",
+        "precision": "adm1"
+      },
+      "actors": [
+        {
+          "name": "MYANMAR",
+          "role": "initiator",
+          "code": "MMR"
+        },
+        {
+          "name": "UNITED STATES",
+          "role": "target",
+          "code": "USA"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.indcatholicnews.com/news/56546",
+          "publisher": "indcatholicnews.com",
+          "publishedAt": "2026-12-18T22:15:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_f936a59e9dcc801c",
+      "occurredAt": "2026-12-18T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-18T22:15:00.000Z",
+      "category": "armed_clash",
+      "label": "Armed clash — Chiapas, Chiapas, Mexico",
+      "cameoCode": "190",
+      "location": {
+        "lat": 16.5,
+        "lon": -91.75,
+        "name": "Chiapas, Chiapas, Mexico",
+        "countryFips": "MX",
+        "adm1": "MX05",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "PRIEST",
+          "role": "initiator",
+          "code": "REL"
+        },
+        {
+          "name": "COMMUNITY",
+          "role": "target",
+          "code": "CVL"
+        },
+        {
+          "name": "MEXICO",
+          "role": "target",
+          "code": "MEX"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.americamagazine.org/politics-society/dispatches/2026/12/15/mexico-war-on-drugs-20-years-calderon-sheinbaum-cartels/",
+          "publisher": "americamagazine.org",
+          "publishedAt": "2026-12-18T22:15:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_db959a569ab3c9c7",
+      "occurredAt": "2026-12-18T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-18T22:45:00.000Z",
+      "category": "armed_clash",
+      "label": "Armed clash — Tinubu, Lagos, Nigeria",
+      "cameoCode": "190",
+      "location": {
+        "lat": 6.51667,
+        "lon": 3.36667,
+        "name": "Tinubu, Lagos, Nigeria",
+        "countryFips": "NI",
+        "adm1": "NI05",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "SPOKESMEN",
+          "role": "target",
+          "code": "MED"
+        },
+        {
+          "name": "SPOKESMEN",
+          "role": "initiator",
+          "code": "MED"
+        },
+        {
+          "name": "VOTER",
+          "role": "target",
+          "code": "CVL"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://nationalaccordnewspaper.com/atiku-fires-back-at-apc-says-presidency-belongs-to-voters-not-party-spokesmen/",
+          "publisher": "nationalaccordnewspaper.com",
+          "publishedAt": "2026-12-18T22:45:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_307d256e500f78a6",
+      "occurredAt": "2026-12-18T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-18T22:45:00.000Z",
+      "category": "armed_clash",
+      "label": "Armed clash — Sao Paulo, SãPaulo, Brazil",
+      "cameoCode": "190",
+      "location": {
+        "lat": -23.5333,
+        "lon": -46.6167,
+        "name": "Sao Paulo, SãPaulo, Brazil",
+        "countryFips": "BR",
+        "adm1": "BR27",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "SAO PAULO",
+          "role": "initiator",
+          "code": "BRA"
+        },
+        {
+          "name": "LOCAL MEDIA",
+          "role": "target",
+          "code": "MED"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://en.apa.az/america/three-killed-in-residential-building-collapse-in-brazils-sao-paulo-543167",
+          "publisher": "en.apa.az",
+          "publishedAt": "2026-12-18T22:45:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_c9e3ccb7b0531d07",
+      "occurredAt": "2026-12-18T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-18T22:45:00.000Z",
+      "category": "armed_clash",
+      "label": "Armed clash — Odisha, Orissa, India",
+      "cameoCode": "190",
+      "location": {
+        "lat": 20.5,
+        "lon": 84.4167,
+        "name": "Odisha, Orissa, India",
+        "countryFips": "IN",
+        "adm1": "IN21",
+        "precision": "adm1"
+      },
+      "actors": [
+        {
+          "name": "CANADA",
+          "role": "initiator",
+          "code": "CAN"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.newindianexpress.com/opinion/2026/Dec/18/western-deals-open-eastern-doors",
+          "publisher": "newindianexpress.com",
+          "publishedAt": "2026-12-18T22:45:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_db4885c89cff0308",
+      "occurredAt": "2026-12-18T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-18T23:00:00.000Z",
+      "category": "armed_clash",
+      "label": "Armed clash — Doolow, Gedo, Somalia",
+      "cameoCode": "190",
+      "location": {
+        "lat": 4.16639,
+        "lon": 42.0786,
+        "name": "Doolow, Gedo, Somalia",
+        "countryFips": "SO",
+        "adm1": "SO06",
+        "precision": "city"
+      },
+      "actors": [
+        {
+          "name": "LAWMAKER",
+          "role": "initiator",
+          "code": "LEG"
+        },
+        {
+          "name": "ETHIOPIA",
+          "role": "target",
+          "code": "ETH"
+        },
+        {
+          "name": "KENYA",
+          "role": "target",
+          "code": "KEN"
+        }
+      ],
+      "confidence": "unconfirmed",
+      "severity": 4,
+      "intensity": 2,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.garoweonline.com/en/news/somalia/politics/kenyas-duale-slams-somalia-speakers-remarks",
+          "publisher": "garoweonline.com",
+          "publishedAt": "2026-12-18T23:00:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
+        }
+      ]
+    },
+    {
+      "id": "evt_146ee6133903cd02",
+      "occurredAt": "2026-12-18T00:00:00.000Z",
+      "dateBasis": "event_date",
+      "ingestedAt": "2026-12-18T21:15:00.000Z",
+      "category": "siege_blockade",
+      "label": "Siege or blockade — Taraba State, Taraba, Nigeria",
+      "cameoCode": "1721",
+      "location": {
+        "lat": 8,
+        "lon": 10.5,
+        "name": "Taraba State, Taraba, Nigeria",
+        "countryFips": "NI",
+        "adm1": "NI43",
+        "precision": "adm1"
+      },
+      "actors": [
+        {
+          "name": "NIGERIA",
+          "role": "initiator",
+          "code": "NGA"
+        },
+        {
+          "name": "PRESIDENT",
+          "role": "target",
+          "code": "GOV"
+        },
+        {
+          "name": "NIGERIA",
+          "role": "target",
+          "code": "NGAGOV"
+        }
+      ],
+      "confidence": "reported",
+      "severity": 3,
+      "intensity": 1,
+      "reportCount": 1,
+      "distinctPublishers": 1,
+      "provenance": [
+        {
+          "sourceId": "gdelt",
+          "sourceName": "GDELT 2.0 Event Database",
+          "sourceTier": 1,
+          "url": "https://www.premiumtimesng.com/news/headlines/933458-2027-politics-watch-tinubus-n20-billion-kano-programme-oppositions-unity-push-and-growing-election-concerns.html",
+          "publisher": "Premium Times",
+          "publishedAt": "2026-12-18T21:15:00.000Z",
+          "retrievedAt": "2026-12-18T22:56:00.559Z"
         }
       ]
     },
