@@ -15,7 +15,7 @@ Utkast ligger som grener (`cms/...`) og bygger aldri produksjonssiden.
    gang; GitHub viser den bare én gang.
 3. **Koble appen til Netlify.** Netlify → igred.org-siden → Site configuration → Access &
    security → OAuth → Install provider → GitHub. Lim inn Client ID og Client secret → Install.
-4. **Gi Viktor skrivetilgang.** GitHub → `bridgeerlend/igred-warmap` → Settings →
+4. **Gi Viktor skrivetilgang.** GitHub → `erlendbmoe-dev/igred-warmap` → Settings →
    Collaborators → Add people → Viktors GitHub-brukernavn, rolle Write. Editoren lager grener og
    pull requests i hans navn, så han trenger skrivetilgang.
 5. **Slå av forhåndsvisninger i Netlify også** (netlify.toml gjør det allerede, dette er
@@ -30,7 +30,7 @@ Utkast ligger som grener (`cms/...`) og bygger aldri produksjonssiden.
 
 Se `docs/report-examples/` for to ferdige eksempler med alle byggeklossene i bruk.
 
-1. Du trenger en GitHub-konto. Godta invitasjonen til `bridgeerlend/igred-warmap` som kommer
+1. Du trenger en GitHub-konto. Godta invitasjonen til `erlendbmoe-dev/igred-warmap` som kommer
    på e-post (eller på github.com/notifications).
 2. Gå til **igred.org/admin** og trykk **Logg inn med GitHub**. Godkjenn appen
    «Ragusa redaksjon» første gang.

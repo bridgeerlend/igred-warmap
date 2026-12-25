@@ -60,7 +60,7 @@ Both live in `site/` and deploy together as one GitHub Pages site.
 
 **5a. Point the page at the repository.** Open `site/config.js` and replace
 `REPLACE_WITH/igred-warmap` with your actual repository, for example
-`bridgeerlend/igred-warmap`. The map fetches its data straight from the repository at view
+`erlendbmoe-dev/igred-warmap`. The map fetches its data straight from the repository at view
 time, which is what keeps hourly data commits from rebuilding the site. The deploy fails on
 purpose if this is still a placeholder.
 

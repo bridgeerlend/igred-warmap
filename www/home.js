@@ -11,7 +11,7 @@ import { startHero } from './hero.js';
 import { BRAND } from './brand.js';
 
 const LOCAL = ['localhost', '127.0.0.1', ''].includes(location.hostname);
-const DATA = LOCAL ? '../data/' : 'https://raw.githubusercontent.com/bridgeerlend/igred-warmap/main/data/';
+const DATA = LOCAL ? '../data/' : 'https://raw.githubusercontent.com/erlendbmoe-dev/igred-warmap/main/data/';
 
 const STRINGS = {
   en: {

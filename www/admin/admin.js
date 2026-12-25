@@ -13,7 +13,7 @@
  */
 const CMS = window.CMS;
 const yaml = window.jsyaml;
-const RAW = 'https://raw.githubusercontent.com/bridgeerlend/igred-warmap/main';
+const RAW = 'https://raw.githubusercontent.com/erlendbmoe-dev/igred-warmap/main';
 const local = ['localhost', '127.0.0.1'].includes(location.hostname);
 
 async function json(url, fallback) {
@@ -230,7 +230,7 @@ CMS.init({
     local_backend: local,
     backend: {
       name: 'github',
-      repo: 'bridgeerlend/igred-warmap',
+      repo: 'erlendbmoe-dev/igred-warmap',
       branch: 'main',
       base_url: 'https://api.netlify.com',
       auth_endpoint: 'auth',

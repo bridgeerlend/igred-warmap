@@ -602,7 +602,7 @@ describe('the pages read their data at view time', () => {
     expect(app).toMatch(/getJson\('crises\.json'\)/);
     expect(app).toMatch(/getJson\('map-events\.json'\)/);
     expect(read('site/crisis.js')).toMatch(/getJson\(`crises\/\$\{encodeURIComponent\(id\)\}\.json`\)/);
-    expect(read('www/home.js')).toMatch(/raw\.githubusercontent\.com\/bridgeerlend\/igred-warmap\/main\/data\//);
+    expect(read('www/home.js')).toMatch(/raw\.githubusercontent\.com\/erlendbmoe-dev\/igred-warmap\/main\/data\//);
     expect(read('site/config.js')).toMatch(/raw\.githubusercontent\.com/);
   });
 
@@ -1269,7 +1269,7 @@ describe('reports on igred.org', () => {
 
   it('the editor: Decap on GitHub through Netlify OAuth, editorial workflow, one component per block', () => {
     const admin = read('www/admin/admin.js');
-    expect(admin).toMatch(/name: 'github',\s*repo: 'bridgeerlend\/igred-warmap',\s*branch: 'main',\s*base_url: 'https:\/\/api\.netlify\.com'/);
+    expect(admin).toMatch(/name: 'github',\s*repo: 'erlendbmoe-dev\/igred-warmap',\s*branch: 'main',\s*base_url: 'https:\/\/api\.netlify\.com'/);
     expect(admin).toMatch(/publish_mode: 'editorial_workflow'/);
     expect(admin).toMatch(/folder: 'www\/content\/reports'/);
     for (const id of ['chart', 'map', 'figures', 'table', 'risk', 'quote', 'sources']) expect(admin).toMatch(new RegExp(`block\\('${id}'`));
